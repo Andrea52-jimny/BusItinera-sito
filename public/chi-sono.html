@@ -3,320 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chi Sono — Andrea Ceol · Sviluppatore BusItinera</title>
+<title>Chi sono — ora su ceolab.it</title>
+<meta name="description" content="La pagina su Andrea Ceol si è trasferita su ceolab.it.">
+<link rel="canonical" href="https://ceolab.it/chi-sono">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=https://ceolab.it/chi-sono">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="manifest" href="manifest.json">
-<meta name="description" content="Andrea Ceol — sviluppatore, system administrator, appassionato di programmazione e infrastrutture IT. Creatore di BusItinera Autotrasporti.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#ffffff;--soft:#f5f8fc;--soft2:#eef3fa;--card:#ffffff;
-  --ink:#0f1b2d;--ink2:#3b4a5e;--muted:#6b7a90;
-  --line:#e6ecf3;--line2:#d6deea;
-  --primary:#2563eb;--primary-soft:#eaf1ff;
-  --accent:#f97316;--accent-soft:#fff3ea;
-  --green:#059669;--green-soft:#e9faf3;
-  --violet:#7c3aed;--violet-soft:#f2ecfe;
-  --r:20px;--rs:14px;
-  --shadow:0 1px 2px rgba(16,27,45,.04),0 8px 24px rgba(16,27,45,.06);
-  --shadow-lg:0 24px 60px rgba(16,27,45,.12);
-  --font:'Outfit',system-ui,-apple-system,sans-serif;
-}
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--font);background:var(--bg);color:var(--ink2);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:20px;color:var(--primary);background:var(--primary-soft)}
-.eyebrow.or{color:var(--accent);background:var(--accent-soft)}
-.eyebrow.gr{color:var(--green);background:var(--green-soft)}
-.eyebrow.vi{color:var(--violet);background:var(--violet-soft)}
-.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-h2.h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;color:var(--ink);margin-bottom:14px}
-.sub{font-size:1.05rem;color:var(--muted);max-width:620px;line-height:1.7}
-
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-.rv.vis{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-nav.scrolled{box-shadow:0 4px 24px rgba(16,27,45,.06)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:13px 28px}
-.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
-.nav-badge{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1a2b45,#0f1b2d);box-shadow:0 3px 10px rgba(16,27,45,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.nav-badge img{width:66%;height:auto;display:block}
-.nav-logo-t{font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:-.02em}
-.nav-logo-t span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:30px}
-.nav-links a{font-size:.9rem;font-weight:500;color:var(--ink2);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--primary)}
-.nav-cta{background:var(--primary);color:#fff!important;font-weight:600!important;padding:10px 22px;border-radius:100px;font-size:.88rem!important;box-shadow:0 6px 18px rgba(37,99,235,.25);transition:transform .2s,box-shadow .3s}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(37,99,235,.32)}
-.mob-tog{display:none;background:none;border:none;cursor:pointer;padding:4px}
-.mob-tog span{display:block;width:22px;height:2px;background:var(--ink2);margin:5px 0;border-radius:2px;transition:.3s}
-
-/* HERO */
-.hero-about{padding:150px 0 70px;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(37,99,235,.06),transparent 70%),linear-gradient(180deg,var(--soft),var(--bg) 80%)}
-.about-header{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
-.avatar{width:170px;height:170px;border-radius:50%;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--violet));box-shadow:var(--shadow-lg)}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.about-intro .role{font-size:.85rem;font-weight:600;color:var(--primary);letter-spacing:.03em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.about-intro .role::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
-.about-intro h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;color:var(--ink);margin-bottom:14px}
-.about-intro h1 .hl{color:var(--primary)}
-.about-intro .bio{font-size:1.08rem;color:var(--ink2);line-height:1.75;max-width:600px}
-.about-intro .bio strong{color:var(--ink);font-weight:600}
-.info-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.info-chip{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:.82rem;font-weight:500;color:var(--ink2)}
-
-/* SECTIONS */
-.sec{padding:80px 0}
-.sec-soft{background:var(--soft)}
-
-/* TIMELINE */
-.timeline{position:relative;padding-left:38px;margin-top:44px}
-.timeline::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line2);border-radius:2px}
-.tl-item{position:relative;margin-bottom:34px}
-.tl-item:last-child{margin-bottom:0}
-.tl-dot{position:absolute;left:-32px;top:5px;width:14px;height:14px;border-radius:50%;border:3px solid var(--bg);background:var(--primary)}
-.tl-dot.or{background:var(--accent)}.tl-dot.gr{background:var(--green)}.tl-dot.vi{background:var(--violet)}
-.tl-date{font-size:.75rem;font-weight:700;letter-spacing:.05em;margin-bottom:4px;color:var(--primary)}
-.tl-date.or{color:var(--accent)}.tl-date.gr{color:var(--green)}.tl-date.vi{color:var(--violet)}
-.tl-badge{display:inline-flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;padding:3px 10px;border-radius:100px;margin-left:8px;background:var(--green-soft);color:var(--green);letter-spacing:.03em;vertical-align:middle}
-.tl-title{font-size:1.12rem;font-weight:700;color:var(--ink);margin-bottom:2px}
-.tl-place{font-size:.83rem;color:var(--muted);margin-bottom:8px}
-.tl-desc{font-size:.9rem;color:var(--ink2);line-height:1.7}
-
-/* GRIDS */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--line2)}
-.card-ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:15px;font-size:1.25rem}
-.ic-b{background:var(--primary-soft)}.ic-o{background:var(--accent-soft)}.ic-g{background:var(--green-soft)}.ic-v{background:var(--violet-soft)}
-.card h3{font-size:1.02rem;font-weight:700;color:var(--ink);margin-bottom:8px}
-.card p{font-size:.87rem;color:var(--muted);line-height:1.6}
-.hobby{text-align:center}
-.hobby .hic{font-size:1.9rem;margin-bottom:10px;display:block}
-.hobby h4{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-.hobby p{font-size:.82rem;color:var(--muted);line-height:1.55}
-
-/* PROJECT */
-.project-card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:40px;box-shadow:var(--shadow);margin-top:12px;position:relative;overflow:hidden}
-.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--violet))}
-.project-card h3{font-size:1.35rem;font-weight:800;color:var(--ink);margin-bottom:10px}
-.project-card .pd{font-size:.98rem;color:var(--ink2);line-height:1.75;margin-bottom:22px}
-.ptags{display:flex;flex-wrap:wrap;gap:8px}
-.ptag{font-size:.74rem;font-weight:600;padding:6px 14px;border-radius:100px;background:var(--soft);border:1px solid var(--line);color:var(--ink2)}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn-p{display:inline-flex;align-items:center;gap:9px;background:var(--primary);color:#fff;font-weight:600;font-size:1rem;padding:15px 30px;border-radius:100px;text-decoration:none;box-shadow:0 10px 26px rgba(37,99,235,.28);transition:transform .2s,box-shadow .3s}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,99,235,.35)}
-.btn-s{display:inline-flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:1rem;padding:15px 28px;border-radius:100px;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
-.btn-s:hover{background:var(--soft);border-color:var(--primary);transform:translateY(-2px)}
-
-footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;background:var(--soft)}
-footer p{font-size:.85rem;color:var(--muted)}
-footer a{color:var(--primary);text-decoration:none;font-weight:500}
-footer strong{color:var(--ink2)}
-
-@media(max-width:900px){.about-header{grid-template-columns:1fr;text-align:center;justify-items:center}.info-chips{justify-content:center}.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.hero-about{padding:120px 0 56px}.nav-links{display:none}.mob-tog{display:block}.grid4{grid-template-columns:1fr}.avatar{width:140px;height:140px;font-size:3.2rem}.project-card{padding:28px}}
-.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,.98);backdrop-filter:blur(16px);padding:22px;gap:18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
-
-/* ── ICONE (SVG lineari, colore ereditato dal contenitore) ── */
-svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
-.card-ic{--isz:25px}.dicon{--isz:20px}.bic{--isz:24px}.dl-ic{--isz:20px}
-.ben-ic{--isz:19px}.doc-ic{--isz:27px}.hic{--isz:28px}
-.ic-b,.di-b{color:var(--primary)}
-.ic-o,.di-o{color:var(--accent)}
-.ic-g,.di-g{color:var(--green)}
-.ic-v,.di-v{color:var(--violet)}
-.ic-inline{display:inline-block;vertical-align:-4px;margin-left:8px;--isz:18px}
-
-/* ── BANDA "IN SINTESI" — versione chiara ── */
-.band{background:var(--card);border:1px solid var(--line);border-radius:28px;
-  padding:56px 48px;color:var(--ink2);
-  box-shadow:0 1px 2px rgba(16,27,45,.04),0 20px 54px rgba(16,27,45,.09)}
-.band h2{color:var(--ink);font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;
-  letter-spacing:-.03em;margin-bottom:38px;text-align:center}
-.band-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.band-item{text-align:center;padding:0 18px;position:relative}
-.band-item+.band-item::before{content:'';position:absolute;left:0;top:6px;bottom:6px;
-  width:1px;background:var(--line)}
-.band-item .bic{width:54px;height:54px;border-radius:16px;display:flex;
-  align-items:center;justify-content:center;margin:0 auto 14px;
-  background:var(--primary-soft);color:var(--primary)}
-.band-item:nth-child(1) .bic{background:var(--green-soft);color:var(--green)}
-.band-item:nth-child(2) .bic{background:var(--accent-soft);color:var(--accent)}
-.band-item:nth-child(3) .bic{background:var(--primary-soft);color:var(--primary)}
-.band-item:nth-child(4) .bic{background:var(--violet-soft);color:var(--violet)}
-.band-item:nth-child(5) .bic{background:var(--green-soft);color:var(--green)}
-.band-item h4{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-.band-item p{font-size:.85rem;color:var(--muted);line-height:1.55}
-@media(max-width:980px){.band-grid{grid-template-columns:repeat(2,1fr);gap:30px 0}
-  .band-item:nth-child(odd)::before{display:none}}
-@media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
-  .band-item::before{display:none!important}.band{padding:38px 24px}}
-
-.info-chip{display:inline-flex;align-items:center;gap:8px;--isz:17px}
-.info-chip svg.ic{color:var(--primary)}
-.tl-place{display:flex;align-items:center;gap:7px;--isz:15px}
-.tl-place svg.ic{color:var(--accent);opacity:.85}
-.hobby .hic{display:flex;align-items:center;justify-content:center;
-  width:54px;height:54px;border-radius:16px;margin:0 auto 14px;
-  background:var(--violet-soft);color:var(--violet)}
-.card.hobby{text-align:center}
-.card.hobby:nth-child(1) .hic{background:var(--accent-soft);color:var(--accent)}
-.card.hobby:nth-child(2) .hic{background:var(--primary-soft);color:var(--primary)}
-.card.hobby:nth-child(3) .hic{background:var(--green-soft);color:var(--green)}
-.card.hobby:nth-child(4) .hic{background:var(--violet-soft);color:var(--violet)}
+body{font-family:'Outfit',system-ui,-apple-system,sans-serif;background:#f5f8fc;color:#3b4a5e;
+  line-height:1.7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;
+  -webkit-font-smoothing:antialiased}
+.box{background:#fff;border:1px solid #e6ecf3;border-radius:20px;padding:48px 40px;max-width:520px;
+  text-align:center;box-shadow:0 1px 2px rgba(16,27,45,.04),0 8px 24px rgba(16,27,45,.06)}
+.badge{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1a2b45,#0f1b2d);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.badge img{width:62%;height:auto;display:block}
+h1{font-size:1.6rem;font-weight:800;color:#0f1b2d;letter-spacing:-.02em;line-height:1.2;margin-bottom:12px}
+.lead{font-size:1rem;margin-bottom:28px}
+.lead strong{color:#0f1b2d;font-weight:600}
+.go{display:inline-flex;align-items:center;gap:9px;background:#2563eb;color:#fff;font-weight:600;
+  font-size:1rem;text-decoration:none;padding:15px 30px;border-radius:100px;
+  box-shadow:0 10px 26px rgba(37,99,235,.28);transition:transform .2s,box-shadow .3s}
+.go:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,99,235,.35)}
+.back{display:inline-block;margin-top:20px;font-size:.9rem;color:#6b7a90;text-decoration:none}
+.back:hover{color:#2563eb}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-in">
-    <a href="index.html" class="nav-logo"><span class="nav-badge"><img src="logo.png" alt="BusItinera"></span><div class="nav-logo-t">Bus<span>Itinera</span></div></a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="funzionalita.html">Funzionalità</a>
-      <a href="galleria.html">Galleria</a>
-      <a href="novita.html">Novità</a>
-      <a href="download.html">Download</a>
-      <a href="chi-sono.html">Chi sono</a>
-      <a href="index.html#contatti" class="nav-cta">Richiedi demo</a>
-    </div>
-    <button class="mob-tog" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero-about">
-  <div class="wrap">
-    <div class="about-header rv">
-      <div class="avatar"><img src="images/ritratto_web.jpg" alt="Andrea Ceol — BusItinera"></div>
-      <div class="about-intro">
-        <div class="role">Sviluppatore &amp; System Administrator</div>
-        <h1>Andrea <span class="hl">Ceol</span></h1>
-        <p class="bio">Classe <strong>2006</strong>, bellunese. Diplomato in <strong>Informatica e Telecomunicazioni</strong>, ora frequento l'<strong>ITS Alto Adriatico</strong> a Pordenone, indirizzo System Administrator. Appassionato di programmazione, infrastrutture IT e gestione di sistemi. BusItinera è il mio primo progetto reale: ci ho messo testa, cuore e notti insonni.</p>
-        <div class="info-chips">
-          <div class="info-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S19 15.8 19 10.5a7 7 0 1 0-14 0c0 5.3 7 10.9 7 10.9z"/><circle cx="12" cy="10.4" r="2.6"/></svg>Belluno, Veneto</div>
-          <div class="info-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.6 8.4 12 12.8l9.4-4.4z"/><path d="M6.6 10.6v4.6c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-4.6"/><path d="M21.4 8.6v5.4"/></svg>ITS Alto Adriatico</div>
-          <div class="info-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="3.4" width="18.8" height="17.2" rx="2.6"/><path d="M6.6 9 9.6 12l-3 3M12.8 15.6h4.6"/></svg>System Administrator</div>
-          <div class="info-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 6h8M7.4 4v2M9.6 6c0 4.3-2.9 7.8-6 9.5"/><path d="M5.2 10.6c1.2 2.2 3.3 4 5.8 5"/><path d="M12.4 21.2l4.1-10 4.1 10"/><path d="M13.9 17.6h5.2"/></svg>Italiano &middot; Inglese B2</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FORMAZIONE -->
-<section class="sec sec-soft">
-  <div class="wrap">
-    <div class="eyebrow">Istruzione &amp; Formazione</div>
-    <h2 class="h2 rv">Il percorso che mi ha portato qui</h2>
-    <p class="sub rv d1">Dal primo codice alle infrastrutture aziendali, un percorso lineare con una direzione chiara.</p>
-    <div class="timeline rv d2">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">2025 — IN CORSO <span class="tl-badge">ATTUALE</span></div>
-        <div class="tl-title">ITS Alto Adriatico — System Administrator</div>
-        <div class="tl-place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S19 15.8 19 10.5a7 7 0 1 0-14 0c0 5.3 7 10.9 7 10.9z"/><circle cx="12" cy="10.4" r="2.6"/></svg>Pordenone, Friuli-Venezia Giulia</div>
-        <div class="tl-desc">Percorso post-diploma focalizzato su amministrazione di sistemi, reti, sicurezza informatica e gestione infrastrutture IT aziendali. Formazione pratica con laboratori su ambienti reali: virtualizzazione, cloud, automazione e monitoring.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot or"></div>
-        <div class="tl-date or">2020 — 2025</div>
-        <div class="tl-title">Diploma in Informatica e Telecomunicazioni</div>
-        <div class="tl-place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S19 15.8 19 10.5a7 7 0 1 0-14 0c0 5.3 7 10.9 7 10.9z"/><circle cx="12" cy="10.4" r="2.6"/></svg>IIS Segato Brustolon — Belluno</div>
-        <div class="tl-desc">Cinque anni di programmazione (Java, C++, C), reti, database (SQL), sviluppo web (HTML, CSS, JS, PHP) e sicurezza informatica. Include esperienza in azienda presso una startup informatica.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot vi"></div>
-        <div class="tl-date vi">ESTATE 2023</div>
-        <div class="tl-title">Scambio Culturale — Oregon, USA</div>
-        <div class="tl-place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.4S19 15.8 19 10.5a7 7 0 1 0-14 0c0 5.3 7 10.9 7 10.9z"/><circle cx="12" cy="10.4" r="2.6"/></svg>Oregon, Stati Uniti</div>
-        <div class="tl-desc">Scambio culturale family-to-family di quasi due mesi negli Stati Uniti. Un'esperienza che ha consolidato l'inglese e aperto la mente a una mentalità internazionale.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPETENZE -->
-<section class="sec">
-  <div class="wrap">
-    <div class="eyebrow gr">Competenze Tecniche</div>
-    <h2 class="h2 rv">Il mio stack</h2>
-    <p class="sub rv d1" style="margin-bottom:44px">Dalle basi della programmazione all'infrastruttura, un set di competenze in costante espansione.</p>
-    <div class="grid3">
-      <div class="card rv"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="3.4" width="18.8" height="17.2" rx="2.6"/><path d="M8.6 9.4 6 12l2.6 2.6M15.4 9.4 18 12l-2.6 2.6M13.2 8.2l-2.4 7.6"/></svg></div><h3>Programmazione</h3><p>Java, C++, C, PHP 8, JavaScript, HTML5, CSS3. Sviluppo web full-stack con architettura MVC e API sicure.</p></div>
-      <div class="card rv d1"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.6" ry="3.3"/><path d="M4.4 5.8v12.4c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3V5.8"/><path d="M4.4 12c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3"/></svg></div><h3>Database &amp; Backend</h3><p>MariaDB, MySQL, SQL avanzato. Migrazioni schema, integrità dei dati e backup automatici.</p></div>
-      <div class="card rv d2"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.9 2.9 7.4 12 11.9l9.1-4.5z"/><path d="M2.9 12.2 12 16.7l9.1-4.5M2.9 16.7 12 21.2l9.1-4.5"/></svg></div><h3>Infrastruttura &amp; DevOps</h3><p>Docker e Docker Compose. Deploy su NAS (QNAP, Synology) e su server cloud. Amministrazione sistemi Linux e networking.</p></div>
-      <div class="card rv"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 4.6 5.8v5.3c0 4.6 3.1 8.3 7.4 10.2 4.3-1.9 7.4-5.6 7.4-10.2V5.8z"/><path d="M9 11.8l2.2 2.2 4.1-4.4"/></svg></div><h3>Sicurezza Informatica</h3><p>Autenticazione a due fattori, protezione degli accessi, gestione sessioni e prevenzione degli attacchi più comuni.</p></div>
-      <div class="card rv d1"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.4 2.6a5.6 5.6 0 0 0-4.7 8.5l-7.3 7.3a2 2 0 0 0 2.9 2.9l7.3-7.3a5.6 5.6 0 0 0 6.8-7.5l-3.2 3.2-2.5-2.5z"/></svg></div><h3>Hardware &amp; Supporto</h3><p>Assemblaggio PC, upgrade componenti, installazione sistemi operativi, diagnosi guasti e cablaggio.</p></div>
-      <div class="card rv d2"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.4 12 3.5 3 8.4v7.2l9 4.9 9-4.9z"/><path d="M3.2 8.5 12 13.2l8.8-4.7M12 13.2v7.6"/></svg></div><h3>Strumenti &amp; Workflow</h3><p>Pacchetto Office, integrazione Google Maps, controllo versione con Git e sviluppo assistito da AI.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- HOBBY -->
-<section class="sec sec-soft">
-  <div class="wrap">
-    <div class="eyebrow vi">Oltre il Codice</div>
-    <h2 class="h2 rv">Quando spengo il monitor</h2>
-    <p class="sub rv d1" style="margin-bottom:44px">Disciplina, creatività e adrenalina: le stesse qualità che porto nel lavoro.</p>
-    <div class="grid4">
-      <div class="card hobby rv"><span class="hic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2M3.4 12h17.2"/><path d="M6 6a12 12 0 0 0 12 12M18 6A12 12 0 0 0 6 18"/></svg></span><h4>Arbitro FIP</h4><p>Arbitro federale di pallacanestro dal 2020. Decisioni rapide e gestione della pressione.</p></div>
-      <div class="card hobby rv d1"><span class="hic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 9.4V7.8a3.4 3.4 0 0 0-3.4-3.4h-4.2A4.4 4.4 0 0 0 5.9 8.8v2.4a3.6 3.6 0 0 0 1.1 2.6l1 1v2.4A1.8 1.8 0 0 0 9.8 19h5.4a1.8 1.8 0 0 0 1.8-1.8v-2.6l.9-1a3.6 3.6 0 0 0 .9-2.4V9.4z"/><path d="M6 11.4h4M8.9 16.2h8.1M9.4 19v1.6h6.2V19"/></svg></span><h4>Muay Thai</h4><p>Arti marziali per disciplina mentale e fisica. Resilienza e concentrazione.</p></div>
-      <div class="card hobby rv d2"><span class="hic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.6h3.3L9 5.1h6l1.7 2.5H20a1.8 1.8 0 0 1 1.8 1.8v8.3A1.8 1.8 0 0 1 20 19.5H4a1.8 1.8 0 0 1-1.8-1.8V9.4A1.8 1.8 0 0 1 4 7.6z"/><circle cx="12" cy="13.3" r="3.6"/></svg></span><h4>Fotografia &amp; Viaggi</h4><p>Ogni viaggio è una lezione: Oregon, Italia e oltre.</p></div>
-      <div class="card hobby rv d3"><span class="hic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="5.2" cy="5.2" rx="3" ry="1.1"/><ellipse cx="18.8" cy="5.2" rx="3" ry="1.1"/><ellipse cx="5.2" cy="18.8" rx="3" ry="1.1"/><ellipse cx="18.8" cy="18.8" rx="3" ry="1.1"/><rect x="9" y="9" width="6" height="6" rx="1.8"/><path d="M5.2 6.3v1.3L9 9.5M18.8 6.3v1.3L15 9.5M5.2 17.7v-1.3L9 14.5M18.8 17.7v-1.3L15 14.5"/></svg></span><h4>Droni &amp; Video</h4><p>Pilotaggio droni e montaggio video: tecnologia e creatività visiva.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROGETTO -->
-<section class="sec">
-  <div class="wrap">
-    <div class="eyebrow or">Il Mio Progetto</div>
-    <h2 class="h2 rv">BusItinera Autotrasporti</h2>
-    <p class="sub rv d1" style="margin-bottom:24px">Il primo progetto reale, nato da un bisogno concreto e costruito da zero.</p>
-    <div class="project-card rv d2">
-      <h3>Un gestionale completo per il trasporto persone</h3>
-      <p class="pd">Un'agenda intelligente che mostra la flotta a colpo d'occhio ed evita in automatico le doppie prenotazioni di mezzi e autisti. Un portale dedicato che porta i viaggi sul telefono degli autisti, con navigazione e conto alla rovescia. Gestione completa di mezzi, clienti, autisti e pagamenti, con accessi protetti e backup automatici. Funziona sul server dell'azienda o nel cloud.</p>
-      <div class="ptags">
-        <span class="ptag">Agenda multi-vista</span>
-        <span class="ptag">Controllo conflitti</span>
-        <span class="ptag">Portale autista mobile</span>
-        <span class="ptag">Google Maps</span>
-        <span class="ptag">Accessi protetti &amp; 2FA</span>
-        <span class="ptag">Server o Cloud</span>
-      </div>
-    </div>
-    <div class="cta-row rv d3">
-      <a href="index.html" class="btn-p">Scopri BusItinera
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="index.html#contatti" class="btn-s">Contattami</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>© 2026 Andrea Ceol — <a href="index.html">BusItinera Autotrasporti</a> · <a href="mailto:busitinera@gmail.com">busitinera@gmail.com</a> · <a href="tel:+393274997730">+39 327 499 7730</a></p>
-    <p style="margin-top:8px;font-size:.8rem;color:var(--muted)">© 2024–2026 Ceol Andrea — Tutti i diritti riservati · <a href="copyright.html">Copyright e licenza d'uso</a> · <a href="privacy.html">Informativa privacy</a> · <a href="cookie.html">Cookie policy</a></p>
-  </div>
-</footer>
-
-<script>
-const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('vis');obs.unobserve(el.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)});
-document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-</script>
-<script src="bus-notify.js" defer></script>
+<main class="box">
+  <div class="badge"><img src="logo.png" alt="BusItinera"></div>
+  <h1>Il &ldquo;Chi sono&rdquo; si &egrave; trasferito</h1>
+  <p class="lead">La pagina su Andrea Ceol ora vive su <strong>ceolab.it</strong>. Ti stiamo portando l&igrave;: se non succede nulla, usa il pulsante qui sotto.</p>
+  <a class="go" href="https://ceolab.it/chi-sono">Vai su ceolab.it
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <p><a class="back" href="index.html">Torna a BusItinera</a></p>
+</main>
 </body>
 </html>
