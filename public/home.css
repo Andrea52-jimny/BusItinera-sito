@@ -96,3 +96,6 @@
   .tre figure:last-child{margin-left:-22%}
   .tre .quadro.centro{flex:0 0 62%;z-index:2}
 }
+
+/* il logo animato in apertura (logo-animato.svg) */
+.marchio{display:block;width:clamp(132px,13vw,196px);height:auto;margin-bottom:30px}
