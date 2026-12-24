@@ -1,5 +1,5 @@
 /*
- * demo.js: le due demo animate della home e la plancia in apertura.
+ * demo.js: le demo animate della home.
  * Le schermate sono quelle vere di BusItinera, con dati inventati (demo/*.webp).
  * Un puntatore finto fa il giro da solo; passando col mouse si prende il comando
  * e si clicca davvero sul menu, col telefono si usano i pulsanti sotto.
@@ -130,56 +130,4 @@
       sveglia();
     }, { threshold: .25 }).observe(quadro);
   });
-
-  /* Plancia: il viaggio da assegnare e il controllo delle sovrapposizioni */
-  var pl = document.getElementById('plancia');
-  if (!pl) return;
-  var carta = pl.querySelector('.pl-viaggio'), esito = pl.querySelector('.pl-esito'), righe = [].slice.call(pl.querySelectorAll('.riga'));
-  var DA = 8, A = 13, INIZIO = 5, ORE = 18, toccata = false, invito = esito.textContent;
-  righe.forEach(function (r) {
-    var i = r.querySelector('i'), d = r.dataset;
-    i.style.setProperty('--a', (d.da - INIZIO) / ORE * 100 + '%'); i.style.setProperty('--l', (d.a - d.da) / ORE * 100 + '%');
-    var p = document.createElement('i'); p.className = 'prova'; p.textContent = 'Gardaland';
-    p.style.setProperty('--a', (DA - INIZIO) / ORE * 100 + '%'); p.style.setProperty('--l', (A - DA) / ORE * 100 + '%');
-    i.parentNode.appendChild(p);
-    r.addEventListener('click', function () { toccata = true; prova(r); });
-  });
-  function pulisci() { righe.forEach(function (r) { r.classList.remove('ok', 'no', 'sopra'); }); }
-  function prova(r) {
-    pulisci();
-    var no = r.dataset.da < A && r.dataset.a > DA;
-    void r.offsetWidth; r.classList.add(no ? 'no' : 'ok');
-    esito.className = 'pl-esito ' + (no ? 'no' : 'ok');
-    esito.textContent = no ? r.dataset.nome + ': in quelle ore ha già un altro viaggio. Prova un altro mezzo.' : r.dataset.nome + ': nessun altro impegno dalle 8 alle 13. Viaggio assegnato.';
-  }
-  var h = new Date(), t = h.getHours() + h.getMinutes() / 60;
-  if (t >= INIZIO && t <= INIZIO + ORE) {
-    var l = document.createElement('span'); l.className = 'adesso'; l.title = 'Adesso';
-    l.style.left = 'calc(var(--nome) + (100% - var(--nome)) * ' + (t - INIZIO) / ORE + ')';
-    pl.querySelector('.pl-righe').appendChild(l);
-  }
-  // Trascinamento col mouse; col dito si tocca il mezzo, cosi' la pagina scorre.
-  carta.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button) return;
-    e.preventDefault(); toccata = true; pulisci();
-    var x = e.clientX, y = e.clientY, su = null;
-    carta.classList.add('preso');
-    function mv(e) {
-      carta.style.transform = 'translate(' + (e.clientX - x) + 'px,' + (e.clientY - y) + 'px) scale(.96)';
-      var el = document.elementFromPoint(e.clientX, e.clientY); su = el && el.closest('.riga');
-      righe.forEach(function (r) { r.classList.toggle('sopra', r === su); });
-    }
-    function via(e) {
-      removeEventListener('pointermove', mv); removeEventListener('pointerup', via); removeEventListener('pointercancel', via);
-      carta.classList.remove('preso'); carta.style.transform = ''; pulisci();
-      if (su && e.type === 'pointerup') prova(su);
-    }
-    addEventListener('pointermove', mv); addEventListener('pointerup', via); addEventListener('pointercancel', via);
-  });
-  // Una sola dimostrazione, poi la plancia resta a chi visita.
-  if (!fermo.matches && 'IntersectionObserver' in window) new IntersectionObserver(function (v, o) {
-    if (!v[0].isIntersecting) return; o.disconnect();
-    [[1400, function () { prova(righe[0]); }], [4600, function () { prova(righe[2]); }], [8200, function () { pulisci(); esito.className = 'pl-esito'; esito.textContent = invito; }]]
-      .forEach(function (s) { setTimeout(function () { if (!toccata) s[1](); }, s[0]); });
-  }, { threshold: .6 }).observe(pl);
 })();

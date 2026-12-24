@@ -1,4 +1,4 @@
-/* home.css: solo per la home. Apertura con la plancia e le due demo animate. */
+/* home.css: solo per la home. Apertura con la demo cliccabile e le due demo animate. */
 .largo{padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 .apre{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,84px);align-items:center;padding-top:128px;padding-bottom:72px;min-height:min(100svh,900px);border-bottom:1px solid var(--line)}
 .apre>div{position:relative;min-width:0}
@@ -10,32 +10,13 @@
 .hero-btns{justify-content:flex-start}
 .hero-note{color:var(--muted)}
 
-/* plancia: assegna il viaggio a un mezzo */
-.plancia{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:clamp(14px,1.6vw,24px)}
-.pl-testa{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
-.pl-testa h2{font-size:1.05rem;color:var(--ink)}
-.pl-testa span{font-size:.8rem;color:var(--muted)}
-.pl-viaggio{display:flex;align-items:center;gap:12px;background:var(--accent);color:#1f0e02;border-radius:8px;padding:12px 14px;margin-bottom:16px;line-height:1.35;position:relative;z-index:3;user-select:none}
-.pl-viaggio b{display:block;font-family:var(--tit);font-weight:600}
-.pl-viaggio small{font-size:.84rem}
-.pl-viaggio svg{flex:none}
-@media(hover:hover){.pl-viaggio{cursor:grab}.pl-viaggio.preso{cursor:grabbing;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}}
-.pl-ore{display:flex;justify-content:space-between;margin-left:var(--nome);font:500 .7rem var(--mono);color:var(--muted);padding-bottom:6px}
-.plancia{--nome:124px}
-.pl-righe{position:relative}
-.riga{display:flex;align-items:center;width:100%;height:50px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink2);font:500 .84rem var(--font);text-align:left;cursor:pointer;padding:0;border-radius:0}
-.riga:hover,.riga.sopra{background:var(--soft2)}
-.riga .nm{flex:none;width:var(--nome);display:flex;align-items:center;gap:8px;padding-left:4px;line-height:1.2}
-.riga .nm::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
-.riga .pista{position:relative;flex:1;height:100%;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6))}
-.riga i{position:absolute;top:11px;bottom:11px;border-radius:5px;background:var(--c);left:var(--a);width:var(--l);font:600 .72rem/28px var(--font);color:var(--t,#fff);padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.riga .prova{opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s;background:var(--accent);color:#1f0e02;z-index:2}
-.riga.ok .prova{opacity:1;transform:none}
-.riga.no .prova{opacity:1;transform:none;background:repeating-linear-gradient(135deg,#ff5a5a 0 7px,#d93a3a 7px 14px);color:#fff;animation:scossa .4s}
-@keyframes scossa{25%{translate:-6px}50%{translate:5px}75%{translate:-3px}}
-.adesso{position:absolute;top:0;bottom:0;width:2px;background:var(--primary);pointer-events:none;z-index:1}
-.pl-esito{min-height:3.2em;margin-top:14px;font-size:.92rem;line-height:1.55;color:var(--ink2)}
-.pl-esito.no{color:#ff9c9c}.pl-esito.ok{color:var(--green)}
+/* la demo cliccabile in apertura */
+.provala{background:var(--soft);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.pv-testa{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 18px}
+.pv-testa h2{font-size:1.05rem;color:var(--ink)}
+.pv-testa a{font-size:.9rem;color:var(--primary);padding:8px 0;text-underline-offset:4px}
+.provala iframe{display:block;width:100%;height:min(640px,78svh);min-height:520px;border:0;background:#f4f3f0}
+.provala p{padding:11px 18px;font-size:.88rem;color:var(--muted)}
 
 /* i due lati */
 .lati{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
@@ -61,9 +42,6 @@
 @media(max-width:640px){
   .apre{padding-top:104px;padding-bottom:48px}
   .hero-btns a{width:100%;justify-content:center}
-  .plancia{--nome:86px}
-  .riga{font-size:.78rem}
-  .riga i{padding:0 5px;font-size:.66rem}
   .quadro.tel{aspect-ratio:5/6;justify-content:center;padding:0}
   .tel .vetro{width:min(82%,320px)}
   .tel .detto{display:none}
@@ -99,3 +77,5 @@
 
 /* il logo animato in apertura (logo-animato.svg) */
 .marchio{display:block;width:clamp(132px,13vw,196px);height:auto;margin-bottom:30px}
+.sotto{margin-top:14px;font-size:.92rem;color:var(--muted)}
+.sotto a{color:var(--primary);text-underline-offset:4px}

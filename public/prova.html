@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prova BusItinera: demo del gestionale</title>
+<meta name="description" content="Prova BusItinera nel browser: crea un viaggio, converti un preventivo, prepara una fattura. Dati inventati, niente viene salvato.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="prova.css?v=1">
+</head>
+<body>
+<div class="barra-demo">
+  <p><b>Demo.</b> I dati sono inventati e niente viene salvato: ricaricando la pagina si riparte da capo.</p>
+  <button type="button" data-az="ricomincia">Ricomincia</button>
+  <a href="index.html">Torna al sito</a>
+  <a class="pieno" href="index.html#contatti">Richiedi una demo su misura</a>
+</div>
+<div class="app">
+  <aside class="lato">
+    <div class="marca"><img src="logo.png" alt="" width="306" height="299"><span>BusItinera</span></div>
+    <nav id="menu" aria-label="Sezioni della demo"></nav>
+  </aside>
+  <main id="pagina" tabindex="-1"></main>
+</div>
+<dialog id="finestra" aria-labelledby="fin-t"></dialog>
+<div id="avviso" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Per provare la demo serve JavaScript attivo. Le schermate si vedono anche nella <a href="galleria.html">galleria</a>.</p></noscript>
+<script src="prova.js?v=1"></script>
+</body>
+</html>
