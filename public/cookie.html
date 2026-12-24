@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="Cookie e strumenti tecnici usati dal sito busitinera.it: nessuna profilazione, nessun tracciamento, nessun banner necessario.">
-<link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#ffffff;--soft:#f5f8fc;--soft2:#eef3fa;--card:#ffffff;--ink:#0f1b2d;--ink2:#3b4a5e;--muted:#6b7a90;--line:#e6ecf3;--line2:#d6deea;--primary:#2563eb;--primary-soft:#eaf1ff;--accent:#f97316;--accent-soft:#fff3ea;--r:20px;--rs:14px;--shadow:0 1px 2px rgba(16,27,45,.04),0 8px 24px rgba(16,27,45,.06);--font:'Outfit',system-ui,-apple-system,sans-serif}
@@ -86,6 +85,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 @media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
   .band-item::before{display:none!important}.band{padding:38px 24px}}
 </style>
+<link rel="stylesheet" href="tema.css?v=1">
+<meta name="theme-color" content="#070d18">
 </head>
 <body>
 
@@ -174,6 +175,7 @@ const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)});
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
 </script>
+<script src="sito.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,98 @@
+/* home.css: solo per la home. Apertura con la plancia e le due demo animate. */
+.largo{padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.apre{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,84px);align-items:center;padding-top:128px;padding-bottom:72px;min-height:min(100svh,900px);border-bottom:1px solid var(--line)}
+.apre>div{position:relative;min-width:0}
+.apre h1{font-size:clamp(2.15rem,4vw,3.7rem);line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:24px}
+.apre h1 .hl{color:var(--primary)}
+.apre h1 .hl2{color:var(--accent)}
+.apre .dice{font-size:1.08rem;max-width:56ch;margin-bottom:30px}
+.apre .dice strong{color:var(--ink);font-weight:600}
+.hero-btns{justify-content:flex-start}
+.hero-note{color:var(--muted)}
+
+/* plancia: assegna il viaggio a un mezzo */
+.plancia{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:clamp(14px,1.6vw,24px)}
+.pl-testa{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.pl-testa h2{font-size:1.05rem;color:var(--ink)}
+.pl-testa span{font-size:.8rem;color:var(--muted)}
+.pl-viaggio{display:flex;align-items:center;gap:12px;background:var(--accent);color:#1f0e02;border-radius:8px;padding:12px 14px;margin-bottom:16px;line-height:1.35;position:relative;z-index:3;user-select:none}
+.pl-viaggio b{display:block;font-family:var(--tit);font-weight:600}
+.pl-viaggio small{font-size:.84rem}
+.pl-viaggio svg{flex:none}
+@media(hover:hover){.pl-viaggio{cursor:grab}.pl-viaggio.preso{cursor:grabbing;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}}
+.pl-ore{display:flex;justify-content:space-between;margin-left:var(--nome);font:500 .7rem var(--mono);color:var(--muted);padding-bottom:6px}
+.plancia{--nome:124px}
+.pl-righe{position:relative}
+.riga{display:flex;align-items:center;width:100%;height:50px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink2);font:500 .84rem var(--font);text-align:left;cursor:pointer;padding:0;border-radius:0}
+.riga:hover,.riga.sopra{background:var(--soft2)}
+.riga .nm{flex:none;width:var(--nome);display:flex;align-items:center;gap:8px;padding-left:4px;line-height:1.2}
+.riga .nm::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.riga .pista{position:relative;flex:1;height:100%;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6))}
+.riga i{position:absolute;top:11px;bottom:11px;border-radius:5px;background:var(--c);left:var(--a);width:var(--l);font:600 .72rem/28px var(--font);color:var(--t,#fff);padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.riga .prova{opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s;background:var(--accent);color:#1f0e02;z-index:2}
+.riga.ok .prova{opacity:1;transform:none}
+.riga.no .prova{opacity:1;transform:none;background:repeating-linear-gradient(135deg,#ff5a5a 0 7px,#d93a3a 7px 14px);color:#fff;animation:scossa .4s}
+@keyframes scossa{25%{translate:-6px}50%{translate:5px}75%{translate:-3px}}
+.adesso{position:absolute;top:0;bottom:0;width:2px;background:var(--primary);pointer-events:none;z-index:1}
+.pl-esito{min-height:3.2em;margin-top:14px;font-size:.92rem;line-height:1.55;color:var(--ink2)}
+.pl-esito.no{color:#ff9c9c}.pl-esito.ok{color:var(--green)}
+
+/* i due lati */
+.lati{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.lato{min-width:0;padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(44px,4.5vw,76px)}
+.lato.chiaro{color-scheme:light;background:#e2eaf3;color:#33445a;--ink:#101d30;--ink2:#33445a;--muted:#4b5d74;--line:#b9c7d7;--line2:#9fb1c6;--primary:#0b5cad;--soft2:#d2deeb;--card:#f4f8fc}
+.quadro.tel{background:#c9d6e4;display:flex;align-items:stretch;gap:clamp(18px,3vw,44px);padding:0 clamp(18px,4vw,56px)}
+.tel .vetro{position:relative;flex:none;width:min(46%,290px);margin-top:18px;border:7px solid #0b1220;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#0b1220}
+.tel .detto{align-self:center;font-family:var(--tit);font-weight:600;font-size:clamp(1.05rem,1.6vw,1.6rem);line-height:1.25;color:var(--ink);text-wrap:balance}
+.lato h2{font-size:clamp(1.75rem,3.3vw,2.85rem);line-height:1.12;letter-spacing:-.03em;color:var(--ink);margin-bottom:24px}
+.lato h3{font-size:1.28rem;line-height:1.35;color:var(--ink);margin-bottom:10px}
+.lato .occh{font:500 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+.lato .txt{max-width:58ch;margin-bottom:22px}
+.lato dl{margin-bottom:26px}
+.lato dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lato dt{color:var(--muted)}
+.lato dd{color:var(--ink);font-weight:600;text-align:right}
+.lato .btn-p{padding:12px 20px}
+.chiaro .btn-p{color:#fff!important}
+.chiaro .btn-p:hover{background:#0a4d92}
+
+@media(max-width:1000px){.apre{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:860px){.lati{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .apre{padding-top:104px;padding-bottom:48px}
+  .hero-btns a{width:100%;justify-content:center}
+  .plancia{--nome:86px}
+  .riga{font-size:.78rem}
+  .riga i{padding:0 5px;font-size:.66rem}
+  .quadro.tel{aspect-ratio:5/6;justify-content:center;padding:0}
+  .tel .vetro{width:min(82%,320px)}
+  .tel .detto{display:none}
+  .strip-row{flex-wrap:wrap!important;overflow:visible!important}
+  .chip{white-space:normal;padding:8px 14px}
+}
+
+/* menu largo quanto l'apertura */
+.nav-in{max-width:none;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.basta{font-size:.85rem;color:var(--muted);margin:-8px 0 16px}
+@media(min-width:641px){.tel~.didasc{visibility:hidden;min-height:0;height:0}}
+
+/* tre telefoni: quello centrale e' la demo animata, gli altri due sono fermi */
+.tasca{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tre{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,30px);background:#e2eaf3;padding:44px clamp(16px,3vw,48px)}
+.tre figure{flex:0 1 230px;min-width:0;box-shadow:0 12px 30px rgba(16,29,48,.25);border-radius:26px}
+.tre figure img{display:block;width:100%;height:auto;border-radius:26px}
+.tre .quadro.centro{flex:0 1 290px;min-width:0;aspect-ratio:945/2048;border-radius:32px;background:#0b1220;box-shadow:0 0 0 7px #0b1220,0 26px 60px rgba(16,29,48,.45)}
+.tasca-t{align-self:center;padding:clamp(40px,4vw,70px) clamp(20px,4vw,56px)}
+.tasca .occh{font:500 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+.tasca h2{font-size:clamp(1.75rem,2.9vw,2.6rem);line-height:1.14;letter-spacing:-.03em;color:var(--ink);margin-bottom:18px}
+.tre-d{min-height:3.4em;max-width:46ch;margin:14px 0 14px}
+.tasca ul{list-style:none;margin-bottom:28px}
+.tasca li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+@media(max-width:960px){.tasca{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .tre{gap:0;padding:32px 0;overflow:hidden}
+  .tre figure{flex:0 0 46%;opacity:.75}
+  .tre figure:first-child{margin-right:-22%}
+  .tre figure:last-child{margin-left:-22%}
+  .tre .quadro.centro{flex:0 0 62%;z-index:2}
+}

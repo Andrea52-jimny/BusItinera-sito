@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="con-indice">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="Funzionalità di BusItinera: agenda della flotta, viaggi senza doppie prenotazioni, preventivi con revisioni, fatturazione elettronica (FatturaPA), permessi su misura, portale autista. Nel cloud, senza installare niente.">
-<link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -288,6 +287,9 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 .ph-chip{display:inline-flex;align-items:center;gap:5px}
 .ic-chip{--isz:13px;color:var(--primary)}
 </style>
+<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="demo.css?v=1">
+<meta name="theme-color" content="#070d18">
 </head>
 <body>
 
@@ -313,23 +315,54 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
   <div class="wrap center">
     <div class="eyebrow">Funzionalità</div>
     <h1 class="h2 rv" style="font-size:clamp(2rem,4.8vw,3.1rem)">Tutto quello che fa BusItinera</h1>
-    <p class="sub rv d1" style="margin:0 auto">Ogni parte del gestionale spiegata in modo semplice, con gli screenshot reali dell'app.</p>
+    <p class="sub rv d1" style="margin:0 auto">Ogni parte del gestionale spiegata in modo semplice, con le schermate vere dell'app.</p>
   </div>
 </section>
+<div class="indice" role="navigation" aria-label="Sezioni della pagina">
+<a href="#calendario">Agenda</a>
+<a href="#gestione">Viaggi</a>
+<a href="#preventivi">Preventivi</a>
+<a href="#autisti">Telefono</a>
+<a href="#anagrafiche">Anagrafiche</a>
+<a href="#amministrazione">Scadenze</a>
+<a href="#fatturazione">Fatture</a>
+<a href="#rifornimenti">Rifornimenti</a>
+<a href="#estero-km">Estero e km</a>
+<a href="#feedback">Feedback</a>
+<a href="#sicurezza">Sicurezza</a>
+<a href="#deploy">Cloud</a>
+</div>
 <!-- CALENDARIO -->
 <section class="sec sec-soft" id="calendario">
   <div class="wrap">
     <div class="split">
-      <figure class="shot rv">
-        <img class="zoom" src="images/calendario.png" data-cap="Calendario — vista mese" alt="BusItinera — vista calendario del mese con viaggi, noleggi e appuntamenti" loading="lazy">
-      </figure>
+      <div data-demo="ufficio">
+    <div class="quadro"><div class="scena">
+<img data-n="calendario" src="demo/calendario.webp" width="1568" height="715" alt="Il calendario mensile di BusItinera, con dati dimostrativi" class=on>
+<img data-n="viaggio" data-src="demo/viaggio.webp" width="1568" height="715" alt="">
+<img data-n="settimana" data-src="demo/settimana.webp" width="1568" height="715" alt="">
+<img data-n="preventivi" data-src="demo/preventivi.webp" width="1568" height="715" alt="">
+<img data-n="fatture" data-src="demo/fatture.webp" width="1568" height="715" alt="">
+<img data-n="veicoli" data-src="demo/veicoli.webp" width="1568" height="715" alt="">
+</div></div>
+    <div class="tappe" role="group" aria-label="Schermate della demo">
+<button type="button" data-vai="calendario" aria-pressed="false">Calendario</button>
+<button type="button" data-vai="viaggio" aria-pressed="false">Viaggio</button>
+<button type="button" data-vai="settimana" aria-pressed="false">Settimana</button>
+<button type="button" data-vai="preventivi" aria-pressed="false">Preventivi</button>
+<button type="button" data-vai="fatture" aria-pressed="false">Fatture</button>
+<button type="button" data-vai="veicoli" aria-pressed="false">Veicoli</button>
+<button type="button" class="ferma" aria-label="Metti in pausa la demo"></button>
+</div>
+    <p class="didasc" data-testo></p>
+      </div>
       <div class="rv d1">
         <div class="eyebrow">L'agenda</div>
         <h2 class="h2">La tua flotta a colpo d'occhio</h2>
         <p class="sub">Aprendo l'agenda vedi subito cosa sta succedendo. È come avere un grande planning appeso al muro, ma sempre aggiornato, consultabile da qualsiasi computer o telefono, e senza cancellature.</p>
         <div class="dlist">
-          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><div><h4>Giorno, settimana o mese</h4><p>Puoi visualizzare la giornata odierna, la settimana intera o tutto il mese con un clic. Ogni viaggio è colorato in base al mezzo, così riconosci al volo i veicoli e il loro impegno.</p></div></div>
-          <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.4v7.2M8.4 12h7.2"/></svg></div><div><h4>Aggiungere un viaggio è immediato</h4><p>Cliccando sulla casella del giorno il modulo si apre con la data già precompilata. Meno passaggi, meno errori.</p></div></div>
+          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><div><h4>Giorno, settimana o mese</h4><p>Con un clic passi dalla giornata di oggi alla settimana o al mese intero. Ogni viaggio è colorato in base al mezzo, così riconosci al volo chi è impegnato e quando.</p></div></div>
+          <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.4v7.2M8.4 12h7.2"/></svg></div><div><h4>Aggiungere un viaggio è immediato</h4><p>Clicchi sulla casella del giorno e il modulo si apre con la data già compilata. Meno passaggi, meno errori.</p></div></div>
           <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h1.4A4.6 4.6 0 0 0 20.8 10c0-3.8-3.9-6.8-8.8-6.8z"/><circle cx="8" cy="10.2" r="1.1"/><circle cx="12" cy="7.8" r="1.1"/><circle cx="16" cy="10.2" r="1.1"/></svg></div><div><h4>Tutto riconoscibile a vista</h4><p>Colori per i mezzi e icone per il tipo di impegno (viaggio, noleggio, appuntamento). Capisci la situazione senza aprire nulla.</p></div></div>
         </div>
       </div>
@@ -373,7 +406,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card rv d1">
         <div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 4.6 5.8v5.3c0 4.6 3.1 8.3 7.4 10.2 4.3-1.9 7.4-5.6 7.4-10.2V5.8z"/><path d="M9 11.8l2.2 2.2 4.1-4.4"/></svg></div>
         <h3>Niente più mezzi o autisti prenotati due volte</h3>
-        <p>Il cuore del programma. Se assegni un mezzo o un autista già impegnato in quelle ore, il sistema ti avvisa prima che tu possa salvare e evidenza mezzi e autisti impegnati.</p>
+        <p>Il cuore del programma. Se assegni un mezzo o un autista già impegnato in quelle ore, il sistema ti avvisa prima del salvataggio ed evidenzia chi è occupato.</p>
         <ul class="clist">
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Il controllo è automatico: non devi preoccupartene</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Vale anche se lo stesso mezzo è già impegnato in un viaggio o noleggio</li>
@@ -384,7 +417,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card rv d2">
         <div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="16.8" rx="2.6"/><path d="M9 4.6V3.5A1.4 1.4 0 0 1 10.4 2.1h3.2A1.4 1.4 0 0 1 15 3.5v1.1z"/><path d="M8.6 10.4h6.8M8.6 14h6.8M8.6 17.6h4"/></svg></div>
         <h3>Il dettaglio del viaggio, sempre a portata</h3>
-        <p>Selezioni un viaggio e vedi tutto: percorso, mezzo, cliente e conti. Con pochi click aggiorni lo stato senza rifare il modulo.</p>
+        <p>Selezioni un viaggio e vedi tutto: percorso, mezzo, cliente e conti. Con pochi clic aggiorni lo stato senza rifare il modulo.</p>
         <ul class="clist">
           <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Percorso apribile su Google Maps, se le indicazioni sono state accese per quel viaggio</li>
           <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Riepilogo economico: prezzo base, extra e totale</li>
@@ -433,7 +466,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         <h3>Preventivi per viaggi e per noleggi</h3>
         <p>Due elenchi separati, così non si mescolano offerte di tipo diverso. Ogni preventivo ha il suo numero e il suo stato.</p>
         <ul class="clist">
-          <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Stati chiari: bozza, inviato, accettato, rifiutato, scaduto</li>
+          <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Stati chiari: bozza, inviato, convertito, sostituito, annullato, scaduto</li>
           <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ricerca per numero, cliente o tratta, con filtro per stato</li>
           <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Cliente scelto dall'anagrafica, senza riscrivere i dati</li>
           <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Preventivo multi-viaggio: più tratte in un unico documento, ognuna con i suoi servizi</li>
@@ -531,7 +564,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="rv">
         <div class="eyebrow gr">Dal telefono</div>
         <h2 class="h2">Il telefono diventa il cruscotto, per chi guida e per chi gestisce</h2>
-        <p class="sub">Due viste dedicate allo schermo piccolo: l&rsquo;autista vede i propri viaggi, titolari e operatori la giornata dell&rsquo;azienda. Semplici, pulite, sempre in tasca.</p>
+        <p class="sub">Due viste dedicate allo schermo piccolo: l&rsquo;autista vede i propri viaggi, titolari e operatori seguono la giornata dell’azienda. Semplici, pulite, sempre in tasca.</p>
         <div class="dlist">
           <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.9 15.3 12l-5 3.1z"/></svg></div><div><h4>Il viaggio in corso, evidenziato</h4><p>La tappa di partenza, le soste e l'arrivo in ordine. Se chi ha pianificato il viaggio ha acceso le indicazioni, sotto ogni luogo compare un pulsante «Indicazioni Maps» che apre la navigazione.</p></div></div>
           <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.6" r="7.5"/><path d="M12 10v3.6l2.3 1.4"/><path d="M9.4 2.6h5.2"/></svg></div><div><h4>Conto alla rovescia sul prossimo viaggio</h4><p>“In partenza tra 45 minuti”, aggiornato in automatico. L'autista sa sempre quando muoversi.</p></div></div>
@@ -542,7 +575,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <div class="ditem"><div class="dicon di-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 10h17.2M8.2 3.4v3.2M15.8 3.4v3.2"/></svg></div><div><h4>Il mese con i tuoi prossimi viaggi</h4><p>Nella vista mese, sotto il calendario, l’elenco dei propri viaggi del mese dal più vicino — data, ora, tratta e mezzo. Si tocca una voce e si apre subito quel giorno.</p></div></div>
           <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v6M14 4h6v6M10 20H4v-6M14 20h6v-6"/></svg></div><div><h4>Un tocco per ingrandire</h4><p>Toccando la scheda di un viaggio si apre a tutto schermo, con i caratteri più grandi: comoda da leggere a colpo d’occhio anche sui telefoni piccoli. Si chiude con la X.</p></div></div>
           <div class="ditem"><div class="dicon di-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/><path d="M3.4 10h17.2M8.2 3.4v3.2M15.8 3.4v3.2"/></svg></div><div><h4>Chi gestisce vede tutta l’azienda</h4><p>Titolari e operatori che guidano anche loro ritrovano nel calendario del telefono <strong>tutti i viaggi</strong>, non solo i propri, con i propri marcati per distinguerli a colpo d’occhio. Il riquadro del viaggio in corso resta invece sul solo viaggio che stanno facendo.</p></div></div>
-          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="2.4" width="11.6" height="19.2" rx="2.4"/><path d="M10.6 5.6h2.8"/><path d="M9 12.4h6M9 15.6h4"/></svg></div><div><h4>Dal telefono si consulta, non si modifica</h4><p>Viaggi, noleggi e appuntamenti si aprono ingranditi in sola lettura, e <strong>nessuno</strong> li modifica dal telefono &mdash; titolare compreso. Uno schermo stretto, una mano sola, un tocco involontario: spostare un viaggio per sbaglio &egrave; un danno difficile da accorgersene. La modifica resta al computer; i chilometri e &laquo;Viaggio completato&raquo; dell&rsquo;autista restano dove sono sempre stati.</p></div></div>
+          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="2.4" width="11.6" height="19.2" rx="2.4"/><path d="M10.6 5.6h2.8"/><path d="M9 12.4h6M9 15.6h4"/></svg></div><div><h4>Dal telefono si consulta, non si modifica</h4><p>Viaggi, noleggi e appuntamenti si aprono ingranditi in sola lettura, e <strong>nessuno</strong> li modifica dal telefono &mdash; titolare compreso. Uno schermo stretto, una mano sola, un tocco involontario: spostare un viaggio per sbaglio è facile, e accorgersene è difficile. La modifica resta al computer; i chilometri e &laquo;Viaggio completato&raquo; dell&rsquo;autista restano dove sono sempre stati.</p></div></div>
           <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div><h4>Una sola campanella</h4><p>Scadenze dei mezzi, patenti, pagamenti e messaggi personali in un elenco solo, ordinato per urgenza: prima ci&ograve; che &egrave; scaduto, poi ci&ograve; che scade oggi. Le notifiche si segnano lette; le scadenze, che restano finch&eacute; non le risolvi, si rimandano di una settimana.</p></div></div>
         </div>
       </div>
@@ -602,7 +635,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <div class="center" style="margin-bottom:56px">
       <div class="eyebrow or">Amministrazione</div>
       <h2 class="h2 rv">Pagamenti e conti sotto controllo</h2>
-      <p class="sub rv d1">Gli strumenti che trasformano il caos amministrativo in un flusso ordinato &mdash; comprese le scadenze che l&rsquo;app tiene d&rsquo;occhio al posto tuo.</p>
+      <p class="sub rv d1">Pagamenti, esportazioni e ricerche in ordine, comprese le scadenze che l’app tiene d’occhio al posto tuo.</p>
     </div>
     <div class="grid3">
       <div class="card rv"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.7a6 6 0 1 0-12 0c0 5.8-2.4 7.3-2.4 7.3h16.8S18 14.5 18 8.7"/><path d="M13.7 19.5a2 2 0 0 1-3.4 0"/></svg></div><h3>Avvisi sui pagamenti</h3><p>Una campanella ti segnala i pagamenti in scadenza o già scaduti, con i giorni di ritardo, il nome del cliente, l'importo e i contatti: sai chi sollecitare senza cercare tra le carte. Da qui, con <strong>Incassato</strong>, segni pagato un acconto o un saldo e la voce sparisce subito, senza riaprire il viaggio.</p></div>
@@ -698,18 +731,18 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card rv d4">
         <div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.2"/><path d="M8.2 10.2 12 14l3.8-3.8"/><path d="M4 16.4v2.4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.4"/></svg></div>
         <h3>Sai quali XML sono già usciti di qui</h3>
-        <p>«Questa fattura l’ho già passata al commercialista?» è una domanda che torna, e la risposta stava a memoria. Ora l’elenco se la ricorda: di ogni fattura sai se il file è stato scaricato e quando.</p>
+        <p>«Questa fattura l’ho già passata al commercialista?» è una domanda che torna spesso. La risposta è nell’elenco: di ogni fattura sai se il file è stato scaricato, e quando.</p>
         <ul class="clist">
           <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>L’archivio ZIP si fa <strong>spuntando le fatture in elenco</strong>, e il pulsante dice quante ne hai scelte</li>
           <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Un contrassegno «scaricato» con la data, e quante volte se più d’una</li>
-          <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Nessun limite di scarico: un file si perde, il commercialista lo richiede, il trimestre si rifà</li>
-          <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Sbirciare l’anteprima non conta: solo lo scarico vero segna la fattura</li>
+          <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Nessun limite: puoi riscaricare lo stesso file ogni volta che serve</li>
+          <li><svg class="tick-v" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Aprire l’anteprima non conta: la fattura si segna solo quando scarichi il file</li>
         </ul>
       </div>
       <div class="card rv d4">
         <div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="5.8" width="18.8" height="12.4" rx="2.4"/><path d="M11.4 14.6a3.2 3.2 0 1 1 0-5.2"/><path d="M6.8 11.2h4.4M6.8 12.8h4.4"/><path d="M15.2 13.4l1.5 1.5 3-3.2"/></svg></div>
         <h3>L’incasso segnato una volta, sui servizi che copre</h3>
-        <p>Una fattura riepilogativa chiude dieci servizi con un bonifico solo, e spuntare i viaggi uno per uno era un lavoro a mano che si dimenticava a metà. La colonna «Incassato» lo fa in un passaggio.</p>
+        <p>Una fattura riepilogativa chiude dieci servizi con un bonifico solo, e la colonna «Incassato» li segna pagati tutti insieme, senza spuntare i viaggi uno per uno.</p>
         <ul class="clist">
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Premi «Incassa», l’app ti dice cosa sta per fare, e <strong>tutti i viaggi e i noleggi coperti</strong> risultano pagati</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Spariscono dagli avvisi «da incassare» subito, non il giorno dopo</li>
@@ -725,7 +758,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <div class="card-ic ic-b" style="margin-bottom:0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 9.6 12 4.2l8.6 5.4"/><path d="M5.8 9.8v8M10 9.8v8M14 9.8v8M18.2 9.8v8"/><path d="M3 20.6h18"/></svg></div>
           <h3 style="font-size:1.25rem">Enti pubblici e clienti in scissione dell’IVA</h3>
         </div>
-        <p style="margin-bottom:16px">Se lavori con la Pubblica Amministrazione, BusItinera genera la fattura nel formato corretto per la PA e ti guida sui dati richiesti dagli enti, così il documento è completo già alla prima emissione. E la scissione dei pagamenti non è più una cosa da soli enti pubblici: esistono aziende private che versano l’IVA loro all’Erario, e ora puoi fatturarle come vanno fatturate.</p>
+        <p style="margin-bottom:16px">Se lavori con la Pubblica Amministrazione, BusItinera genera la fattura nel formato corretto per la PA e ti guida sui dati richiesti dagli enti, così il documento è completo già alla prima emissione. La scissione dei pagamenti vale anche per le aziende private che versano direttamente l’IVA all’Erario.</p>
         <div class="grid2" style="gap:16px">
           <ul class="clist" style="margin-top:0">
             <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Formato dedicato alla Pubblica Amministrazione, con la <strong>scissione dei pagamenti</strong> sempre attiva: verso l’ente è un obbligo di legge, non una scelta</li>
@@ -794,9 +827,9 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
     <figure class="shot shot-single rv d2" style="max-width:860px"><img class="zoom" src="images/rifornimenti.png" data-cap="Veicoli &rarr; Rifornimenti: spesa, prezzo medio, chilometri e consumi del periodo" alt="Storico dei rifornimenti con i conti del periodo" loading="lazy"><figcaption>Veicoli &rarr; Rifornimenti: i conti del periodo in cima, ogni pieno con imponibile, prezzo al litro e servizio collegato</figcaption></figure>
 
-    <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:760px;margin-left:auto;margin-right:auto"><strong style="color:var(--ink)">Il prezzo del carburante in sede non arriva al telefono dell'autista.</strong> Non è nascosto in interfaccia, dove basterebbe un po' di curiosità per leggerlo: non viene proprio mandato. L'autista manda litri e spunta, il conto lo fa il server, e un costo mandato lo stesso viene ignorato — così non lo si può nemmeno dedurre a tentativi. L'amministratore invece vede tutto: costo, imponibile e prezzo al litro.</p>
+    <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:760px;margin-left:auto;margin-right:auto"><strong style="color:var(--ink)">Il prezzo del carburante in sede non arriva al telefono dell'autista.</strong> L'autista indica solo i litri e il conto lo fa il gestionale. L'amministratore invece vede tutto: costo, imponibile e prezzo al litro.</p>
 
-    <p class="center rv d2" style="margin-top:18px;color:var(--muted);font-size:.95rem;max-width:720px;margin-left:auto;margin-right:auto">Un autista corregge i propri rifornimenti per <strong style="color:var(--ink)">48 ore</strong>; dopo, quella riga è un dato su cui qualcuno ha fatto i conti e serve un amministratore. Ogni inserimento, modifica ed eliminazione resta nel registro attività.</p>
+    <p class="center rv d2" style="margin-top:18px;color:var(--muted);font-size:.95rem;max-width:720px;margin-left:auto;margin-right:auto">Un autista corregge i propri rifornimenti per <strong style="color:var(--ink)">48 ore</strong>; dopo, per modificarli serve un amministratore. Ogni inserimento, modifica ed eliminazione resta nel registro attività.</p>
   </div>
 </section>
 
@@ -858,12 +891,12 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card rv d1">
         <div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 14h.01M17.5 14h.01M21 14h.01M14 17.5h.01M17.5 17.5h.01M21 21h.01M14 21h.01"/></svg></div>
         <h3>I cartelli si fanno per tutta la flotta in una volta</h3>
-        <p>Perché il caso vero non è stampare un cartello: è attrezzare la flotta una volta sola, col laminatore acceso.</p>
+        <p>Prepari i cartelli di tutti i mezzi in un solo passaggio, pronti da stampare e plastificare.</p>
         <ul class="clist">
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Spunti i mezzi — o tutti — e ne esce un documento <strong>A4, una pagina per mezzo</strong>, da stampare o salvare in PDF</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Il QR è grande 88mm, perché la distanza vera da cui un passeggero seduto lo guarda è due metri. Il logo dell'azienda è in evidenza e il nome del mezzo si legge in basso, per chi attacca i cartelli e non deve sbagliare bus</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Un interruttore sulla riga di ogni mezzo sospende la raccolta solo per quello: il bus in officina, quello appena venduto, quello col cartello staccato. Quello generale resta e comanda su tutto</li>
-          <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Il cartello porta il nome e il logo della tua azienda, la domanda grande e tre righe che smontano i motivi per cui di solito una recensione non la si lascia</li>
+          <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Il cartello porta il nome e il logo della tua azienda, la domanda grande e tre righe che spiegano quanto è semplice lasciare un voto</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>L'elenco è anche una diagnosi: dice quali cartelli stanno portando voti e quali no. «Creato, nessuna scansione» dopo settimane vuol dire quasi sempre che si è staccato</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Se un codice finisce dove non deve, lo rigeneri: i cartelli vecchi di quel mezzo smettono di funzionare, i voti già ricevuti restano</li>
         </ul>
@@ -889,8 +922,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         <div class="dlist">
           <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.4c0-3.8 3.4-6.2 7.4-6.2s7.4 2.4 7.4 6.2"/></svg></div><div><h4>Ruoli e permessi su misura</h4><p>Quattro profili pronti all'uso e, se serve, interruttori per accendere o spegnere singole capacità (preventivi, pagamenti, fatture e altro) utente per utente.</p></div></div>
           <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4a7.5 7.5 0 0 0-7.5 7.5v2.2"/><path d="M19.5 13.8v-1.9A7.5 7.5 0 0 0 15.2 5.1"/><path d="M8.6 12a3.4 3.4 0 0 1 6.8 0v3.4a9.5 9.5 0 0 1-.7 3.6"/><path d="M12 12v4.4a12.5 12.5 0 0 1-.9 4.6"/><path d="M6.6 17.6a9.3 9.3 0 0 0 .9-3.6V12"/></svg></div><div><h4>Ingresso protetto: password, due passaggi o impronta</h4><p>Password robuste e, per chi gestisce l'azienda, l'autenticazione a due fattori come per l'home banking. In pi&ugrave; si pu&ograve; entrare con l'<strong>impronta digitale o il volto</strong>, senza digitare nulla: comodo soprattutto per gli autisti dal telefono.</p></div></div>
-          <div class="ditem"><div class="dicon di-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="16.8" rx="2.6"/><path d="M9 4.6V3.5A1.4 1.4 0 0 1 10.4 2.1h3.2A1.4 1.4 0 0 1 15 3.5v1.1z"/><path d="M8.6 10.4h6.8M8.6 14h6.8M8.6 17.6h4"/></svg></div><div><h4>Registro attività</h4><p>Ogni operazione importante resta tracciata: chi ha fatto cosa e quando, con filtri per tipo e conservazione nel tempo. Utile per controllo e trasparenza.</p></div></div>
-          <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.6" ry="3.3"/><path d="M4.4 5.8v12.4c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3V5.8"/><path d="M4.4 12c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3"/></svg></div><div><h4>Backup automatici</h4><p>I dati vengono salvati ogni giorno e le copie conservate per due settimane. Anche se qualcosa va storto, non si perde nulla.</p></div></div>
+          <div class="ditem"><div class="dicon di-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="16.8" rx="2.6"/><path d="M9 4.6V3.5A1.4 1.4 0 0 1 10.4 2.1h3.2A1.4 1.4 0 0 1 15 3.5v1.1z"/><path d="M8.6 10.4h6.8M8.6 14h6.8M8.6 17.6h4"/></svg></div><div><h4>Registro attività</h4><p>Ogni operazione importante resta tracciata: chi ha fatto cosa e quando, con filtri per tipo e conservazione nel tempo. Utile quando serve ricostruire cosa è successo.</p></div></div>
+          <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.6" ry="3.3"/><path d="M4.4 5.8v12.4c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3V5.8"/><path d="M4.4 12c0 1.8 3.4 3.3 7.6 3.3s7.6-1.5 7.6-3.3"/></svg></div><div><h4>Backup automatici</h4><p>I dati vengono salvati ogni giorno e le copie conservate per due settimane. Se qualcosa va storto, si riparte dall'ultima copia.</p></div></div>
         </div>
       </div>
       <div class="rv d1">
@@ -926,7 +959,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <div class="center" style="margin-bottom:56px">
       <div class="eyebrow">Dove funziona</div>
       <h2 class="h2 rv">Nel cloud, senza hardware da gestire</h2>
-      <p class="sub rv d1">Niente da installare e niente da manutenere: apri il browser e c&rsquo;è già tutto. Al resto &mdash; server, aggiornamenti, copie di sicurezza &mdash; pensiamo noi.</p>
+      <p class="sub rv d1">Niente da installare e niente da manutenere: apri il browser e c&rsquo;è già tutto. Al resto, cioè server, aggiornamenti e copie di sicurezza, penso io.</p>
     </div>
     <div class="grid2">
       <div class="card deploy-card rv">
@@ -961,14 +994,14 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
   <div class="wrap">
     <div class="center" style="margin-bottom:56px">
       <div class="eyebrow">Sempre acceso</div>
-      <h2 class="h2 rv">I tuoi dati vivono in un grande centro dati, non su un computer in ufficio</h2>
-      <p class="sub rv d1">BusItinera non gira su un server in azienda che si spegne se salta la corrente o cade la linea. Vive in uno dei centri dati pi&ugrave; grandi e sicuri d&rsquo;Italia, pensato per non fermarsi mai. Se a te va via la luce in ufficio, l&rsquo;app continua a funzionare &mdash; dal telefono, da casa, da ovunque tu sia.</p>
+      <h2 class="h2 rv">I tuoi dati sono in un centro dati, non su un computer in ufficio</h2>
+      <p class="sub rv d1">BusItinera non gira su un server in azienda che si spegne se salta la corrente o cade la linea. È ospitato in un centro dati italiano, con alimentazione e connessione di riserva. Se a te va via la luce in ufficio, l&rsquo;app continua a funzionare &mdash; dal telefono, da casa, da ovunque tu sia.</p>
     </div>
     <div class="grid2">
       <div class="card deploy-card rv">
         <div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg></div>
-        <h3>Non si ferma mai</h3>
-        <p>Corrente e connessione sono garantite giorno e notte, con sistemi di riserva che intervengono da soli. Niente blackout, niente &ldquo;oggi il gestionale non va&rdquo;.</p>
+        <h3>Continua a lavorare anche se in ufficio manca la corrente</h3>
+        <p>Nel centro dati, alimentazione e connessione hanno sistemi di riserva che intervengono da soli. Un blackout in sede non blocca il gestionale.</p>
         <ul class="clist">
           <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Sempre disponibile, 24 ore su 24</li>
           <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Corrente e connessione con riserve automatiche</li>
@@ -978,15 +1011,15 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card deploy-card rv d1">
         <div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
         <h3>Custoditi in Italia</h3>
-        <p>I dati della tua azienda sono conservati in un centro dati italiano tra i pi&ugrave; sicuri che esistano, sorvegliato di continuo, con copie di sicurezza fatte ogni giorno in automatico.</p>
+        <p>I dati della tua azienda sono conservati in un centro dati italiano, sorvegliato di continuo, con copie di sicurezza fatte ogni giorno in automatico.</p>
         <ul class="clist">
-          <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Centro dati in Italia (Aruba), tra i pi&ugrave; affidabili al mondo</li>
+          <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Centro dati in Italia (Aruba)</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Copie di sicurezza automatiche, tutti i giorni</li>
           <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Collegamento cifrato: i dati viaggiano protetti</li>
         </ul>
       </div>
     </div>
-    <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:680px;margin-left:auto;margin-right:auto">L&rsquo;affidabilit&agrave; di una grande infrastruttura, senza che tu debba pensarci. <strong style="color:var(--ink)">Tu apri il browser, al resto pensiamo noi.</strong></p>
+    <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:680px;margin-left:auto;margin-right:auto">L&rsquo;affidabilit&agrave; di una grande infrastruttura, senza che tu debba pensarci. <strong style="color:var(--ink)">Tu apri il browser, al resto penso io.</strong></p>
   </div>
 </section>
 
@@ -1060,6 +1093,8 @@ function inviaForm(){
   window.location.href=`mailto:busitinera@gmail.com?subject=Richiesta demo BusItinera — ${encodeURIComponent(nome)}&body=${corpo}`;
 }
 </script>
+<script src="demo.js?v=1" defer></script>
+<script src="sito.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
 </html>

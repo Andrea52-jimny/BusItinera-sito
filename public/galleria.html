@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="BusItinera: pianifica viaggi, evita doppie prenotazioni di mezzi e autisti, gestisci pagamenti e clienti. Gli autisti vedono i loro viaggi sul telefono. Sul tuo server o nel cloud.">
-<link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -281,6 +280,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 @media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
   .band-item::before{display:none!important}.band{padding:38px 24px}}
 </style>
+<link rel="stylesheet" href="tema.css?v=1">
+<meta name="theme-color" content="#070d18">
 </head>
 <body>
 
@@ -305,8 +306,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
   <div class="wrap">
     <div class="center" style="margin-bottom:56px">
       <div class="eyebrow vi">Guarda l'app</div>
-      <h2 class="h2 rv">Screenshot reali della dashboard</h2>
-      <p class="sub rv d1">Nessun mockup: sono le schermate vere di BusItinera nella versione più recente — gestionale da ufficio e app da telefono, raggruppate per area. Clicca su un'immagine per ingrandirla.</p>
+      <h2 class="h2 rv">Le schermate vere, area per area</h2>
+      <p class="sub rv d1">Il gestionale che si usa in ufficio e l'app sul telefono, con dati dimostrativi. Tocca o clicca un'immagine per ingrandirla.</p>
     </div>
     <h3 class="gcat rv">Calendario e pianificazione<span>4</span></h3>
     <div class="gallery">
@@ -436,6 +437,7 @@ function inviaForm(){
   window.location.href=`mailto:busitinera@gmail.com?subject=Richiesta demo BusItinera — ${encodeURIComponent(nome)}&body=${corpo}`;
 }
 </script>
+<script src="sito.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
 </html>

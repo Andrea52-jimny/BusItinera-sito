@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="Le novità di BusItinera versione dopo versione: fatturazione elettronica, permessi su misura, preventivi con revisioni, chilometri, viaggi all'estero e altro. Cosa è cambiato e perché è utile.">
-<link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -278,6 +277,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 @media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
   .band-item::before{display:none!important}.band{padding:38px 24px}}
 </style>
+<link rel="stylesheet" href="tema.css?v=1">
+<meta name="theme-color" content="#070d18">
 </head>
 <body>
 
@@ -332,13 +333,13 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         <div class="card tl-card">
           <div class="tl-head"><span class="tl-ver">Versione 1.38</span><span class="tl-date">Novembre 2026</span></div>
           <h3>Le indicazioni stradali si accendono un viaggio alla volta</h3>
-          <p>Sul telefono dell'autista l'indirizzo di destinazione era un collegamento: si toccava e si apriva Google Maps. Ma il percorso che Maps calcola è quello di un'automobile, e non sa né quanto è alta né quanto pesa una corriera. Chi lo segue e rovina il mezzo poi dice, con una certa ragione, che la strada gliel'ha data il gestionale. Ora quel collegamento non nasce più da solo: lo si accende viaggio per viaggio, quando il percorso è adatto al mezzo che lo fa.</p>
+          <p>Sul telefono dell'autista l'indirizzo di destinazione era un collegamento: si toccava e si apriva Google Maps. Ma il percorso che Maps calcola è quello di un'automobile, e non sa né quanto è alta né quanto pesa una corriera. Ora il collegamento si accende viaggio per viaggio, quando il percorso è adatto al mezzo che lo fa.</p>
           <ul class="clist">
             <li><strong>Un interruttore nel modulo del viaggio, subito sotto le tappe</strong>, spento di serie. Chi pianifica il viaggio è anche chi sa se quella strada una corriera la può fare: la decisione sta lì, non nelle impostazioni generali</li>
             <li><strong>Acceso, sul telefono compare un pulsante «Indicazioni Maps»</strong>: uno nella scheda del viaggio, verso la destinazione, e uno per ogni punto nella vista del viaggio in corso, che è quella dove l'autista naviga davvero tappa per tappa</li>
             <li><strong>Il nome del luogo non è più cliccabile in nessun caso</strong>: o non c'è collegamento, o c'è un pulsante che dice cosa fa. Un pulsante con scritto «Indicazioni Maps» non si preme credendo di toccare un'etichetta</li>
-            <li><strong>Spento, il collegamento non esiste nemmeno in ufficio</strong>: toglierlo solo all'autista avrebbe lasciato in piedi la strada per cui il percorso arriva comunque, copiato da una schermata del gestionale</li>
-            <li><strong>I viaggi già in archivio restano senza indicazioni</strong> finché qualcuno non li apre e accende l'interruttore. È il valore prudente applicato allo storico, non una dimenticanza</li>
+            <li><strong>Spento, il collegamento non esiste nemmeno in ufficio</strong>: così nessuno inoltra per sbaglio all'autista un percorso non adatto</li>
+            <li><strong>I viaggi già in archivio restano senza indicazioni</strong> finché qualcuno non li apre e accende l'interruttore. È una scelta di prudenza</li>
           </ul>
         </div>
       </li>
@@ -355,7 +356,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
             <li><strong>Il logo dell'azienda è due volte e mezza più grande</strong>, non solo scalato col foglio: in A5 era una miniatura in un angolo</li>
             <li><strong>Il nome del mezzo in basso a sinistra si legge davvero</strong>: era grigio chiaro e piccolo come la firma dell'app, e serve a chi attacca i cartelli per non sbagliare bus</li>
             <li><strong>Un cartello, una pagina</strong>: prima ne usciva una seconda bianca dietro ognuno</li>
-            <li><strong>Un mezzo sospeso risponde come un mezzo che non esiste.</strong> Se avesse risposto in modo diverso, chi prova codici a caso avrebbe saputo di averne trovato uno buono</li>
+            <li><strong>Un mezzo sospeso risponde come un mezzo che non esiste.</strong> Così chi prova codici a caso non ne ricava alcuna informazione</li>
           </ul>
         </div>
       </li>
@@ -371,9 +372,9 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
             <li><strong>L'alimentazione diventa un dato del mezzo</strong> (diesel, benzina, GPL, elettrico), accanto al tipo: è lei a decidere quale dei quattro prezzi vale per quel veicolo</li>
             <li><strong>Spunta «Rifornimento in sede» nel modulo di rifornimento</strong>: spuntandola spariscono Costo e Distributore, perché il primo lo calcola il gestionale e il secondo in sede è la sede. Restano i chilometri e i litri</li>
             <li><strong>Se per quell'alimentazione non c'è un prezzo, la spunta non compare.</strong> Un prezzo lasciato vuoto vale «in sede questo carburante non si eroga», e i mezzi senza alimentazione dichiarata non la vedono affatto</li>
-            <li><strong>Il prezzo aziendale non arriva al telefono di chi non deve conoscerlo.</strong> Non è nascosto in interfaccia: non viene proprio mandato. Il conto lo fa il server, e un costo mandato lo stesso viene ignorato, così non lo si può nemmeno dedurre a tentativi. L'amministratore invece vede tutto, costo e prezzo al litro</li>
+            <li><strong>Il prezzo aziendale non arriva al telefono di chi non deve conoscerlo.</strong> Il conto lo fa il gestionale, e all'autista restano da indicare i litri. L'amministratore invece vede tutto, costo e prezzo al litro</li>
             <li><strong>Il costo si congela nella riga</strong>: cambiando domani il prezzo in sede, i rifornimenti di ieri non si riscrivono</li>
-            <li><strong>Impaginazione dei Dati Azienda rifatta</strong>: la pagina aveva tre buchi veri, fino a 337px di spazio morto accanto a una card bassa. Ora Contatti e Siti stanno impilati nella stessa colonna, Testi dei documenti e Banche prendono tutta la riga, e la pagina è un terzo più corta</li>
+            <li><strong>Impaginazione dei Dati Azienda rifatta</strong>: Contatti e Siti stanno nella stessa colonna, Testi dei documenti e Banche occupano tutta la riga, e la pagina è un terzo più corta</li>
           </ul>
         </div>
       </li>
@@ -390,7 +391,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
             <li><strong>I chilometri del noleggio stanno dietro un interruttore</strong>, perché di solito si compilano alla riconsegna; scegliendo il mezzo si precompilano da soli, e in quel caso l'interruttore si apre da sé — un campo compilato dentro un blocco chiuso finirebbe nel salvataggio senza che nessuno l'abbia visto</li>
             <li><strong>«Come paga» è una coppia di pulsanti</strong> anche su noleggio e preventivo, al posto delle due tendine che si chiamavano quasi uguale</li>
             <li><strong>Tutti e quattro i moduli hanno ora la stessa larghezza e un'altezza ferma.</strong> Il preventivo si allargava solo per il tipo viaggio, quindi cambiava misura a metà compilazione; e l'altezza, che prima la decideva il contenuto, faceva saltare il riquadro a ogni cambio di scheda</li>
-            <li><strong>Via la barra «Viaggio / Noleggio / Appuntamento» dentro i moduli.</strong> Non era una scelta innocua: cambiare tipo chiudeva il modulo aperto e ne riapriva uno vuoto, buttando via tutto quello che era stato scritto, senza chiedere conferma. Il tipo si sceglie prima, dai tre pulsanti di «Pianifica»</li>
+            <li><strong>Via la barra «Viaggio / Noleggio / Appuntamento» dentro i moduli.</strong> Cambiare tipo a metà compilazione faceva perdere i dati già scritti. Ora il tipo si sceglie prima, dai tre pulsanti di «Pianifica»</li>
             <li><strong>«Data e ora riconsegna» non è più segnata come obbligatoria</strong>, perché non lo è: un noleggio senza data di fine il gestionale lo accetta e il calendario dei mezzi lo gestisce già</li>
           </ul>
         </div>
@@ -419,10 +420,10 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <h3>Le fatture dicono cosa è uscito di qui e cosa è stato incassato</h3>
           <p>Una fattura emessa finiva in elenco con un numero e uno stato, e lì si fermava. Se quell'XML era già stato passato al commercialista, se i soldi erano arrivati, se il cliente aveva pagato alla partenza: erano cose che si tenevano a mente o su un foglio a parte. Ora le tiene il gestionale, e lo stato della fattura chiama le cose col loro nome.</p>
           <ul class="clist">
-            <li><strong>La scissione dei pagamenti non è più una cosa da enti pubblici</strong>: esiste il caso opposto e prima era inesprimibile. Società controllate dallo Stato o da enti pubblici e società quotate in borsa ricevono una fattura normale, ma l'IVA la versano loro all'Erario. Ora è una proprietà del cliente, spuntabile su chiunque abbia la partita IVA, e verso la Pubblica Amministrazione resta attiva per obbligo di legge</li>
-            <li><strong>«XML creato» al posto di «Inviato allo SDI»</strong>: BusItinera prepara il file della fattura elettronica, non lo trasmette all'Agenzia delle Entrate, e non l'ha mai fatto. Il nome vecchio prometteva un invio che non avveniva, e davanti a una fattura rifiutata mandava a cercare il problema nel posto sbagliato</li>
-            <li><strong>L'archivio XML si fa spuntando le fatture che servono</strong>: una colonna di caselle in elenco e il pulsante che dice quante ne hai scelte. Al posto della finestra che chiedeva anno e mesi, che rispondeva alla domanda sbagliata — chi esporta sa quali fatture gli servono, non in che periodo cadono</li>
-            <li><strong>Un contrassegno dice quali XML sono già usciti</strong>, con la data e quante volte. Riscaricarli non è limitato in nessun modo: un file si perde, il commercialista lo richiede, il trimestre si rifà. Il contrassegno serve a raccontare cosa è successo, non a mettere un blocco</li>
+            <li><strong>La scissione dei pagamenti non è più una cosa da enti pubblici</strong>: vale anche per alcuni clienti privati. Società controllate dallo Stato o da enti pubblici e società quotate in borsa ricevono una fattura normale, ma versano direttamente l'IVA all'Erario. Ora è una proprietà del cliente, spuntabile su chiunque abbia la partita IVA, e verso la Pubblica Amministrazione resta attiva per obbligo di legge</li>
+            <li><strong>«XML creato» al posto di «Inviato allo SDI»</strong>: BusItinera prepara il file della fattura elettronica, non lo trasmette all'Agenzia delle Entrate, e il nuovo nome lo dice con chiarezza</li>
+            <li><strong>L'archivio XML si fa spuntando le fatture che servono</strong>: una colonna di caselle in elenco e il pulsante che dice quante ne hai scelte. Sostituisce la finestra che chiedeva anno e mesi</li>
+            <li><strong>Un contrassegno dice quali XML sono già usciti</strong>, con la data e quante volte. Puoi riscaricarli ogni volta che serve: il contrassegno informa, non blocca</li>
             <li><strong>Colonna «Incassato», pensata per le fatture riepilogative</strong>: un bonifico solo chiude dieci servizi. Premi «Incassa», l'app ti dice cosa sta per fare, e tutti i viaggi e i noleggi coperti da quel documento risultano pagati e spariscono dagli avvisi. Togliendo l'incasso i viaggi restano pagati, perché lì il pagamento è un fatto e non una conseguenza del documento</li>
             <li><strong>Modalità «Pagamento effettuato» per chi incassa alla partenza e fattura dopo</strong>: se il viaggio risulta già pagato l'editor la propone da sola. In stampa esce «Totale da pagare 0», senza scadenza e senza IBAN, perché non c'è niente da versare e non ha senso dire dove</li>
           </ul>
@@ -468,7 +469,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <ul class="clist">
             <li><strong>Una scheda Rifornimenti nel portale autista</strong>: costo, litri e chilometri in pochi secondi. Non si cerca il mezzo in un elenco — compaiono quelli dei propri servizi, da 24 ore prima a 24 ore dopo, perché il pieno si fa spesso al rientro</li>
             <li><strong>Il prezzo al litro si calcola mentre scrivi</strong>, con un avviso se esce da ogni scala plausibile: è il modo più veloce per accorgersi di una virgola sbagliata prima di salvare</li>
-            <li><strong>Al distributore la rete è quella che è</strong>: se il salvataggio non passa, quello che è stato scritto resta come bozza su quel telefono e si ritrova con «Riprendi»</li>
+            <li><strong>Al distributore la rete può mancare</strong>: se il salvataggio non riesce, quello che è stato scritto resta come bozza su quel telefono e si ritrova con «Riprendi»</li>
             <li><strong>La vista di controllo in Veicoli → Rifornimenti</strong>: filtri per mezzo, autista e periodo, e in cima litri, spesa IVA inclusa con l'imponibile scorporato, prezzo medio al litro, chilometri e consumo. Si scarica tutto per il foglio di calcolo</li>
             <li><strong>I consumi fuori riga si vedono</strong>: quando un tratto si discosta di oltre il 25% dalla media di quel mezzo, la riga viene evidenziata. Un consumo che sale all'improvviso è spesso un guasto che non si è ancora manifestato</li>
             <li><strong>I chilometri del pieno aggiornano il contachilometri del mezzo</strong>, così l'anagrafica resta allineata senza che nessuno la ritocchi a mano</li>
@@ -642,7 +643,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <ul class="clist">
             <li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><strong>Pulsante Novit&agrave;</strong> nel menu laterale: apri la pagina degli aggiornamenti senza doverla cercare</li>
             <li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><strong>Puntino di avviso</strong> quando esce una nuova versione con novit&agrave;; sparisce dopo che l&rsquo;hai aperta</li>
-            <li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><strong>Guida integrata aggiornata</strong> con le ultime funzioni: campo Stato del cliente, indirizzi automatici, totale del viaggio e editor della fattura</li>
+            <li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><strong>Guida integrata aggiornata</strong> con le ultime funzioni: campo Stato del cliente, indirizzi automatici, totale del viaggio ed editor della fattura</li>
           </ul>
         </div>
       </li>
@@ -878,7 +879,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <h3>Le fondamenta: multi-azienda e sicurezza</h3>
           <p>La base su cui è costruito tutto il resto.</p>
           <ul class="clist">
-            <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ogni azienda ha la sua installazione, sul proprio server o nel cloud</li>
+            <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ogni azienda ha il suo spazio separato, con i propri dati</li>
             <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Sicurezza di serie: accessi protetti e backup automatici</li>
             <li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Personalizzazioni come logo e colori, senza perdere gli aggiornamenti</li>
           </ul>
@@ -933,6 +934,7 @@ function inviaForm(){
   window.location.href=`mailto:busitinera@gmail.com?subject=Richiesta demo BusItinera — ${encodeURIComponent(nome)}&body=${corpo}`;
 }
 </script>
+<script src="sito.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
 </html>

@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="BusItinera: pianifica viaggi, evita doppie prenotazioni di mezzi e autisti, gestisci preventivi, fatturazione elettronica, pagamenti e clienti. Gli autisti vedono i loro viaggi sul telefono. Nel cloud, senza installare niente.">
-<link rel="stylesheet" href="fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -292,6 +291,10 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 .card.nw:nth-child(2) .nw-ver{color:var(--primary);background:var(--primary-soft)}
 .card.nw:nth-child(3) .nw-ver{color:var(--green);background:var(--green-soft)}
 </style>
+<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="demo.css?v=1">
+<link rel="stylesheet" href="home.css?v=1">
+<meta name="theme-color" content="#070d18">
 </head>
 <body>
 
@@ -311,30 +314,106 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <button class="mob-tog" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-logo rv"><img src="logo.png" alt="BusItinera"></div>
-    <h1 class="rv d1">L'<span class="hl">agenda digitale</span> della tua flotta, <span class="hl2">sempre aggiornata</span></h1>
-    <p class="hero-p rv d2">BusItinera sostituisce quaderni, fogli Excel e messaggi sparsi con un unico posto in cui fare il preventivo, pianificare il viaggio, sapere sempre quale mezzo e quale autista è libero, emettere la fattura elettronica e tenere sotto controllo pagamenti e scadenze. <br><strong>Gli autisti vedono i loro viaggi direttamente sul telefono.</strong><br></p>
-    <div class="hero-btns rv d3">
+<!-- APERTURA -->
+<section class="apre largo">
+  <svg class="rotta" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="r1" d="M-20 760 L210 640 L420 800 L760 690 L980 820 L1290 700 L1640 790"/>
+    <path id="r2" d="M-20 150 L300 90 L560 210 L880 80 L1180 170 L1640 60"/>
+    <path class="corsa" d="M-20 760 L210 640 L420 800 L760 690 L980 820 L1290 700 L1640 790"/>
+    <path class="corsa b" d="M-20 150 L300 90 L560 210 L880 80 L1180 170 L1640 60"/>
+    <circle cx="210" cy="640" r="6"/><circle cx="420" cy="800" r="6"/><circle cx="760" cy="690" r="6"/><circle cx="980" cy="820" r="6"/><circle cx="1290" cy="700" r="6"/>
+    <circle cx="300" cy="90" r="6"/><circle cx="560" cy="210" r="6"/><circle cx="880" cy="80" r="6"/><circle cx="1180" cy="170" r="6"/>
+  </svg>
+  <div>
+    <h1>L'<span class="hl">agenda digitale</span> della tua flotta, <span class="hl2">sempre aggiornata</span></h1>
+    <p class="dice">BusItinera sostituisce quaderni, fogli Excel e messaggi sparsi con un unico posto in cui fare il preventivo, pianificare il viaggio, sapere quale mezzo e quale autista è libero ed emettere la fattura elettronica. <strong>Gli autisti vedono i loro viaggi direttamente sul telefono.</strong></p>
+    <div class="hero-btns">
       <a href="#contatti" class="btn-p">Richiedi una demo gratuita
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="funzionalita.html" class="btn-s">Scopri come funziona</a>
+      <a href="#demo" class="btn-s">Guardalo in funzione</a>
     </div>
-    <p class="hero-note rv d3">Nel cloud, pronto all'uso · Attivazione guidata · Demo su misura</p>
+    <p class="hero-note">Nel cloud, pronto all'uso. Attivazione guidata e demo su misura.</p>
   </div>
+  <div class="plancia" id="plancia">
+    <div class="pl-testa"><h2>A quale mezzo lo assegni?</h2><span>Simulazione</span></div>
+    <div class="pl-viaggio">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>
+      <span><b>Verona → Gardaland</b><small>Gita scolastica, dalle 8 alle 13</small></span>
+    </div>
+    <div class="pl-ore" aria-hidden="true"><span>5</span><span>8</span><span>11</span><span>14</span><span>17</span><span>20</span><span>23</span></div>
+    <div class="pl-righe">
+      <button type="button" class="riga" data-nome="Corriera Blu" data-da="6.5" data-a="21" style="--c:#2563eb"><span class="nm">Corriera Blu</span><span class="pista"><i>Verona → Napoli</i></span></button>
+      <button type="button" class="riga" data-nome="Scuolabus Giallo" data-da="7" data-a="9" style="--c:#f5b82e;--t:#2a1c00"><span class="nm">Scuolabus Giallo</span><span class="pista"><i>Scuola</i></span></button>
+      <button type="button" class="riga" data-nome="Pullman Rosso" data-da="14.5" data-a="22" style="--c:#d92626"><span class="nm">Pullman Rosso</span><span class="pista"><i>Verona → Assisi</i></span></button>
+      <button type="button" class="riga" data-nome="Minibus Verde" data-da="10" data-a="16" style="--c:#0f7a41"><span class="nm">Minibus Verde</span><span class="pista"><i>Lazise → Milano</i></span></button>
+    </div>
+    <p class="pl-esito" role="status">Prova tu: scegli un mezzo qui sopra e guarda se è libero.</p>
+  </div>
+</section>
+
+<!-- LE DUE DEMO: schermate vere, dati inventati (vedi demo.js) -->
+<section class="lati" id="demo">
+  <article class="lato largo" data-demo="ufficio">
+    <div class="quadro"><div class="scena">
+<img data-n="calendario" src="demo/calendario.webp" width="1568" height="715" alt="Il calendario mensile di BusItinera, con dati dimostrativi" class=on>
+<img data-n="viaggio" data-src="demo/viaggio.webp" width="1568" height="715" alt="">
+<img data-n="settimana" data-src="demo/settimana.webp" width="1568" height="715" alt="">
+<img data-n="preventivi" data-src="demo/preventivi.webp" width="1568" height="715" alt="">
+<img data-n="fatture" data-src="demo/fatture.webp" width="1568" height="715" alt="">
+<img data-n="veicoli" data-src="demo/veicoli.webp" width="1568" height="715" alt="">
+</div></div>
+    <div class="tappe" role="group" aria-label="Schermate della demo">
+<button type="button" data-vai="calendario" aria-pressed="false">Calendario</button>
+<button type="button" data-vai="viaggio" aria-pressed="false">Viaggio</button>
+<button type="button" data-vai="settimana" aria-pressed="false">Settimana</button>
+<button type="button" data-vai="preventivi" aria-pressed="false">Preventivi</button>
+<button type="button" data-vai="fatture" aria-pressed="false">Fatture</button>
+<button type="button" data-vai="veicoli" aria-pressed="false">Veicoli</button>
+<button type="button" class="ferma" aria-label="Metti in pausa la demo"></button>
+</div>
+    <p class="didasc" data-testo></p>
+    <p class="occh">In ufficio</p>
+    <h2>Il gestionale</h2>
+    <h3>Dal preventivo alla fattura, senza riscrivere niente</h3>
+    <p class="txt">Il preventivo accettato diventa viaggio, e il viaggio diventa fattura. Mezzi e autisti già impegnati vengono segnalati prima di salvare.</p>
+    <dl><div><dt>Agenda</dt><dd>mese, settimana, giorno</dd></div><div><dt>Doppie prenotazioni</dt><dd>bloccate</dd></div><div><dt>Fatture</dt><dd>elettroniche, FatturaPA</dd></div></dl>
+    <a class="btn-p" href="funzionalita.html">Tutte le funzionalità →</a>
+  </article>
+  <article class="lato largo chiaro" data-demo="autista">
+    <div class="quadro tel"><div class="vetro"><div class="scena">
+<img data-n="giorno" src="demo/giorno.webp" width="945" height="2048" alt="Il portale autista sul telefono, con il viaggio in corso e le sue tappe" class=on>
+<img data-n="incorso" data-src="demo/incorso.webp" width="945" height="2048" alt="">
+<img data-n="settimana-autista" data-src="demo/settimana-autista.webp" width="945" height="2048" alt="">
+<img data-n="dettaglio" data-src="demo/dettaglio.webp" width="945" height="2048" alt="">
+<img data-n="mese" data-src="demo/mese.webp" width="945" height="2048" alt="">
+</div></div><p class="detto" data-testo aria-hidden="true"></p></div>
+    <div class="tappe" role="group" aria-label="Schermate della demo">
+<button type="button" data-vai="giorno" aria-pressed="false">Oggi</button>
+<button type="button" data-vai="incorso" aria-pressed="false">In corso</button>
+<button type="button" data-vai="settimana-autista" aria-pressed="false">Settimana</button>
+<button type="button" data-vai="dettaglio" aria-pressed="false">Dettaglio</button>
+<button type="button" data-vai="mese" aria-pressed="false">Mese</button>
+<button type="button" class="ferma" aria-label="Metti in pausa la demo"></button>
+</div>
+    <p class="didasc" data-testo></p>
+    <p class="occh">In viaggio</p>
+    <h2>Il portale autista</h2>
+    <h3>Ogni autista vede i suoi viaggi, e solo quelli</h3>
+    <p class="txt">Partenza, soste e arrivo in ordine, sul telefono che ha già in tasca. A fine servizio inserisce i chilometri e l'ufficio li ritrova nel viaggio.</p>
+    <dl><div><dt>Dove si usa</dt><dd>sul telefono, dal browser</dd></div><div><dt>Accesso</dt><dd>con impronta o volto</dd></div><div><dt>Prezzi e pagamenti</dt><dd>non visibili all'autista</dd></div></dl>
+    <a class="btn-p" href="funzionalita.html#autisti">Scopri il portale autista →</a>
+  </article>
 </section>
 
 <!-- TRUST STRIP -->
 <div class="strip">
   <div class="wrap">
     <div class="strip-row rv">
-      <div class="chip"><span class="dot dot-b"></span>Agenda con vista giorno, settimana e mese</div>
+      <div class="chip"><span class="dot dot-b"></span>Agenda per giorno, settimana e mese</div>
       <div class="chip"><span class="dot dot-o"></span>Niente doppie prenotazioni</div>
       <div class="chip"><span class="dot dot-g"></span>App per gli autisti sul telefono</div>
-      <div class="chip"><span class="dot dot-v"></span>Navigazione Google Maps integrata</div>
+      <div class="chip"><span class="dot dot-v"></span>Indicazioni Google Maps, dove le attivi tu</div>
       <div class="chip"><span class="dot dot-b"></span>Pagamenti sotto controllo</div>
       <div class="chip"><span class="dot dot-o"></span>Preventivi con revisioni</div>
       <div class="chip"><span class="dot dot-b"></span>Fatturazione elettronica (FatturaPA)</div>
@@ -350,32 +429,25 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 </div>
 
 
-<!-- TEASER -->
-<section class="sec sec-soft">
-  <div class="wrap">
-    <figure class="shot rv" style="max-width:920px;margin:0 auto"><img class="zoom" src="images/calendario.png" data-cap="Calendario — vista mese" alt="Il calendario di BusItinera" loading="lazy"><figcaption>Il calendario di BusItinera — la tua flotta a colpo d'occhio</figcaption></figure>
-  </div>
-</section>
-
 <!-- PANORAMICA -->
 <section class="sec">
   <div class="wrap">
     <div class="center" style="margin-bottom:56px">
       <div class="eyebrow">Tutto in un posto</div>
       <h2 class="h2 rv">Cosa fa BusItinera</h2>
-      <p class="sub rv d1">Le funzioni principali in breve, aggiornate all'ultima versione. Apri &ldquo;Funzionalità&rdquo; per vederle in dettaglio, con gli screenshot reali dell'app.</p>
+      <p class="sub rv d1">Le funzioni principali, in breve. Tocca una scheda per vederla nel dettaglio.</p>
     </div>
     <div class="grid4">
       <a href="funzionalita.html#calendario" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><h3>Agenda</h3><p>Vista giorno, settimana e mese, con i mezzi a colpo d'occhio.</p></a>
-      <a href="funzionalita.html#gestione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18M7.5 16.5v1.1M16.5 16.5v1.1"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></div><h3>Viaggi</h3><p>Crei un viaggio in un modulo solo, senza doppie prenotazioni.</p></a>
+      <a href="funzionalita.html#gestione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18M7.5 16.5v1.1M16.5 16.5v1.1"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></div><h3>Viaggi</h3><p>Crei un viaggio in tre passi, senza doppie prenotazioni.</p></a>
       <a href="funzionalita.html#preventivi" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Preventivi</h3><p>Offerta, conferma d'ordine e conversione in viaggio con un clic.</p></a>
-      <a href="funzionalita.html#autisti" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div><h3>Portale autista</h3><p>Ogni autista vede i suoi viaggi sul telefono, con navigazione e inserimento dei km.</p></a>
+      <a href="funzionalita.html#autisti" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div><h3>Portale autista</h3><p>Ogni autista vede i suoi viaggi sul telefono e ci inserisce i chilometri.</p></a>
       <a href="funzionalita.html#anagrafiche" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a2 2 0 0 0 2 2h13"/><path d="M6 4.5h3.6l1.6 2H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/></svg></div><h3>Anagrafiche</h3><p>Mezzi, clienti e autisti sempre in ordine e senza doppioni.</p></a>
-      <a href="funzionalita.html#fatturazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-2.7-1.6L14 21l-2-1.4L10 21l-2.3-1.6L5 21V4a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></svg></div><h3>Fatturazione</h3><p>FatturaPA dal servizio: prima bozza, poi l'XML da passare al commercialista. Divisibile fra più soggetti, con stampa PDF e archivio delle fatture che scegli in elenco.</p></a>
-      <a href="funzionalita.html#fatturazione" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 9.6 12 4.2l8.6 5.4"/><path d="M5.8 9.8v8M10 9.8v8M14 9.8v8M18.2 9.8v8"/><path d="M3 20.6h18"/></svg></div><h3>PA e scissione IVA</h3><p>Comuni, scuole ed enti pubblici con formato dedicato, CIG e CUP. La scissione dei pagamenti vale anche sui clienti privati che la prevedono.</p></a>
-      <a href="funzionalita.html#amministrazione" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.2v4l2.6 1.8"/><path d="M4.8 3.4 2.6 5.5M19.2 3.4 21.4 5.5"/></svg></div><h3>Scadenze e promemoria</h3><p>Bollo, revisione, patenti e pagamenti: l'app ti avvisa a 30, 7 e 1 giorno.</p></a>
+      <a href="funzionalita.html#fatturazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-2.7-1.6L14 21l-2-1.4L10 21l-2.3-1.6L5 21V4a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></svg></div><h3>Fatturazione</h3><p>La fattura elettronica nasce dal viaggio: prima la bozza, poi l'XML da passare al commercialista.</p></a>
+      <a href="funzionalita.html#fatturazione" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 9.6 12 4.2l8.6 5.4"/><path d="M5.8 9.8v8M10 9.8v8M14 9.8v8M18.2 9.8v8"/><path d="M3 20.6h18"/></svg></div><h3>Pubblica Amministrazione</h3><p>Il formato giusto per Comuni, scuole ed enti pubblici, con CIG e CUP.</p></a>
+      <a href="funzionalita.html#amministrazione" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.2v4l2.6 1.8"/><path d="M4.8 3.4 2.6 5.5M19.2 3.4 21.4 5.5"/></svg></div><h3>Scadenze e promemoria</h3><p>Bollo, revisione, patenti e pagamenti: l'app ti avvisa 30, 7 e 1 giorno prima.</p></a>
       <a href="funzionalita.html#autisti" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.7a6 6 0 1 0-12 0c0 5.8-2.4 7.3-2.4 7.3h16.8S18 14.5 18 8.7"/><path d="M13.7 19.5a2 2 0 0 1-3.4 0"/></svg></div><h3>Notifiche sul telefono</h3><p>Nuovo viaggio, cambio di orario, viaggi di domani: l'avviso arriva da solo.</p></a>
-      <a href="funzionalita.html#amministrazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 20.6h17.2"/><path d="M6.6 20.6v-6.2M11 20.6V9.4M15.4 20.6v-8.4M19.8 20.6V6"/></svg></div><h3>Amministrazione</h3><p>Avvisi sui pagamenti, export in Excel e ricerca unica.</p></a>
+      <a href="funzionalita.html#amministrazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 20.6h17.2"/><path d="M6.6 20.6v-6.2M11 20.6V9.4M15.4 20.6v-8.4M19.8 20.6V6"/></svg></div><h3>Amministrazione</h3><p>Avvisi sui pagamenti, esportazione in Excel e ricerca unica.</p></a>
       <a href="funzionalita.html#sicurezza" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4a7.5 7.5 0 0 0-7.5 7.5v2.2"/><path d="M19.5 13.8v-1.9A7.5 7.5 0 0 0 15.2 5.1"/><path d="M8.6 12a3.4 3.4 0 0 1 6.8 0v3.4a9.5 9.5 0 0 1-.7 3.6"/><path d="M12 12v4.4a12.5 12.5 0 0 1-.9 4.6"/><path d="M6.6 17.6a9.3 9.3 0 0 0 .9-3.6V12"/></svg></div><h3>Accessi e sicurezza</h3><p>Ruoli su misura, accesso con impronta o volto, verifica in due passaggi.</p></a>
       <a href="funzionalita.html#deploy" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.4 19.4H7a4.5 4.5 0 0 1-.6-8.95 6 6 0 0 1 11.55 1.7 3.63 3.63 0 0 1-.55 7.25z"/></svg></div><h3>Dove funziona</h3><p>Nel cloud: apri il browser e c'è già tutto.</p></a>
       <a href="funzionalita.html#feedback" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-2.6-.3L3 21l1.4-4.2A8.1 8.1 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.5a8.4 8.4 0 0 1 9 8.5z"/><path d="m12 7.6 1.1 2.3 2.5.3-1.9 1.7.5 2.5-2.2-1.3-2.2 1.3.5-2.5L8.4 10.2l2.5-.3z"/></svg></div><h3>Feedback dei passeggeri</h3><p>Un QR dentro il mezzo: chi ha viaggiato vota in venti secondi.</p></a>
@@ -390,29 +462,60 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
   </div>
 </section>
+<!-- L'APP SUL TELEFONO: quello centrale e' animato (demo "tasca" in demo.js) -->
+<section class="tasca" id="app" data-demo="tasca">
+  <div class="tre">
+    <figure><img src="demo/dettaglio.webp" width="720" height="1560" alt="Il dettaglio di un viaggio sul telefono dell'autista" loading="lazy"></figure>
+    <div class="quadro centro"><div class="scena">
+<img data-n="giorno" src="demo/giorno.webp" width="945" height="2048" alt="Portale autista sul telefono: il viaggio in corso con le sue tappe" class=on>
+<img data-n="settimana-autista" data-src="demo/settimana-autista.webp" width="945" height="2048" alt="">
+<img data-n="mese" data-src="demo/mese.webp" width="945" height="2048" alt="">
+</div></div>
+    <figure><img src="demo/azienda.webp" width="720" height="1560" alt="La schermata da telefono per titolari e operatori: viaggi, scadenze e pagamenti" loading="lazy"></figure>
+  </div>
+  <div class="tasca-t">
+    <p class="occh">Sul telefono</p>
+    <h2>L'azienda in tasca, per chi guida e per chi gestisce</h2>
+    <div class="tappe" role="group" aria-label="Menu dell'app nella demo">
+<button type="button" data-vai="giorno" aria-pressed="false">Giorno</button>
+<button type="button" data-vai="settimana-autista" aria-pressed="false">Settimana</button>
+<button type="button" data-vai="mese" aria-pressed="false">Mese</button>
+<button type="button" class="ferma" aria-label="Metti in pausa la demo"></button>
+    </div>
+    <p class="tre-d" data-testo></p>
+    <ul>
+      <li>Si aggiunge alla schermata Home, senza passare da uno store</li>
+      <li>Avvisa l'autista di un nuovo viaggio o di un cambio di orario</li>
+      <li>Registra il pieno direttamente dal distributore</li>
+      <li>Si apre con l'impronta o con il volto</li>
+    </ul>
+    <a class="btn-s" href="funzionalita.html#autisti">Guarda cosa fa dal telefono</a>
+  </div>
+</section>
+
 <!-- ULTIME NOVITÀ -->
 <section class="sec sec-soft">
   <div class="wrap">
     <div class="center" style="margin-bottom:48px">
       <div class="eyebrow gr">Ultime novità</div>
       <h2 class="h2 rv">Cosa è arrivato di recente</h2>
-      <p class="sub rv d1">BusItinera cresce di continuo. Le tre novità più fresche, in due righe ciascuna.</p>
+      <p class="sub rv d1">Le ultime tre versioni, in due righe ciascuna.</p>
     </div>
     <div class="grid3">
       <a href="novita.html" class="card nw rv" style="text-decoration:none;display:block">
-        <span class="nw-ver">Versione 1.33</span>
-        <h3>Le fatture dicono cosa è uscito e cosa è stato incassato</h3>
-        <p>Quali XML sono già andati al commercialista e quali fatture sono state pagate non si tengono più a mente. La scissione dell'IVA vale anche sui clienti privati che la prevedono.</p>
+        <span class="nw-ver">Versione 1.38</span>
+        <h3>Le indicazioni stradali si accendono un viaggio alla volta</h3>
+        <p>Il percorso di Google Maps è pensato per le automobili, non per una corriera. Ora il pulsante compare sul telefono dell'autista solo nei viaggi in cui lo accendi tu.</p>
       </a>
       <a href="novita.html" class="card nw rv d1" style="text-decoration:none;display:block">
-        <span class="nw-ver">Versione 1.32</span>
-        <h3>I passeggeri dicono com'è andata</h3>
-        <p>Un cartello con un QR dentro il mezzo: si inquadra, si toccano le stelle, si è finito. Il voto arriva già collegato al mezzo e al viaggio, e se è basso lo sai in giornata.</p>
+        <span class="nw-ver">Versione 1.37</span>
+        <h3>Il cartello del QR diventa A4</h3>
+        <p>Si legge anche dal fondo del pullman. E la raccolta dei feedback si può sospendere un mezzo alla volta, per esempio quando è in officina.</p>
       </a>
       <a href="novita.html" class="card nw rv d2" style="text-decoration:none;display:block">
-        <span class="nw-ver">Versione 1.31</span>
-        <h3>Il tuo sito di tracciamento, a un clic dai mezzi</h3>
-        <p>L'indirizzo del servizio di localizzazione si scrive una volta nei dati dell'azienda e il pulsante compare nella schermata Veicoli. Chi non lo usa non vede niente in più.</p>
+        <span class="nw-ver">Versione 1.36</span>
+        <h3>Il carburante di casa si calcola da solo</h3>
+        <p>Con la cisterna in sede l'autista scrive chilometri e litri. Il costo lo fa il gestionale, con il prezzo dichiarato nei dati dell'azienda.</p>
       </a>
     </div>
     <div class="center" style="margin-top:40px">
@@ -428,8 +531,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <h2>In sintesi: cosa ci guadagni</h2>
       <div class="band-grid">
         <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg></div><h4>Meno errori</h4><p>Niente doppie prenotazioni, e i prezzi si scrivono come li dici al cliente</p></div>
-        <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6h3l1.5 3.9-1.9 1.3a11.5 11.5 0 0 0 6 6l1.3-1.9 3.9 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/><path d="M20.4 3.6 3.6 20.4"/></svg></div><h4>Meno telefonate</h4><p>Gli autisti hanno viaggi e navigazione sul telefono</p></div>
-        <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 2.6 4.9 13.1a.6.6 0 0 0 .47 1h5.05l-1.05 7.3 8.53-10.7a.6.6 0 0 0-.47-1h-5.13z"/></svg></div><h4>Meno tempo perso</h4><p>Dal preventivo alla fattura senza riscrivere niente due volte</p></div>
+        <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.6h3l1.5 3.9-1.9 1.3a11.5 11.5 0 0 0 6 6l1.3-1.9 3.9 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2z"/><path d="M20.4 3.6 3.6 20.4"/></svg></div><h4>Meno telefonate</h4><p>Gli autisti trovano viaggi, orari e tappe sul telefono</p></div>
+        <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 2.6 4.9 13.1a.6.6 0 0 0 .47 1h5.05l-1.05 7.3 8.53-10.7a.6.6 0 0 0-.47-1h-5.13z"/></svg></div><h4>Meno tempo perso</h4><p>Dal preventivo alla fattura, i dati si scrivono una volta sola</p></div>
         <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></svg></div><h4>Più controllo</h4><p>Sai chi deve pagarti, quanto consuma ogni mezzo e cosa dicono i passeggeri</p></div>
         <div class="band-item"><div class="bic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.4" width="15" height="10.6" rx="2.6"/><path d="M8 10.4V7.6a4 4 0 0 1 8 0v2.8M12 14.6v2.4"/></svg></div><h4>Dati al sicuro</h4><p>Accessi protetti, backup automatici, registro di chi ha fatto cosa</p></div>
       </div>
@@ -461,9 +564,10 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <div class="fr"><label for="f_referente">Persona di riferimento *</label><input type="text" id="f_referente" placeholder="Mario Rossi" required></div>
         </div>
         <div class="fr-grid">
-          <div class="fr"><label for="f_email">Email *</label><input type="email" id="f_email" placeholder="info@tuaazienda.it" required></div>
+          <div class="fr"><label for="f_email">Email</label><input type="email" id="f_email" placeholder="info@tuaazienda.it"></div>
           <div class="fr"><label for="f_tel">Telefono</label><input type="tel" id="f_tel" placeholder="+39 333 123 4567"></div>
         </div>
+        <p class="basta">Per ricontattarti basta uno dei due, email o telefono.</p>
         <div class="fr"><label for="f_sito">Sito dell'azienda (opzionale)</label><input type="text" id="f_sito" placeholder="www.tuaazienda.it"></div>
         <div class="fr"><label for="f_msg">Messaggio (opzionale)</label><textarea id="f_msg" placeholder="Parlami della tua flotta: quanti mezzi, che servizio offri, quali problemi vuoi risolvere..."></textarea></div>
         <!-- honeypot anti-bot: nascosto agli umani, compilato solo dai bot -->
@@ -601,7 +705,7 @@ async function inviaDemo(ev){
   function show(t, ok){ msg.textContent=t; msg.style.display='block'; msg.style.padding='11px 14px';
     msg.style.borderRadius='10px'; msg.style.fontSize='.9rem'; msg.style.marginBottom='10px';
     msg.style.background = ok ? 'rgba(16,185,129,.12)' : 'rgba(239,68,68,.12)';
-    msg.style.color = ok ? '#059669' : '#dc2626'; }
+    msg.style.color = ok ? '#3ad6a0' : '#ff9c9c'; }
   var azienda=_v('f_azienda'), referente=_v('f_referente'), email=_v('f_email'),
       tel=_v('f_tel'), sito=_v('f_sito'), note=_v('f_msg'), hp=_v('f_website');
   if(!azienda||!referente||(!email&&!tel)){ show('Compila azienda, referente e almeno un contatto (email o telefono).', false); return; }
@@ -642,6 +746,8 @@ async function inviaDemo(ev){
   finally{ if(btn){ btn.disabled=false; btn.innerHTML=old; } }
 }
 </script>
+<script src="sito.js?v=1" defer></script>
+<script src="demo.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
 </html>
