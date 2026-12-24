@@ -6,7 +6,8 @@
  */
 (function () {
   'use strict';
-  if (/[?&]dentro/.test(location.search)) document.documentElement.classList.add('dentro');
+  var DENTRO = /[?&]dentro/.test(location.search);
+  if (DENTRO) document.documentElement.classList.add('dentro');
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var euro = function (n) { return n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' }); };
@@ -51,7 +52,9 @@
       prev: [
         { id: 1, num: anno + '/0024', cli: 'Istituto Comprensivo Dante', da: 'Verona', a: 'Firenze', p: tra(16, 6, 30), r: tra(16, 22), prezzo: 1450, stato: 'Inviato' },
         { id: 2, num: anno + '/0023', cli: 'Comune di Verona', da: 'Verona', a: 'Torino', p: tra(20, 6), r: tra(20, 21), prezzo: 980, stato: 'Bozza' },
-        { id: 3, num: anno + '/0022', cli: 'Rossi Viaggi Srl', da: 'Verona', a: 'Innsbruck', p: tra(-9, 7), r: tra(-8, 20), prezzo: 1950, stato: 'Convertito' }
+        { id: 3, num: anno + '/0022', cli: 'Rossi Viaggi Srl', da: 'Verona', a: 'Innsbruck', p: tra(-9, 7), r: tra(-8, 20), prezzo: 1950, stato: 'Convertito' },
+        { id: 4, num: anno + '/0021', cli: 'Hotel Lago Blu', da: 'Lazise', a: 'Milano', p: tra(-1, 9), r: tra(-1, 19), prezzo: 760, stato: 'Convertito', viaggio: 33 },
+        { id: 5, num: anno + '/0020', cli: 'Parrocchia San Zeno', da: 'Verona', a: 'Assisi', p: tra(2, 5, 30), r: tra(3, 22), prezzo: 1595, stato: 'Convertito', viaggio: 35 }
       ],
       fatt: [
         { id: 1, num: anno + '/0041', cli: 'Rossi Viaggi Srl', desc: 'Verona → Innsbruck', tot: 1950, xml: true, pag: true, viaggio: 31 },
@@ -87,11 +90,12 @@
     veicoli: '<rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
     autista: '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>'
   };
-  var VISTE = [['calendario', 'Calendario'], ['viaggi', 'Viaggi'], ['preventivi', 'Preventivi'], ['fatture', 'Fatture'], ['veicoli', 'Veicoli'], ['autista', 'Telefono autista']];
+  var VISTE = [['calendario', 'Calendario'], ['viaggi', 'Viaggi'], ['preventivi', 'Preventivi'], ['fatture', 'Fatture'], ['veicoli', 'Veicoli'], ['autista', DENTRO ? 'Autista' : 'Telefono autista']];
+  var stretto = function () { return matchMedia('(max-width:640px)').matches; };
   var NUOVO = '<button type="button" class="b p" data-az="nuovo">Nuovo viaggio</button>';
 
   function prove() {
-    var l = [['conflitto', 'Assegna un mezzo già occupato'], ['converti', 'Trasforma un preventivo in viaggio'], ['incassa', 'Crea una fattura e segnala incassata']];
+    var l = [['conflitto', 'Assegna un mezzo già occupato'], ['converti', 'Trasforma un preventivo in viaggio'], ['incassa', 'Crea e incassa una fattura']];
     var n = l.filter(function (x) { return S.prove[x[0]]; }).length;
     return '<div class="prove"><b>' + (n === 3 ? 'Hai provato tutto.' : 'Tre cose da provare:') + '</b>' + l.map(function (x) {
       return S.prove[x[0]] ? '<span class="fatta">✓ ' + x[1] + '</span>' : '<button type="button" data-az="prova" data-k="' + x[0] + '">' + x[1] + '</button>';
@@ -108,17 +112,18 @@
     var da = piu(primo, -((primo.getDay() + 6) % 7)), n = sett ? 1 : Math.ceil(((primo.getDay() + 6) % 7 + new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()) / 7);
     var oggi = +inizio(new Date()), h = '';
     for (var w = 0; w < n; w++) {
-      var lun = piu(da, w * 7), dom = piu(lun, 7), file = [], celle = '', barre = '';
-      for (var g = 0; g < 7; g++) {
-        var d = piu(lun, g);
-        celle += '<button type="button" class="giorno' + (!sett && d.getMonth() !== m.getMonth() ? ' fuori' : '') + (+d === oggi ? ' oggi' : '') + (+d === +S.giorno ? ' scelto' : '') + '" style="grid-column:' + (g + 1) + '/' + (g + 2) + '" data-az="giorno" data-g="' + iso(d) + '" aria-label="' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '"><span>' + d.getDate() + '</span></button>';
-      }
+      var lun = piu(da, w * 7), dom = piu(lun, 7), file = [], celle = '', barre = '', altri = {}, posto = DENTRO && !sett ? (stretto() ? 3 : 2) : 99;
       S.viaggi.filter(function (t) { return t.p < dom && t.r >= lun; }).sort(function (a, b) { return a.p - b.p; }).forEach(function (t) {
         var a = Math.max(0, Math.round((inizio(t.p) - lun) / 864e5)), b = Math.min(6, Math.round((inizio(t.r) - lun) / 864e5)), f = 0;
         while (file[f] !== undefined && file[f] >= a) f++;
         file[f] = b;
+        if (f >= posto) { for (var q = a; q <= b; q++) altri[q] = (altri[q] || 0) + 1; return; }
         barre += '<button type="button" class="ev' + (t.chiuso ? ' chiuso' : '') + '" style="' + stile(t.v) + ';grid-column:' + (a + 1) + '/' + (b + 2) + ';grid-row:' + (f + 2) + '" data-az="apri" data-id="' + t.id + '" title="' + esc(t.num) + '">' + ora(t.p) + ' ' + esc(mezzo(t.v).nome) + ', ' + tratta(t) + '</button>';
       });
+      for (var g = 0; g < 7; g++) {
+        var d = piu(lun, g);
+        celle += '<button type="button" class="giorno' + (!sett && d.getMonth() !== m.getMonth() ? ' fuori' : '') + (+d === oggi ? ' oggi' : '') + (+d === +S.giorno ? ' scelto' : '') + '" style="grid-column:' + (g + 1) + '/' + (g + 2) + '" data-az="giorno" data-g="' + iso(d) + '" aria-label="' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '">' + (altri[g] ? '<i class="altri">+' + altri[g] + '</i>' : '') + '<span>' + d.getDate() + '</span></button>';
+      }
       h += '<div class="sett" style="grid-template-rows:30px' + (sett ? ';min-height:300px' : '') + '">' + celle + barre + '</div>';
     }
     var tit = sett ? 'Settimana del ' + da.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) : m.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
@@ -162,17 +167,37 @@
     }).join('') || '<p>Nessun viaggio assegnato.</p>') + '</div></div><div><label class="c" style="max-width:320px;margin-bottom:18px">Guarda il telefono di<select data-cambia="autista">' + AUTISTI.map(function (a) { return '<option' + (a === S.autista ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label><p style="max-width:52ch">Ogni autista vede solo i propri viaggi, senza prezzi. Inserisci i chilometri o segna un viaggio come completato, poi aprilo dal calendario: l\'ufficio trova già tutto aggiornato.</p></div></div>';
   };
 
+  /* Nel riquadro in home non si scorre: gli elenchi si dividono in pagine secondo l'altezza che c'è */
+  function impagina() {
+    var box = $('.tel .in', pagina) || $('.elenco,.griglia', pagina);
+    if (!box || S.vista === 'calendario') return;
+    var figli = [].slice.call(box.children), fondo = pagina.getBoundingClientRect().bottom - (S.vista === 'autista' ? 28 : 8);
+    var mostra = function (da, a) { figli.forEach(function (c, i) { c.style.display = i >= da && i < a ? '' : 'none'; }); };
+    var ci = function (da, lim) { mostra(da, figli.length); for (var i = da; i < figli.length; i++) if (figli[i].getBoundingClientRect().bottom > lim) return Math.max(i, da + 1); return figli.length; };
+    if (ci(0, fondo) === figli.length) return;
+    var tagli = [0];
+    while (tagli[tagli.length - 1] < figli.length) tagli.push(ci(tagli[tagli.length - 1], fondo - 46));
+    var n = tagli.length - 1; S.pg = Math.min(S.pg || 0, n - 1);
+    mostra(tagli[S.pg], tagli[S.pg + 1]);
+    pagina.insertAdjacentHTML('beforeend', '<div class="pagine"><button type="button" class="b" data-az="pg" data-d="-1" aria-label="Pagina precedente"' + (S.pg ? '' : ' disabled') + '>‹</button><span>' + (S.pg + 1) + ' di ' + n + '</span><button type="button" class="b" data-az="pg" data-d="1" aria-label="Pagina successiva"' + (S.pg < n - 1 ? '' : ' disabled') + '>›</button></div>');
+  }
   function disegna(fuoco) {
     $('#menu').innerHTML = VISTE.map(function (v) { return '<button type="button" data-az="vista" data-v="' + v[0] + '"' + (v[0] === S.vista ? ' aria-current="page"' : '') + '><svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + IC[v[0]] + '</svg>' + v[1] + '</button>'; }).join('');
     pagina.innerHTML = P[S.vista]();
+    if (DENTRO) impagina();
     if (fuoco) { var c = $('#menu [aria-current]'), m = $('#menu'); m.scrollLeft = c.offsetLeft - (m.clientWidth - c.offsetWidth) / 2; scrollTo(0, 0); pagina.focus({ preventScroll: true }); }
   }
-  function vai(v) { S.vista = v; disegna(true); }
+  function vai(v) { S.vista = v; S.pg = 0; disegna(true); }
 
   function apriFin(h) { var a = $('#avviso'), qui = a.parentNode === fin; if (qui) document.body.appendChild(a); fin.innerHTML = h; if (qui) fin.appendChild(a); if (!fin.open) fin.showModal(); }
   function chiudi() { if ($('#avviso').parentNode === fin) document.body.appendChild($('#avviso')); if (fin.open) fin.close(); F = null; }
   var testaF = function (t, x) { return '<div class="ft"><h2 id="fin-t">' + t + '</h2>' + (x || '') + '<button type="button" class="x" data-az="chiudi" aria-label="Chiudi">×</button></div>'; };
 
+  function elencoGiorno(g) {
+    var l = S.viaggi.filter(function (t) { return t.p < piu(S.giorno, 1) && t.r >= S.giorno; });
+    if (!l.length) return modulo({ gp: g });
+    apriFin(testaF(S.giorno.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })) + '<div class="fc"><div class="elenco">' + l.map(riga).join('') + '</div></div><div class="fp"><button type="button" class="b p" data-az="nuovo" data-g="' + g + '">Aggiungi un viaggio</button></div>');
+  }
   function dettaglio(id) {
     var t = trova(S.viaggi, id); if (!t) return avvisa('Questo viaggio è stato eliminato.');
     var m = mezzo(t.v), d = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
@@ -242,11 +267,12 @@
     chiudi: chiudi,
     nuovo: function (d) { modulo(d.g ? { gp: d.g } : {}); },
     apri: function (d) { dettaglio(d.id); },
-    giorno: function (d) { S.giorno = data(d.g, '00:00'); if (matchMedia('(max-width:640px)').matches) { disegna(); var l = $('.solo-tel').getBoundingClientRect(); if (l.top > innerHeight - 160) scrollBy({ top: l.top - innerHeight / 2 }); } else modulo({ gp: d.g }); },
+    giorno: function (d) { S.giorno = data(d.g, '00:00'); if (DENTRO) { disegna(); elencoGiorno(d.g); } else if (stretto()) { disegna(); var l = $('.solo-tel').getBoundingClientRect(); if (l.top > innerHeight - 160) scrollBy({ top: l.top - innerHeight / 2 }); } else modulo({ gp: d.g }); },
     sposta: function (d) { S.mese = S.modo === 'mese' ? new Date(S.mese.getFullYear(), S.mese.getMonth() + +d.d, 1) : piu(S.mese, 7 * d.d); disegna(); },
     oggi: function () { S.mese = S.giorno = inizio(new Date()); disegna(); },
     modo: function (d) { S.modo = d.m; if (d.m === 'settimana' && S.giorno.getMonth() === S.mese.getMonth()) S.mese = S.giorno; disegna(); },
-    filtro: function (d) { S.filtro = d.f; disegna(); },
+    pg: function (d) { S.pg += +d.d; disegna(); },
+    filtro: function (d) { S.filtro = d.f; S.pg = 0; disegna(); },
     passo: function (d) { F.passo = +d.i; F.err = ''; disF(); },
     salva: salva,
     modifica: function (d) { var t = trova(S.viaggi, d.id); modulo(Object.assign(perModulo(t), { id: t.id, v: t.v, aut: t.aut.slice() })); },
@@ -286,8 +312,13 @@
       if (F.err) { if (!er) { fc.insertAdjacentHTML('afterbegin', '<p class="errore" role="alert"></p>'); er = $('.errore', fin); } er.innerHTML = F.err; } else if (er) er.remove();
     }
   });
-  document.addEventListener('change', function (e) { if (e.target.dataset.cambia === 'autista') { S.autista = e.target.value; disegna(); $('[data-cambia]').focus(); } });
+  document.addEventListener('change', function (e) { if (e.target.dataset.cambia === 'autista') { S.autista = e.target.value; S.pg = 0; disegna(); $('[data-cambia]').focus(); } });
   fin.addEventListener('close', function () { chiudi(); if (S.vista === 'calendario') disegna(); });
 
   nuovo(); disegna();
+  if (DENTRO) {
+    var largo = innerWidth;
+    if (document.fonts) document.fonts.ready.then(function () { disegna(); });
+    addEventListener('resize', function () { if (innerWidth !== largo) { largo = innerWidth; disegna(); } });
+  }
 })();

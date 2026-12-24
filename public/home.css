@@ -1,8 +1,8 @@
 /* home.css: solo per la home. Apertura con la demo cliccabile e le due demo animate. */
 .largo{padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
-.apre{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,5vw,84px);align-items:center;padding-top:128px;padding-bottom:72px;min-height:min(100svh,900px);border-bottom:1px solid var(--line)}
+.apre{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(32px,3.4vw,64px);align-items:center;padding-top:104px;padding-bottom:56px;min-height:min(100svh,900px);border-bottom:1px solid var(--line)}
 .apre>div{position:relative;min-width:0}
-.apre h1{font-size:clamp(2.15rem,4vw,3.7rem);line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:24px}
+.apre h1{font-size:clamp(2.15rem,3.2vw,3.7rem);line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:24px}
 .apre h1 .hl{color:var(--primary)}
 .apre h1 .hl2{color:var(--accent)}
 .apre .dice{font-size:1.08rem;max-width:56ch;margin-bottom:30px}
@@ -10,13 +10,14 @@
 .hero-btns{justify-content:flex-start}
 .hero-note{color:var(--muted)}
 
-/* la demo cliccabile in apertura */
-.provala{background:var(--soft);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
-.pv-testa{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 18px}
-.pv-testa h2{font-size:1.05rem;color:var(--ink)}
-.pv-testa a{font-size:.9rem;color:var(--primary);padding:8px 0;text-underline-offset:4px}
-.provala iframe{display:block;width:100%;height:min(640px,78svh);min-height:520px;border:0;background:#f4f3f0}
-.provala p{padding:11px 18px;font-size:.88rem;color:var(--muted)}
+/* la demo cliccabile in apertura: larga quanto basta per vedersi intera nello schermo */
+.provala{justify-self:end;width:100%;max-width:max(640px,calc((100svh - 220px)*1.548))}
+.pv-vetro{aspect-ratio:960/620;overflow:hidden;border-radius:14px;border:1px solid var(--line2);background:#f4f3f0}
+.pv-vetro iframe{display:block;width:100%;height:100%;border:0;transform-origin:0 0}
+.pv-piede{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;margin-top:12px;font-size:.92rem}
+.pv-piede p{color:var(--ink2);flex:1 1 300px}
+@media(min-width:1241px) and (max-width:1600px){.apre .hero-btns a{padding-left:17px;padding-right:17px}}
+.pv-piede a{color:var(--primary);padding:8px 0;text-underline-offset:4px}
 
 /* i due lati */
 .lati{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
@@ -37,7 +38,8 @@
 .chiaro .btn-p{color:#fff!important}
 .chiaro .btn-p:hover{background:#0a4d92}
 
-@media(max-width:1000px){.apre{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:1240px){.apre{grid-template-columns:minmax(0,1fr);min-height:0}.provala{justify-self:start}}
+@media(max-width:640px){.pv-vetro{aspect-ratio:auto;height:620px}}
 @media(max-width:860px){.lati{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .apre{padding-top:104px;padding-bottom:48px}

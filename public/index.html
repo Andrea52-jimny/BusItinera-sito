@@ -291,9 +291,9 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 .card.nw:nth-child(2) .nw-ver{color:var(--primary);background:var(--primary-soft)}
 .card.nw:nth-child(3) .nw-ver{color:var(--green);background:var(--green-soft)}
 </style>
-<link rel="stylesheet" href="tema.css?v=1">
+<link rel="stylesheet" href="tema.css?v=2">
 <link rel="stylesheet" href="demo.css?v=1">
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="stylesheet" href="home.css?v=4">
 <meta name="theme-color" content="#070d18">
 </head>
 <body>
@@ -336,11 +336,18 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
     <p class="hero-note">Nel cloud, pronto all'uso. Attivazione guidata e demo su misura.</p>
   </div>
-  <!-- La demo cliccabile (prova.html) dentro la cornice: con ?dentro toglie la propria barra -->
+  <!-- La demo cliccabile (prova.html). Con ?dentro sta tutta nel riquadro, senza scorrere: da computer
+       la pagina e' disegnata a 960x620 e rimpicciolita, sul telefono usa la sua versione stretta. -->
   <div class="provala">
-    <div class="pv-testa"><h2>Prova il gestionale</h2><a href="prova.html">Apri a tutto schermo</a></div>
-    <iframe src="prova.html?dentro" title="Demo cliccabile di BusItinera con dati inventati"></iframe>
-    <p>Clicca dove vuoi: i dati sono inventati e niente viene salvato.</p>
+    <div class="pv-vetro" id="pvVetro"><iframe src="prova.html?dentro=2" title="Demo cliccabile di BusItinera con dati inventati"></iframe></div>
+    <script>
+      (function () {
+        var v = document.getElementById('pvVetro'), f = v.firstElementChild;
+        function misura() { var l = v.clientWidth; f.style.cssText = l < 560 ? '' : 'width:960px;height:620px;transform:scale(' + l / 960 + ')'; }
+        misura(); addEventListener('resize', misura);
+      })();
+    </script>
+    <div class="pv-piede"><p>È un esempio da cliccare, con dati inventati: non mostra tutte le funzioni di BusItinera e non salva niente.</p><a href="prova.html">Apri a tutto schermo</a></div>
   </div>
 </section>
 
@@ -371,7 +378,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <p class="txt">Il preventivo accettato diventa viaggio, e il viaggio diventa fattura. Mezzi e autisti già impegnati vengono segnalati prima di salvare.</p>
     <dl><div><dt>Agenda</dt><dd>mese, settimana, giorno</dd></div><div><dt>Doppie prenotazioni</dt><dd>bloccate</dd></div><div><dt>Fatture</dt><dd>elettroniche, FatturaPA</dd></div></dl>
     <a class="btn-p" href="prova.html">Apri la demo →</a>
-    <p class="sotto">Dati inventati, niente registrazione. <a href="funzionalita.html">Tutte le funzionalità</a></p>
+    <p class="sotto">La demo è un esempio e non comprende tutto. <a href="funzionalita.html">Vedi tutte le funzionalità</a></p>
   </article>
   <article class="lato largo chiaro" data-demo="autista">
     <div class="quadro tel"><div class="vetro"><div class="scena">
@@ -584,6 +591,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
   <div class="wrap">
     <p>© 2026 BusItinera Autotrasporti — Progetto di <strong>Andrea Ceol</strong> · <a href="mailto:busitinera@gmail.com">busitinera@gmail.com</a> · <a href="tel:+393274997730">+39 327 499 7730</a></p>
     <p style="margin-top:8px;font-size:.8rem;color:var(--muted)">© 2024–2026 Ceol Andrea — Tutti i diritti riservati · <a href="copyright.html">Copyright e licenza d'uso</a> · <a href="privacy.html">Informativa privacy</a> · <a href="cookie.html">Cookie policy</a></p>
+    <a class="di-ceolab" href="https://ceolab.it" target="_blank" rel="noopener"><span>Realizzato da</span><img src="ceolab-animato.svg?v=1" alt="ceolab.it" width="946" height="392" loading="lazy"></a>
   </div>
 </footer>
 
