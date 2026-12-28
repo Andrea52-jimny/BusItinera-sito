@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """PDF 1 — Documentazione delle Funzionalità.
-Aggiornato alla v1.41.0 (viste Settimana e Mezzi, moduli a tre passi, indicazioni
+Aggiornato alla v1.42.0 (viste Settimana e Mezzi, moduli a tre passi, indicazioni
 Maps per viaggio, rifornimento in sede, cartello A4 e raccolta per mezzo, Testo
 Unico IVA 2027, costo dipendente e scheda utente più corta).
 """
@@ -330,7 +330,7 @@ BODY = """
 <li><b>Al momento del fatto:</b> l'autista riceve un messaggio quando gli viene assegnato un nuovo viaggio o cambia orario, luogo o cliente di uno dei suoi.</li>
 <li><b>In anticipo:</b> i promemoria automatici del giro giornaliero — "viaggio di domani" e scadenze in avvicinamento (par. 11.2).</li>
 </ul>
-<p>Con le <b>notifiche push</b> attivate l'avviso arriva anche ad app chiusa. L'app è <b>installabile sulla schermata Home</b> (PWA): su Android l'installazione è diretta, su iPhone/iPad un breve tutorial guida "Condividi → Aggiungi a Home" (su iOS le push funzionano dopo l'aggiunta alla Home).</p>
+<p>Con le <b>notifiche push</b> attivate l'avviso arriva anche ad app chiusa. L'app è <b>installabile sulla schermata Home</b> (PWA): su Android l'installazione è diretta, su iPhone/iPad un breve tutorial guida "Condividi → Aggiungi a Home" (su iOS le push funzionano dopo l'aggiunta alla Home). Se il telefono non mostra la richiesta di permesso, il pannello spiega come consentire le notifiche a mano; appena il permesso arriva, l'attivazione si completa da sola.</p>
 
 <h3>19.4 Dal telefono si consulta, non si modifica <span class="badge">NUOVO</span></h3>
 <p>Viaggi, noleggi e appuntamenti <b>non si modificano dal telefono</b>, e questo vale per <b>tutti i ruoli, amministratore compreso</b>: niente creazione, modifica, eliminazione, chiusura o riapertura, e niente interruttori contabili. Lo schermo è stretto, si usa spesso con una mano sola e in movimento: spostare un viaggio o chiuderlo con un tocco involontario è un danno vero e difficile da notare.</p>

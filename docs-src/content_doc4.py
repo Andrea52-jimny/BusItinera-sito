@@ -15,6 +15,9 @@ Aggiornamento: il 27 dicembre 2026 e' stato riverificato il solo gestionale, all
 versione 1.40.0. Sta in un capitolo a parte (s10) e non sposta la data della
 scansione: console, sito e servizio restano all'esito del 22 ottobre 2026.
 
+Il 28 dicembre 2026 il capitolo 8 registra il passaggio del gestionale a PHP 8.4
+(versione 1.42.0). Non e' una nuova verifica: le date delle verifiche non cambiano.
+
 Il documento e' PUBBLICO e volutamente sanitizzato: riporta esiti e misure, non
 percorsi, configurazioni o dettagli sfruttabili. Il dettaglio tecnico sta nel
 rapporto riservato nel repository del gestionale.
@@ -140,7 +143,7 @@ BODY = """
 <ul>
 <li><b>Ricostruzione delle immagini con interprete aggiornato</b> per tutte le istanze in esercizio: la correzione è efficace solo dopo la ricostruzione e il riavvio dei processi. Il controllo automatico introdotto rende l'operazione verificabile, perché una ricostruzione su interprete non corretto non va a termine.</li>
 <li><b>Sorveglianza degli indicatori di attacco</b> segnalati dai ricercatori per queste due vulnerabilità, sulla registrazione degli eventi delle istanze.</li>
-<li><b>Programmazione del passaggio a un ramo dell'interprete con supporto esteso.</b> Il ramo attualmente impiegato cessa di ricevere correzioni di sicurezza il <b>31 dicembre 2026</b>: il passaggio va completato entro tale data, e il controllo automatico introdotto copre già i rami successivi.</li>
+<li><b>Passaggio a un ramo dell'interprete con supporto esteso.</b> Dalla versione <b>1.42.0</b>, del 28 dicembre 2026, il gestionale impiega <b>PHP 8.4</b>, ramo che riceve correzioni di sicurezza fino al <b>31 dicembre 2028</b>. Il controllo automatico alla costruzione dell'immagine è stato adeguato di conseguenza. Il passaggio ha effetto su ciascuna istanza dopo il suo aggiornamento a questa versione.</li>
 <li><b>Mantenimento degli strumenti interni su rete riservata</b>, non esposti su Internet, come misura perimetrale indipendente dalle protezioni applicative.</li>
 </ul>
 
