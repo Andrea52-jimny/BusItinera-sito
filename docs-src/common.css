@@ -25,7 +25,7 @@ body{margin:0;}
   padding:34mm 22mm; }
 .cover .logo{width:34mm; height:auto; background:#fff; padding:5mm; border-radius:8mm; }
 .cover .kicker{margin-top:20mm; font-size:11pt; letter-spacing:.28em; text-transform:uppercase; color:#bcd4f2; font-weight:500}
-.cover h1{font-size:34pt; line-height:1.08; font-weight:700; margin:6mm 0 0; letter-spacing:-.01em}
+.cover h1{color:#fff; font-size:34pt; line-height:1.08; font-weight:700; margin:6mm 0 0; letter-spacing:-.01em}
 .cover .sub{font-size:13pt; color:#e6eefb; margin-top:5mm; font-weight:400; max-width:150mm}
 .cover .meta{position:absolute; left:22mm; right:22mm; bottom:26mm; font-size:9.5pt; color:#cfe0f5; border-top:1px solid rgba(255,255,255,.25); padding-top:5mm}
 .cover .meta b{color:#fff; font-weight:500}
@@ -81,7 +81,7 @@ table.k td:first-child{font-weight:500; white-space:nowrap; width:34%}
 hr{border:0; border-top:1px solid var(--line); margin:12pt 0}
 
 /* Copyright appendix */
-.legal{font-size:8.5pt; line-height:1.45; color:#2a333f}
+.legal{font-size:8.5pt; line-height:1.41; color:#2a333f}
 .legal h3{font-size:10.5pt; color:var(--blue); margin-top:9pt}
 .legal .owner{font-weight:700; color:var(--ink)}
 .disclaimer{font-size:8pt; color:var(--muted); margin-top:8pt}

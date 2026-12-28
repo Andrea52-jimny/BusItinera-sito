@@ -11,6 +11,10 @@ deploy, sito pubblico e suo worker), motivata dal rilascio di sicurezza PHP del
 21 ottobre 2026 (CVE-2026-109618 e CVE-2026-109619, noti come "PHP2Shell") ed
 estesa su richiesta a una verifica completa di sicurezza applicativa.
 
+Aggiornamento: il 27 dicembre 2026 e' stato riverificato il solo gestionale, alla
+versione 1.40.0. Sta in un capitolo a parte (s10) e non sposta la data della
+scansione: console, sito e servizio restano all'esito del 22 ottobre 2026.
+
 Il documento e' PUBBLICO e volutamente sanitizzato: riporta esiti e misure, non
 percorsi, configurazioni o dettagli sfruttabili. Il dettaglio tecnico sta nel
 rapporto riservato nel repository del gestionale.
@@ -18,6 +22,10 @@ rapporto riservato nel repository del gestionale.
 
 DATA_SCANSIONE = "22 ottobre 2026"
 VERSIONE_SCANSIONATA = "1.28.3"
+
+# Verifica successiva, sul solo gestionale (capitolo 10).
+DATA_AGGIORNAMENTO = "27 dicembre 2026"
+VERSIONE_AGGIORNAMENTO = "1.40.0"
 
 TOC = [
     ("s1", "1. Oggetto, ambito e metodo"),
@@ -29,6 +37,7 @@ TOC = [
     ("s7", "7. Interventi applicati"),
     ("s8", "8. Vigilanza e manutenzione"),
     ("s9", "9. Dichiarazione conclusiva e avvertenze"),
+    ("s10", "10. Aggiornamento del 27 dicembre 2026 — Gestionale 1.40.0"),
     ("legal", "Appendice — Avviso di Copyright"),
 ]
 
@@ -141,4 +150,31 @@ BODY = """
 <div class="disclaimer">
 <p><b>Avvertenze.</b> Il presente attestato è redatto a fini informativi e di verifica interna. L'attività è stata condotta con l'assistenza di un sistema di intelligenza artificiale (Claude di Anthropic) per conto del titolare del software; non costituisce una certificazione accreditata di terza parte, né un test di penetrazione su sistemi in esercizio, né una garanzia assoluta di assenza di difetti o vulnerabilità. La verifica è stata svolta mediante analisi del codice sorgente e delle configurazioni, con riscontro funzionale delle correzioni in ambiente di prova. La sicurezza informatica è un processo continuo: l'esito si riferisce all'ambito, ai componenti, alle versioni e alla data indicati, e non si estende a vulnerabilità divulgate successivamente. Le informazioni sulle vulnerabilità di piattaforma sono riprese dagli avvisi pubblici del progetto PHP e dei gruppi di ricerca che le hanno segnalate. Restano impregiudicati i termini di licenza e le limitazioni di responsabilità applicabili al software.</p>
 </div>
-""".replace("__DATA__", DATA_SCANSIONE).replace("__VERS__", VERSIONE_SCANSIONATA)
+
+<h2 id="s10">10. Aggiornamento del __DATA_AGG__ — Gestionale __VERS_AGG__</h2>
+<h3>10.1 Oggetto e ambito</h3>
+<p>Il __DATA_AGG__ il gestionale è stato sottoposto a una nuova verifica di sicurezza applicativa, in occasione della versione __VERS_AGG__. La verifica riguarda il solo gestionale. Per la console di gestione, il sito e il suo servizio resta valido l'esito della scansione del __DATA__.</p>
+<table class="k">
+<tr><td>Versione</td><td>Gestionale __VERS_AGG__</td></tr>
+<tr><td>Metodo</td><td>Analisi del codice e prove dirette su una copia locale con dati dimostrativi: richieste con ruoli diversi, valori non validi su tutti i moduli, aggiornamento, backup e ripristino del database</td></tr>
+<tr><td>Data</td><td>__DATA_AGG__</td></tr>
+</table>
+<h3>10.2 Esito</h3>
+<div class="verdict"><span class="big">Esito: tutti i rilievi corretti o mitigati, e riverificati</span>
+<p>La verifica ha individuato rilievi di livello Alto, Medio e Basso, gestiti nel corso dell'attività. Le correzioni sono incluse nella versione __VERS_AGG__. Il dettaglio tecnico è in un rapporto riservato, non destinato alla diffusione.</p></div>
+<h3>10.3 Aree verificate e rafforzate</h3>
+<table>
+<tr><th>Area</th><th>Stato nella versione __VERS_AGG__</th></tr>
+<tr><td><b>Autenticazione e sessioni</b></td><td>Regole riviste per password, secondo fattore, passkey, dispositivi ricordati e tentativi ripetuti</td></tr>
+<tr><td><b>Controllo degli accessi</b></td><td>Ogni operazione è verificata dal server in base al ruolo; ogni ruolo riceve solo i dati che gli servono</td></tr>
+<tr><td><b>Validazione dei dati</b></td><td>Controlli uniformi, lato server, sui valori di tutti i moduli</td></tr>
+<tr><td><b>Fatturazione e contabilità</b></td><td>Controlli di coerenza su documenti, incassi e note di credito; blocco dei servizi già contabilizzati</td></tr>
+<tr><td><b>Riservatezza dei dati</b></td><td>Il costo dipendente è visibile e modificabile solo dagli amministratori</td></tr>
+<tr><td><b>Componenti di piattaforma</b></td><td>Interprete, server web e base dati aggiornati; la costruzione dell'immagine si interrompe se l'interprete non è aggiornato</td></tr>
+<tr><td><b>Copie di sicurezza</b></td><td>Ogni copia è controllata prima di essere considerata valida; ripristino provato</td></tr>
+</table>
+<div class="disclaimer">
+<p><b>Avvertenze.</b> Le correzioni hanno effetto su ciascuna istanza dopo il suo aggiornamento alla versione __VERS_AGG__. La verifica è stata svolta in ambiente di prova e non sulle istanze in esercizio. Non è una certificazione di terza parte.</p>
+</div>
+""".replace("__DATA__", DATA_SCANSIONE).replace("__VERS__", VERSIONE_SCANSIONATA)\
+   .replace("__DATA_AGG__", DATA_AGGIORNAMENTO).replace("__VERS_AGG__", VERSIONE_AGGIORNAMENTO)

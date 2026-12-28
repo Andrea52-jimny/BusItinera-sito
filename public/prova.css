@@ -51,6 +51,29 @@ main{padding:22px clamp(14px,2.4vw,32px) 48px;outline:0;min-width:0}
 .ev{z-index:1;border:0;border-radius:4px;background:var(--c);color:var(--t,#fff);font-size:.74rem;font-weight:600;height:23px;padding:0 7px;margin:0 3px 3px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev:hover{filter:brightness(1.12)}
 .ev.chiuso{opacity:.55}
+.ev.nol{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.2) 0 5px,transparent 5px 11px)}
+/* settimana e mezzi: riquadri con orari, percorso, mezzo e autista; i noleggi in azzurro */
+.v-settimana .gg,.v-mezzi .gg{font-size:.78rem}
+.v-settimana .gg b,.v-mezzi .gg b{font-size:1rem}
+.v-settimana .gg .oggi b,.v-mezzi .gg .oggi b{background:var(--acc);border-radius:9px;padding:1px 6px}
+.gg small{display:block;font-weight:400;color:#cfd0de}
+.v-settimana .sett{min-height:360px;padding:6px 0;row-gap:5px}
+.v-mezzi .gg,.v-mezzi .sett{grid-template-columns:minmax(0,1.15fr) repeat(7,minmax(0,1fr))}
+.v-mezzi .sett{min-height:62px;padding:4px 0;row-gap:4px;align-content:center}
+.mz{position:absolute;inset:0;grid-column:1/2;display:flex;align-items:center;gap:7px;padding:0 9px;font-size:.84rem;line-height:1.25;text-align:left}
+.gg{position:relative}
+.gg .mz{position:static}
+.v-settimana .giorno.scelto,.v-mezzi .giorno.scelto{box-shadow:none}
+.v-settimana .giorno.oggi,.v-mezzi .giorno.oggi{background:#fdf1ea}
+.mz .pal{flex:none;margin:0}
+.mz small{display:block;font-weight:400;color:var(--muto)}
+.v-settimana .ev,.v-mezzi .ev{height:auto;margin:0 4px 0 3px;padding:4px 6px 4px 7px;background:#fff;color:var(--txt);border:1px solid var(--bordo);border-left:4px solid var(--c);border-radius:6px;font-weight:400;line-height:1.38;align-self:start}
+.v-settimana .ev>*,.v-mezzi .ev>*{display:block;overflow:hidden;text-overflow:ellipsis}
+.v-settimana .ev span,.v-mezzi .ev span{font-weight:600}
+.v-settimana .ev small,.v-mezzi .ev small{color:var(--muto);font-size:.96em}
+.v-settimana .ev.nol,.v-mezzi .ev.nol{background:#e0f4fd;border:1px dashed #0a78b5;border-left:4px solid var(--c)}
+.v-settimana .ev:hover,.v-mezzi .ev:hover{filter:none;border-color:var(--sec);border-left-color:var(--c)}
+.ev i{font-style:normal;font-size:.85em;background:#0a6da5;color:#fff;border-radius:3px;padding:1px 4px}
 .elenco{display:grid;gap:10px}
 .el{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:var(--sup);border:1px solid var(--bordo);border-left:5px solid var(--c,var(--bordo));border-radius:9px;padding:12px 16px}
 button.el:hover{border-color:var(--sec);border-left-color:var(--c)}
@@ -130,6 +153,17 @@ legend{margin-bottom:5px}
   .giorno{justify-content:center;padding:5px 0}
   .giorno.oggi span{margin:-2px 0 0}
   .ev{height:7px;padding:0;margin:0 1px 2px;font-size:0;pointer-events:none;border-radius:3px}
+  .v-settimana .ev,.v-mezzi .ev{height:20px;padding:0;margin:0 1px;font-size:0;line-height:0}
+  .v-settimana .ev:not(.nol),.v-mezzi .ev:not(.nol){background:var(--c);border-color:var(--c)}
+  .ev i,.v-mezzi .sett .mz small{display:none}
+  .v-settimana .sett{min-height:150px}
+  .v-mezzi .gg,.v-mezzi .sett{grid-template-columns:minmax(0,2.4fr) repeat(7,minmax(0,1fr))}
+  .v-mezzi .sett{min-height:46px}
+  .mz,.dentro .v-mezzi .mz{padding:0 5px;font-size:.7rem;line-height:1.12;gap:5px}
+  .v-settimana .gg,.v-mezzi .gg{font-size:.68rem}
+  .gg b{display:block}
+  .gg small{font-size:0}.gg small::first-letter{font-size:.68rem}
+  .v-settimana .gg .oggi b,.v-mezzi .gg .oggi b{padding:0}
   .solo-tel{display:block;margin-top:16px}
   .cal-t h2{flex:1;min-width:0;font-size:1rem}
   .seg{margin-left:0;width:100%}.seg button{flex:1}
@@ -163,6 +197,11 @@ legend{margin-bottom:5px}
 .dentro .giorno{padding-top:3px;font-size:.78rem}
 .dentro .giorno.oggi span{width:21px;height:21px;margin-top:-1px}
 .dentro .ev{height:19px;margin-bottom:2px;font-size:.7rem}
+.dentro .v-settimana .ev,.dentro .v-mezzi .ev{height:auto;margin-bottom:0;font-size:.7rem;padding:3px 5px 3px 6px;line-height:1.32}
+.dentro .v-settimana .sett,.dentro .v-mezzi .sett{grid-template-rows:none!important}
+.dentro .v-settimana .sett{padding:5px 0;row-gap:4px;align-content:start}
+.dentro .v-mezzi .mz{font-size:.76rem}
+.dentro .cal-t h2{min-width:176px;font-size:1.02rem}
 .dentro .elenco{gap:7px}
 .dentro .el{padding:7px 14px;line-height:1.4}
 .dentro .griglia{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -203,8 +242,9 @@ legend{margin-bottom:5px}
   .dentro .prove>*{display:none}
   .dentro .prove>button:first-of-type,.dentro .prove>a{display:block}
   .dentro .prove>button:first-of-type::before{content:"Da provare: ";color:var(--txt);display:inline-block;margin-right:5px}
-  .dentro .cal-t .seg{display:none}
+  .dentro .cal-t [data-az=oggi]{display:none}.dentro .cal-t .seg button{min-height:30px;font-size:.8rem}
   .dentro .ev{height:7px;font-size:0;margin-bottom:2px}
+  .dentro .v-settimana .ev,.dentro .v-mezzi .ev{height:16px;font-size:0;padding:0}
   .dentro .giorno{padding-top:4px}
   .dentro .altri{left:3px;top:2px}
   .dentro .griglia{grid-template-columns:minmax(0,1fr)}

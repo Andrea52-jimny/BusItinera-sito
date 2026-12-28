@@ -35,8 +35,8 @@ OUT = HERE.parent / "public" / "docs"
 # VERSIONE: la release del gestionale che i contenuti descrivono.
 # La data dell'attestato NON si tocca qui: vive in content_doc2.DATA_COLLAUDO,
 # perché è la data di una verifica realmente svolta.
-VERSIONE_DOC = "1.33.0"
-DATA_DOC = "2 novembre 2026"
+VERSIONE_DOC = "1.41.0"
+DATA_DOC = "28 dicembre 2026"
 
 PRODOTTO = ("BusItinera — Gestionale viaggi, noleggi e fatturazione "
             "per aziende di trasporto con autista")
@@ -133,7 +133,9 @@ def main():
               "Attestato di Cybersecurity",
               "Esito della scansione di sicurezza dell'intero stack applicativo: "
               "vulnerabilità PHP di piattaforma del 21 ottobre 2026 e verifica di "
-              "sicurezza applicativa di gestionale, console, sito e suo servizio.",
+              "sicurezza applicativa di gestionale, console, sito e suo servizio. "
+              "Con l'aggiornamento del " + content_doc4.DATA_AGGIORNAMENTO
+              + " sul gestionale " + content_doc4.VERSIONE_AGGIORNAMENTO + ".",
               "Attestato di Cybersecurity",
               content_doc4.DATA_SCANSIONE, content_doc4.VERSIONE_SCANSIONATA)
         + toc(content_doc4.TOC) + content_doc4.BODY,

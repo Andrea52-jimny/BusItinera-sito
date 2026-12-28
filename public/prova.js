@@ -45,9 +45,13 @@
         V('Istituto Comprensivo Dante', 'Verona', 'Napoli', tra(-1, 21), tra(1, 21), 1, 'Luigi Bianchi', 3020, { tappa: 'Cassino', kmP: '120300' }),
         V('Parrocchia San Zeno', 'Verona', 'Assisi', tra(2, 5, 30), tra(3, 22), 2, 'Francesco Esposito', 1595),
         V('Bianchi Tour', 'Verona', 'Venezia', tra(4, 7), tra(4, 20), 3, 'Luigi Bianchi', 890),
-        V('Comune di Verona', 'Verona', 'Trento', tra(5, 8), tra(5, 18), 4, 'Mario Rossi', 540),
+        V('Comune di Verona', 'Verona', 'Trento', tra(5, 8), tra(5, 18), 4, '', 540, { aut: [] }),
         V('Rossi Viaggi Srl', 'Verona', 'Monaco di Baviera', tra(8, 6), tra(11, 21), 1, 'Marco Ferri', 4200),
         V('Hotel Lago Blu', 'Lazise', 'Bergamo', tra(9, 10), tra(9, 16), 5, 'Giulia Verdi', 380)
+      ],
+      nol: [
+        { id: 1, nol: true, num: 'N7/' + anno, cli: 'Bianchi Tour', luogo: 'Verona', p: tra(0, 9), r: tra(2, 12), v: 3, aut: [] },
+        { id: 2, nol: true, num: 'N8/' + anno, cli: 'Hotel Lago Blu', luogo: 'Lazise', p: tra(4, 9), r: tra(6, 18), v: 5, aut: [] }
       ],
       prev: [
         { id: 1, num: anno + '/0024', cli: 'Istituto Comprensivo Dante', da: 'Verona', a: 'Firenze', p: tra(16, 6, 30), r: tra(16, 22), prezzo: 1450, stato: 'Inviato' },
@@ -68,11 +72,16 @@
   var mezzo = function (id) { return MEZZI.filter(function (m) { return m.id === +id; })[0]; };
   var trova = function (l, id) { return l.filter(function (x) { return x.id === +id; })[0]; };
   var stile = function (v) { var m = mezzo(v); return '--c:' + m.c + (m.t ? ';--t:' + m.t : ''); };
-  var tratta = function (t) { return esc(t.da) + ' → ' + esc(t.a); };
-  function impegni(p, r, salvo) { return S.viaggi.filter(function (t) { return t.id !== salvo && t.p < r && t.r > p; }); }
+  var tratta = function (t) { return t.nol ? 'Noleggio, ' + esc(t.cli) : esc(t.da) + ' → ' + esc(t.a); };
+  var guida = function (t) { return esc(t.aut.join(', ')) || 'Autista da assegnare'; };
+  var servizi = function () { return S.viaggi.concat(S.nol); };
+  var apre = function (t) { return ' data-az="' + (t.nol ? 'noleggio' : 'apri') + '" data-id="' + t.id + '"'; };
+  var delGiorno = function (g) { return servizi().filter(function (t) { return t.p < piu(g, 1) && t.r >= g; }).sort(function (a, b) { return a.p - b.p; }); };
+  function impegni(p, r, salvo) { return servizi().filter(function (t) { return (t.nol || t.id !== salvo) && t.p < r && t.r > p; }); }
   function stato(t) {
     var o = new Date();
     if (t.chiuso) return '<span class="tag">Chiuso</span>';
+    if (t.nol) return t.r < o ? '<span class="tag bl">Riconsegnato</span>' : t.p <= o ? '<span class="tag gi">In corso</span>' : '<span class="tag ok">Prenotato</span>';
     if (t.p <= o && t.r >= o) return '<span class="tag gi">In viaggio</span>';
     if (t.r < o) return '<span class="tag bl">Rientrato</span>';
     return '<span class="tag ok">Pianificato</span>';
@@ -103,36 +112,59 @@
   }
 
   var riga = function (t) {
-    return '<button type="button" class="el" style="' + stile(t.v) + '" data-az="apri" data-id="' + t.id + '"><span class="n">' + esc(t.num) + '</span><span><b>' + tratta(t) + '</b><br><small>' + gma(t.p) + ' ' + ora(t.p) + ', ' + esc(mezzo(t.v).nome) + ', ' + esc(t.aut.join(', ')) + '</small></span><span class="q">' + stato(t) + '</span></button>';
+    return '<button type="button" class="el" style="' + stile(t.v) + '"' + apre(t) + '><span class="n">' + esc(t.num) + '</span><span><b>' + tratta(t) + '</b><br><small>' + gma(t.p) + ' ' + ora(t.p) + ', ' + esc(mezzo(t.v).nome) + (t.nol ? '' : ', ' + guida(t)) + '</small></span><span class="q">' + stato(t) + '</span></button>';
   };
 
   var P = {};
-  P.calendario = function () {
-    var m = S.mese, sett = S.modo === 'settimana', primo = sett ? m : new Date(m.getFullYear(), m.getMonth(), 1);
-    var da = piu(primo, -((primo.getDay() + 6) % 7)), n = sett ? 1 : Math.ceil(((primo.getDay() + 6) % 7 + new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()) / 7);
-    var oggi = +inizio(new Date()), h = '';
-    for (var w = 0; w < n; w++) {
-      var lun = piu(da, w * 7), dom = piu(lun, 7), file = [], celle = '', barre = '', altri = {}, posto = DENTRO && !sett ? (stretto() ? 3 : 2) : 99;
-      S.viaggi.filter(function (t) { return t.p < dom && t.r >= lun; }).sort(function (a, b) { return a.p - b.p; }).forEach(function (t) {
-        var a = Math.max(0, Math.round((inizio(t.p) - lun) / 864e5)), b = Math.min(6, Math.round((inizio(t.r) - lun) / 864e5)), f = 0;
-        while (file[f] !== undefined && file[f] >= a) f++;
-        file[f] = b;
-        if (f >= posto) { for (var q = a; q <= b; q++) altri[q] = (altri[q] || 0) + 1; return; }
-        barre += '<button type="button" class="ev' + (t.chiuso ? ' chiuso' : '') + '" style="' + stile(t.v) + ';grid-column:' + (a + 1) + '/' + (b + 2) + ';grid-row:' + (f + 2) + '" data-az="apri" data-id="' + t.id + '" title="' + esc(t.num) + '">' + ora(t.p) + ' ' + esc(mezzo(t.v).nome) + ', ' + tratta(t) + '</button>';
-      });
-      for (var g = 0; g < 7; g++) {
-        var d = piu(lun, g);
-        celle += '<button type="button" class="giorno' + (!sett && d.getMonth() !== m.getMonth() ? ' fuori' : '') + (+d === oggi ? ' oggi' : '') + (+d === +S.giorno ? ' scelto' : '') + '" style="grid-column:' + (g + 1) + '/' + (g + 2) + '" data-az="giorno" data-g="' + iso(d) + '" aria-label="' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '">' + (altri[g] ? '<i class="altri">+' + altri[g] + '</i>' : '') + '<span>' + d.getDate() + '</span></button>';
-      }
-      h += '<div class="sett" style="grid-template-rows:30px' + (sett ? ';min-height:300px' : '') + '">' + celle + barre + '</div>';
+  // Le tre viste: mese (barre), settimana (riquadri a fasce), mezzi (una riga per mezzo)
+  function barra(t, a, b, f) {
+    var m = S.modo, dove = ';grid-column:' + a + '/' + b + ';grid-row:' + f, h;
+    if (m === 'mese') h = ora(t.p) + ' ' + esc(mezzo(t.v).nome) + ', ' + tratta(t);
+    else {
+      var corto = function (d) { return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' }) + ', '; };
+      h = '<b>' + (t.nol ? '<i>Noleggio</i> ' : '') + ora(t.p) + ' – ' + (+inizio(t.p) === +inizio(t.r) ? '' : corto(t.r)) + ora(t.r) + '</b><span>' + (t.nol ? 'Riconsegna: ' + esc(t.luogo) : tratta(t)) + '</span>' +
+        (m === 'settimana' ? '<small>' + esc(mezzo(t.v).nome) + '</small>' : '') + '<small>' + (t.nol ? esc(t.cli) : guida(t)) + '</small>';
     }
-    var tit = sett ? 'Settimana del ' + da.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) : m.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-    var del = S.viaggi.filter(function (t) { return t.p < piu(S.giorno, 1) && t.r >= S.giorno; });
+    return '<button type="button" class="ev' + (t.chiuso ? ' chiuso' : '') + (t.nol ? ' nol' : '') + '" style="' + stile(t.v) + dove + '"' + apre(t) + ' title="' + esc(t.num) + '">' + h + '</button>';
+  }
+  // una fila di sette giorni con i servizi impilati; col e' la prima colonna dei giorni
+  function fila(lun, lista, col, posto) {
+    var dom = piu(lun, 7), file = [], celle = '', barre = '', altri = {}, oggi = +inizio(new Date()), mese = S.modo === 'mese';
+    lista.filter(function (t) { return t.p < dom && t.r >= lun; }).sort(function (a, b) { return a.p - b.p; }).forEach(function (t) {
+      var a = Math.max(0, Math.round((inizio(t.p) - lun) / 864e5)), b = Math.min(6, Math.round((inizio(t.r) - lun) / 864e5)), f = 0;
+      while (file[f] !== undefined && file[f] >= a) f++;
+      file[f] = b;
+      if (f >= posto) { for (var q = a; q <= b; q++) altri[q] = (altri[q] || 0) + 1; return; }
+      barre += barra(t, a + col, b + col + 1, f + (mese ? 2 : 1));
+    });
+    for (var g = 0; g < 7; g++) {
+      var d = piu(lun, g);
+      celle += '<button type="button" class="giorno' + (mese && d.getMonth() !== S.mese.getMonth() ? ' fuori' : '') + (+d === oggi ? ' oggi' : '') + (+d === +S.giorno ? ' scelto' : '') + '" style="grid-column:' + (g + col) + '/' + (g + col + 1) + '" data-az="giorno" data-g="' + iso(d) + '" aria-label="' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '">' + (altri[g] ? '<i class="altri">+' + altri[g] + '</i>' : '') + (mese ? '<span>' + d.getDate() + '</span>' : '') + '</button>';
+    }
+    return celle + barre;
+  }
+  P.calendario = function () {
+    var m = S.mese, modo = S.modo, mese = modo === 'mese', primo = mese ? new Date(m.getFullYear(), m.getMonth(), 1) : m, NG = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+    var da = piu(inizio(primo), -((primo.getDay() + 6) % 7)), h = '', testata, attivi = MEZZI.filter(function (x) { return !S.fuori[x.id]; });
+    if (mese) {
+      var n = Math.ceil(((primo.getDay() + 6) % 7 + new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()) / 7);
+      for (var w = 0; w < n; w++) h += '<div class="sett" style="grid-template-rows:30px">' + fila(piu(da, w * 7), servizi(), 1, DENTRO ? (stretto() ? 3 : 2) : 99) + '</div>';
+      testata = NG.map(function (g) { return '<span>' + g + '</span>'; }).join('');
+    } else {
+      testata = (modo === 'mezzi' ? '<span class="mz">Mezzo</span>' : '') + NG.map(function (g, i) {
+        var d = piu(da, i), l = delGiorno(d), lib = attivi.filter(function (x) { return !l.some(function (t) { return t.v === x.id; }); }).length;
+        return '<span' + (+d === +inizio(new Date()) ? ' class="oggi"' : '') + '>' + g + ' <b>' + d.getDate() + '</b>' + (modo === 'mezzi' ? '<small>' + lib + (lib === 1 ? ' libero' : ' liberi') + '</small>' : '') + '</span>';
+      }).join('');
+      h = modo === 'settimana' ? '<div class="sett">' + fila(da, servizi(), 1, 99) + '</div>' : attivi.map(function (x) {
+        return '<div class="sett"><div class="mz"><span class="pal" style="--c:' + x.c + '"></span><b>' + x.nome + '<small>' + x.targa + '</small></b></div>' + fila(da, servizi().filter(function (t) { return t.v === x.id; }), 2, 99) + '</div>';
+      }).join('');
+    }
+    var fine = piu(da, 6), tit = mese ? m.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : da.getDate() + (da.getMonth() === fine.getMonth() ? '' : ' ' + da.toLocaleDateString('it-IT', { month: 'short' })) + ' – ' + fine.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
     return '<div class="testa"><h1>Calendario</h1>' + NUOVO + '</div>' + prove() +
       '<div class="cal-t"><button type="button" class="b" data-az="sposta" data-d="-1" aria-label="Indietro">‹</button><h2>' + tit + '</h2><button type="button" class="b" data-az="sposta" data-d="1" aria-label="Avanti">›</button><button type="button" class="b" data-az="oggi">Oggi</button>' +
-      '<span class="seg"><button type="button" data-az="modo" data-m="mese" aria-pressed="' + !sett + '">Mese</button><button type="button" data-az="modo" data-m="settimana" aria-pressed="' + sett + '">Settimana</button></span></div>' +
-      '<div class="mese"><div class="gg" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>' + h + '</div>' +
-      '<div class="solo-tel"><div class="testa"><h2>' + S.giorno.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '</h2></div><div class="elenco">' + (del.map(riga).join('') || '<p class="muto">Nessun viaggio in questo giorno.</p>') + '<button type="button" class="b" data-az="nuovo" data-g="' + iso(S.giorno) + '">Aggiungi un viaggio in questo giorno</button></div></div>';
+      '<span class="seg">' + [['mese', 'Mese'], ['settimana', 'Settimana'], ['mezzi', 'Mezzi']].map(function (x) { return '<button type="button" data-az="modo" data-m="' + x[0] + '" aria-pressed="' + (modo === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></div>' +
+      '<div class="mese v-' + modo + '"><div class="gg"' + (mese ? ' aria-hidden="true"' : '') + '>' + testata + '</div>' + h + '</div>' +
+      '<div class="solo-tel"><div class="testa"><h2>' + S.giorno.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '</h2></div><div class="elenco">' + (delGiorno(S.giorno).map(riga).join('') || '<p class="muto">Nessun servizio in questo giorno.</p>') + '<button type="button" class="b" data-az="nuovo" data-g="' + iso(S.giorno) + '">Aggiungi un viaggio in questo giorno</button></div></div>';
   };
   P.viaggi = function () {
     var l = S.viaggi.filter(function (t) { return S.filtro === 'tutti' || (S.filtro === 'chiusi') === t.chiuso; }).sort(function (a, b) { return b.p - a.p; });
@@ -154,7 +186,7 @@
   };
   P.veicoli = function () {
     return '<div class="testa"><h1>Veicoli</h1></div><p class="muto" style="margin-bottom:14px">Un mezzo fuori servizio non compare fra quelli da assegnare.</p><div class="griglia">' + MEZZI.map(function (m) {
-      var f = S.fuori[m.id], pr = S.viaggi.filter(function (t) { return t.v === m.id && t.r > new Date(); }).sort(function (a, b) { return a.p - b.p; })[0];
+      var f = S.fuori[m.id], pr = servizi().filter(function (t) { return t.v === m.id && t.r > new Date(); }).sort(function (a, b) { return a.p - b.p; })[0];
       return '<article class="scheda"><div class="r"><h2><span class="pal" style="--c:' + m.c + '"></span>' + m.nome + '</h2><span class="tag ' + (f ? 'no' : 'ok') + '">' + (f ? 'Fuori servizio' : 'Attivo') + '</span></div><p class="muto">' + m.targa + ', ' + m.tipo + ', ' + m.mod + '</p><p>' + (pr ? 'Prossimo impegno: ' + tratta(pr) + ', ' + gma(pr.p) : 'Nessun impegno in programma') + '</p><div class="az"><button type="button" class="b" data-az="fuori" data-id="' + m.id + '">' + (f ? 'Rimetti in servizio' : 'Metti fuori servizio') + '</button></div></article>';
     }).join('') + '</div>';
   };
@@ -194,15 +226,20 @@
   var testaF = function (t, x) { return '<div class="ft"><h2 id="fin-t">' + t + '</h2>' + (x || '') + '<button type="button" class="x" data-az="chiudi" aria-label="Chiudi">×</button></div>'; };
 
   function elencoGiorno(g) {
-    var l = S.viaggi.filter(function (t) { return t.p < piu(S.giorno, 1) && t.r >= S.giorno; });
+    var l = delGiorno(S.giorno);
     if (!l.length) return modulo({ gp: g });
     apriFin(testaF(S.giorno.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })) + '<div class="fc"><div class="elenco">' + l.map(riga).join('') + '</div></div><div class="fp"><button type="button" class="b p" data-az="nuovo" data-g="' + g + '">Aggiungi un viaggio</button></div>');
+  }
+  function noleggio(id) {
+    var t = trova(S.nol, id), m = mezzo(t.v), d = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
+    apriFin(testaF('Dettaglio noleggio', '<span class="tag">' + t.num + '</span>') + '<div class="fc"><ul class="perc" style="--c:' + m.c + '"><li>Ritiro <small>' + gma(t.p) + ', ' + ora(t.p) + '</small></li><li>Riconsegna: ' + esc(t.luogo) + ' <small>' + gma(t.r) + ', ' + ora(t.r) + '</small></li></ul><dl class="dati">' +
+      d('Cliente', esc(t.cli)) + d('Stato', stato(t)) + d('Mezzo', '<span class="pal" style="--c:' + m.c + '"></span>' + m.nome) + '</dl><p class="muto" style="margin-top:16px">Il mezzo è dato senza autista: finché non rientra, non si può assegnare a un viaggio.</p></div><div class="fp"><button type="button" class="b" data-az="chiudi">Chiudi</button></div>');
   }
   function dettaglio(id) {
     var t = trova(S.viaggi, id); if (!t) return avvisa('Questo viaggio è stato eliminato.');
     var m = mezzo(t.v), d = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
     apriFin(testaF('Dettaglio viaggio', '<span class="tag">' + t.num + '</span>') + '<div class="fc"><ul class="perc" style="--c:' + m.c + '"><li>' + esc(t.da) + ' <small>' + gma(t.p) + ', ' + ora(t.p) + '</small></li>' + (t.tappa ? '<li>' + esc(t.tappa) + ' <small>tappa</small></li>' : '') + '<li>' + esc(t.a) + ' <small>rientro ' + gma(t.r) + ', ' + ora(t.r) + '</small></li></ul><dl class="dati">' +
-      d('Cliente', esc(t.cli)) + d('Stato', stato(t)) + d('Mezzo', '<span class="pal" style="--c:' + m.c + '"></span>' + m.nome) + d('Autista', esc(t.aut.join(', '))) + d('Prezzo, IVA inclusa', euro(t.prezzo)) + d('Pagamento', t.pagato ? '<span class="tag ok">Pagato</span>' : '<span class="tag gi">Da incassare</span>') + d('Chilometri', t.kmP || t.kmR ? esc(t.kmP || '?') + ' / ' + esc(t.kmR || '?') : 'Non inseriti') + d('Fattura', t.fatt === 'xml' ? 'XML creato' : t.fatt ? 'In bozza' : 'Da emettere') + (t.note ? d('Note', esc(t.note)) : '') + '</dl></div><div class="fp">' +
+      d('Cliente', esc(t.cli)) + d('Stato', stato(t)) + d('Mezzo', '<span class="pal" style="--c:' + m.c + '"></span>' + m.nome) + d('Autista', guida(t)) + d('Prezzo, IVA inclusa', euro(t.prezzo)) + d('Pagamento', t.pagato ? '<span class="tag ok">Pagato</span>' : '<span class="tag gi">Da incassare</span>') + d('Chilometri', t.kmP || t.kmR ? esc(t.kmP || '?') + ' / ' + esc(t.kmR || '?') : 'Non inseriti') + d('Fattura', t.fatt === 'xml' ? 'XML creato' : t.fatt ? 'In bozza' : 'Da emettere') + (t.note ? d('Note', esc(t.note)) : '') + '</dl></div><div class="fp">' +
       (t.fatt ? '<button type="button" class="b s sp" data-az="vista" data-v="fatture">Vai alla fattura</button>' : '<button type="button" class="b p sp" data-az="emetti" data-id="' + t.id + '">Emetti fattura</button>') +
       (t.fatt || t.chiuso ? '' : '<button type="button" class="b del" data-az="elimina" data-id="' + t.id + '">Elimina</button><button type="button" class="b s" data-az="modifica" data-id="' + t.id + '">Modifica</button>') + '<button type="button" class="b" data-az="duplica" data-id="' + t.id + '">Duplica</button></div>');
   }
@@ -219,7 +256,7 @@
     var p = data(F.gp, F.op), r = data(F.gr, F.or), m = [];
     if (!F.cli) m.push(['cliente', 0]); if (!F.da.trim()) m.push(['partenza', 0]); if (!F.a.trim()) m.push(['destinazione', 0]);
     if (!p || !r) m.push(['date', 0]); else if (r <= p) m.push(['rientro dopo la partenza', 0]);
-    if (!F.v) m.push(['mezzo', 1]); if (!F.aut.length) m.push(['autista', 1]); if (!(+F.prezzo > 0)) m.push(['prezzo', 2]);
+    if (!F.v) m.push(['mezzo', 1]); if (!(+F.prezzo > 0)) m.push(['prezzo', 2]);
     return m;
   }
   function occupati() {
@@ -229,7 +266,7 @@
   }
   function riep() {
     var m = manca(), v = F.v && mezzo(F.v);
-    return (F.cli ? esc(F.cli) + ', ' : '') + esc(F.da) + ' → ' + (esc(F.a) || '…') + (v ? ', ' + v.nome : '') + (+F.prezzo > 0 ? ', ' + euro(+F.prezzo) : '') + (m.length ? ' <mark>Manca: ' + m.map(function (x) { return x[0]; }).join(', ') + '</mark>' : '');
+    return (F.cli ? esc(F.cli) + ', ' : '') + esc(F.da) + ' → ' + (esc(F.a) || '…') + (v ? ', ' + v.nome : '') + (F.aut.length ? '' : ', autista da assegnare') + (+F.prezzo > 0 ? ', ' + euro(+F.prezzo) : '') + (m.length ? ' <mark>Manca: ' + m.map(function (x) { return x[0]; }).join(', ') + '</mark>' : '');
   }
   function iva() { var n = +F.prezzo; return n > 0 ? 'Imponibile ' + euro(n / 1.1) + ', IVA 10% ' + euro(n - n / 1.1) : 'Scrivi il prezzo come lo dici al cliente: lo scorporo lo fa il programma.'; }
   function disF() {
@@ -246,7 +283,7 @@
   }
   function conflitto() {
     var o = occupati(), e = [];
-    if (o.v[F.v]) e.push(mezzo(F.v).nome + ': già in un altro viaggio in quelle ore (' + o.v[F.v].num + ', ' + tratta(o.v[F.v]) + ').');
+    if (o.v[F.v]) e.push(mezzo(F.v).nome + (o.v[F.v].nol ? ': già a noleggio' : ': già in un altro viaggio') + ' in quelle ore (' + o.v[F.v].num + ', ' + tratta(o.v[F.v]) + ').');
     F.aut.forEach(function (a) { if (o.a[a]) e.push(a + ' ha già un altro viaggio in quelle ore (' + o.a[a].num + ').'); });
     F.err = e.join('<br>'); if (e.length) fatta('conflitto'); return e.length;
   }
@@ -267,10 +304,11 @@
     chiudi: chiudi,
     nuovo: function (d) { modulo(d.g ? { gp: d.g } : {}); },
     apri: function (d) { dettaglio(d.id); },
+    noleggio: function (d) { noleggio(d.id); },
     giorno: function (d) { S.giorno = data(d.g, '00:00'); if (DENTRO) { disegna(); elencoGiorno(d.g); } else if (stretto()) { disegna(); var l = $('.solo-tel').getBoundingClientRect(); if (l.top > innerHeight - 160) scrollBy({ top: l.top - innerHeight / 2 }); } else modulo({ gp: d.g }); },
     sposta: function (d) { S.mese = S.modo === 'mese' ? new Date(S.mese.getFullYear(), S.mese.getMonth() + +d.d, 1) : piu(S.mese, 7 * d.d); disegna(); },
     oggi: function () { S.mese = S.giorno = inizio(new Date()); disegna(); },
-    modo: function (d) { S.modo = d.m; if (d.m === 'settimana' && S.giorno.getMonth() === S.mese.getMonth()) S.mese = S.giorno; disegna(); },
+    modo: function (d) { S.modo = d.m; if (d.m !== 'mese' && S.giorno.getMonth() === S.mese.getMonth()) S.mese = S.giorno; disegna(); },
     pg: function (d) { S.pg += +d.d; disegna(); },
     filtro: function (d) { S.filtro = d.f; S.pg = 0; disegna(); },
     passo: function (d) { F.passo = +d.i; F.err = ''; disF(); },

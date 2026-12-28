@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """PDF 1 — Documentazione delle Funzionalità.
-Aggiornato alla v1.33.0 (scissione dei pagamenti anche sui clienti privati, stato
-«XML creato», archivio ZIP per selezione, marcatura degli XML scaricati, flag di
-incasso sulla fattura e modalità «Pagamento effettuato»).
+Aggiornato alla v1.41.0 (viste Settimana e Mezzi, moduli a tre passi, indicazioni
+Maps per viaggio, rifornimento in sede, cartello A4 e raccolta per mezzo, Testo
+Unico IVA 2027, costo dipendente e scheda utente più corta).
 """
 
 TOC = [
@@ -56,15 +56,24 @@ BODY = """
 <div class="note"><b>Cambio di dispositivo.</b> Il tipo di dispositivo viene rivalutato a ogni ripresa della sessione: una sessione aperta al computer e ripresa dal telefono (o viceversa) porta automaticamente all'interfaccia giusta, senza dover rifare l'accesso.</div>
 
 <h2 id="s2">2. Calendario e pianificazione</h2>
-<p>Viste Mese / Settimana / Giorno, pulsante Oggi, navigazione con le frecce e schermo intero. Ogni evento è colorato con il colore del veicolo assegnato; le icone distinguono viaggio, noleggio e appuntamento. I viaggi multi-giorno appaiono come barre orizzontali. I veicoli fuori servizio e gli autisti sospesi fanno apparire l'evento in grigio con icona di avvertimento.</p>
-<h3>2.1 Date e orari</h3>
+<p>Viste Mese / Settimana / Giorno / Mezzi, pulsante Oggi, navigazione con le frecce e schermo intero. Ogni evento è colorato con il colore del veicolo assegnato; le icone distinguono viaggio, noleggio e appuntamento. I viaggi multi-giorno appaiono come barre orizzontali. I veicoli fuori servizio e gli autisti sospesi fanno apparire l'evento in grigio con icona di avvertimento.</p>
+<h3>2.1 Le viste Settimana e Mezzi <span class="badge">NUOVO</span></h3>
+<ul>
+<li><b>Settimana.</b> Un servizio su più giorni è una <b>fascia unica</b> che li attraversa. Ogni riquadro mostra gli stessi dati nello stesso ordine: orari, percorso, mezzo e autista. Un rientro notturno entro le 06:00 resta sul giorno di partenza.</li>
+<li><b>Mezzi.</b> Una riga per mezzo e una colonna per giorno, con i viaggi e i noleggi assegnati. In testa a ogni giorno si legge <b>quanti mezzi sono liberi</b>. I filtri attenuano le caselle che non corrispondono invece di toglierle: un mezzo occupato non sembra mai libero.</li>
+<li><b>Noleggi.</b> In queste due viste hanno fondo azzurro, bordo tratteggiato ed etichetta «Noleggio».</li>
+<li><b>«Autista da assegnare»</b> compare per esteso sui viaggi a cui manca chi guida.</li>
+</ul>
+<h3>2.2 Date e orari</h3>
 <p>Tutti i campi data usano il formato gg/mm/aaaa e gli orari il formato 24 ore. Ogni campo si compila da tastiera (le barre e i due punti si inseriscono da soli) o dal selettore grafico. I filtri compatti "Da / A" della lista viaggi si compilano solo dal selettore.</p>
 
 <h2 id="s3">3. Viaggi</h2>
-<p>Un viaggio rappresenta un servizio di trasporto con partenza, arrivo, tappe intermedie, veicolo e autisti. Si apre da <b>Nuovo Viaggio</b> nella topbar (solo admin/editor) o cliccando un giorno vuoto sul calendario.</p>
+<p>Un viaggio rappresenta un servizio di trasporto con partenza, arrivo, tappe intermedie, veicolo e autisti. Si apre da <b>Pianifica &rarr; Nuovo Viaggio</b> nella topbar (solo admin/editor) o cliccando un giorno vuoto sul calendario.</p>
+<div class="new"><b>Tre passi, sempre tutti raggiungibili.</b> Il modulo è diviso in <i>Il viaggio</i>, <i>Mezzo e persone</i>, <i>Costi e note</i>. Sono schede, non una procedura guidata: si passa dall'una all'altra liberamente. Una barra in fondo riepiloga cliente, data, tratta, mezzo e prezzo e segna in giallo quello che manca. Ciò che serve di rado (mezzo di un'altra azienda, accompagnatore, chilometri, nota privata) sta dietro un interruttore, che si apre da sé quando quei dati ci sono già. Noleggi e preventivi seguono la stessa struttura.</div>
 <ul>
 <li><b>Cliente:</b> ricerca in anagrafica con card riepilogativa; possibilità di creare un cliente "al volo" senza uscire dal form.</li>
 <li><b>Percorso:</b> luogo di partenza e arrivo con autocompletamento Google Maps e nomi personalizzati; tappe intermedie con rinumerazione automatica. Per ogni tappa si indicano l'<b>orario di arrivo</b> e l'<b>orario di ripartenza</b>, che accompagnano il viaggio fino all'ordine di servizio e al portale autista. Sotto i campi di partenza e arrivo una <b>casella compila l'indirizzo della sede</b> al posto dell'operatore.</li>
+<li><b>Indicazioni Maps per gli autisti:</b> un interruttore sotto le tappe, spento di serie. Acceso, sul telefono dell'autista compare il pulsante «Indicazioni Maps». Il percorso di Google Maps è calcolato per un'automobile e non conosce sagoma e peso di una corriera: chi pianifica decide viaggio per viaggio se è adatto al mezzo.</li>
 <li><b>Veicolo:</b> ricerca per targa o soprannome; badge OCCUPATO per i mezzi già impegnati; opzione veicolo esterno. Obbligatorio almeno un veicolo interno o un'azienda esterna.</li>
 <li><b>Autisti:</b> uno o più; blocco dell'assegnazione se già impegnati, con messaggio d'errore contenente il nome.</li>
 <li><b>Dati economici:</b> prezzo, CIG/ordine, metodo di pagamento, modalità (unico o acconto+saldo), costi extra con somma automatica, accompagnatore con recapito visibile all'autista.</li>
@@ -147,7 +156,7 @@ BODY = """
 
 <h2 id="s9">9. Contabilità: flag di stato e congelamento</h2>
 <p>Ogni viaggio e noleggio ha tre flag: <b>Fatturato</b>, <b>Pagato</b>, <b>Busta</b>. Modifica istantanea, riservata ad admin ed editor; i viewer/autisti non li vedono.</p>
-<div class="warn"><b>Viaggi congelati:</b> quando un viaggio è fatturato o pagato viene congelato — non più modificabile né eliminabile dall'operatività normale. Solo chi ha l'interruttore "Può modificare viaggi già fatturati o pagati" (di norma l'amministratore) può forzare la modifica, e ogni forzatura resta scritta nel Registro attività. Anche la chiusura (lucchetto) blocca la modifica finché non si riapre.</div>
+<div class="warn"><b>Servizi congelati:</b> quando un viaggio o un noleggio è fatturato o pagato viene congelato — non più modificabile né eliminabile dall'operatività normale. Solo chi ha l'interruttore "Può modificare viaggi già fatturati o pagati" (di norma l'amministratore) può forzare la modifica, e ogni forzatura resta scritta nel Registro attività. Anche la chiusura (lucchetto) blocca la modifica finché non si riapre.</div>
 <p><b>Modifiche simultanee:</b> se due persone salvano quasi insieme lo stesso viaggio/cliente/preventivo, il secondo salvataggio viene fermato con un avviso (nessuna sovrascrittura silenziosa).</p>
 
 <h2 id="s10">10. Lista viaggi, filtri ed export CSV</h2>
@@ -185,12 +194,13 @@ BODY = """
 <p>Creazione e modifica dell'anagrafica (con controllo formale di Partita IVA e Codice Fiscale, inclusa l'omocodia del CF). Non è possibile eliminare un cliente associato a servizi. L'amministratore può <b>unire clienti doppioni</b>: viaggi, noleggi, preventivi e fatture del doppione vengono migrati sul cliente principale; l'operazione è irreversibile e tracciata.</p>
 
 <h2 id="s13">13. Veicoli</h2>
-<p>Gestione flotta (solo amministratore): anagrafica completa (targa univoca, telaio, posti, colore identificativo nel calendario), autista assegnato, dati di assicurazione e bollo con formula di scadenza. Un mezzo "Fuori servizio" non appare nelle ricerche né tra le scadenze. Non è eliminabile se associato a viaggi.</p>
+<p>Gestione flotta (solo amministratore): anagrafica completa (targa univoca, telaio, posti, colore identificativo nel calendario), autista assegnato, <b>alimentazione</b> (diesel, benzina, GPL, elettrico), dati di assicurazione e bollo con formula di scadenza. Nell'elenco, accanto a «Modifica», il menu <b>⋯</b> raccoglie le azioni che si usano di rado: cartello QR ed eliminazione. Un mezzo "Fuori servizio" non appare nelle ricerche né tra le scadenze. Non è eliminabile se associato a viaggi.</p>
 
 <p>Se nei Dati Azienda è stato scritto il <b>Link sito tracking</b> (par. 15), in questa schermata compare un pulsante che apre quel sito, accanto a «Nuovo veicolo». Senza quell'indirizzo il pulsante non esiste.</p>
 
 <h2 id="s14">14. Utenti e permessi granulari</h2>
-<p>Sezione riservata all'amministratore. Alla creazione lo username è generato automaticamente in formato <b>nome.cognome</b>; password minima 8 caratteri; al primo accesso è obbligatorio cambiarla. Il flag <b>Autista</b> abilita il portale mobile e il blocco scadenze patente/CQC.</p>
+<p>Sezione riservata all'amministratore. Alla creazione lo username è generato automaticamente in formato <b>nome.cognome</b>; password minima 8 caratteri; al primo accesso è obbligatorio cambiarla. Chi ha il ruolo <b>Autista</b> usa il portale mobile e ha le scadenze di patente e CQC; per chi guida pur avendo un altro ruolo c'è la spunta <b>Autista</b>.</p>
+<p><b>La scheda utente</b> <span class="badge">NUOVO</span> tiene in vista nome, cognome, email, ruolo e, per gli autisti, il costo dipendente. «Patente e CQC», «Password» e «Permessi» sono righe da aprire, con le scadenze già leggibili. Il <b>costo dipendente</b> (€/ora) è facoltativo, lo vedono e lo modificano solo gli amministratori e per ora viene soltanto conservato: nessun calcolo lo usa.</p>
 <h3>14.1 Gli interruttori</h3>
 <table>
 <tr><th>Interruttore</th><th>Cosa consente</th><th>Preset</th><th>Default</th></tr>
@@ -201,7 +211,7 @@ BODY = """
 <tr><td>Può eliminare clienti, veicoli e autisti</td><td>Cancellare le anagrafiche</td><td>Operatore</td><td>Acceso</td></tr>
 <tr><td>Può consultare il registro attività</td><td>Aprire il Registro attività in sola lettura</td><td>Operatore, Consultazione</td><td>Spento</td></tr>
 <tr><td>Può consultare le fatture</td><td>Aprire il modulo Fatture in sola lettura (anteprima e download XML), senza emetterle</td><td>Operatore, Consultazione</td><td>Spento</td></tr>
-<tr><td>Può modificare viaggi già fatturati o pagati</td><td>Forzare la modifica dei viaggi congelati (tracciato)</td><td>Operatore</td><td>Spento</td></tr>
+<tr><td>Può modificare viaggi già fatturati o pagati</td><td>Forzare la modifica di viaggi e noleggi congelati (tracciato)</td><td>Operatore</td><td>Spento</td></tr>
 <tr><td>Può marcare i viaggi come completati (mobile)</td><td>Segnare come completato un viaggio assegnato, dal portale autista, dopo l'orario di rientro</td><td>Autista</td><td>Spento</td></tr>
 </table>
 <p><b>Vincolo "ultimo amministratore":</b> il sistema non permette di declassare, sospendere o eliminare l'unico amministratore rimasto. L'admin non può nemmeno modificare il proprio ruolo.</p>
@@ -210,7 +220,7 @@ BODY = """
 <h2 id="s15">15. Dati Azienda e banche</h2>
 <p>Anagrafica aziendale, contatti, dati fiscali (regime, licenza comunitaria, PEC) e gestione di più banche con flag "predefinita" (l'impostazione di una nuova deseleziona la precedente). IBAN e BIC/SWIFT vengono salvati in maiuscolo senza spazi. Nella card "Testi dei documenti" si personalizzano i testi di preventivo, conferma e contratto di noleggio (un campo vuoto mantiene il testo predefinito).</p>
 
-<p>Fra i contatti c'è il campo <b>Link sito tracking</b>: l'indirizzo del servizio di localizzazione dei mezzi, se l'azienda ne usa uno. È un recapito come il sito o la PEC, e sta con loro; una volta scritto, il collegamento compare nella schermata Veicoli.</p>
+<p>Il riquadro <b>Siti e carburante in sede</b> contiene il sito web, il <b>link sito tracking</b> (l'indirizzo del servizio di localizzazione dei mezzi, se l'azienda ne usa uno: una volta scritto, il collegamento compare nella schermata Veicoli) e i quattro <b>prezzi del carburante in sede</b>: benzina, diesel e GPL in euro al litro, elettrico in euro al kWh. Un prezzo lasciato vuoto significa che in sede quel carburante non si eroga (par. 20.2).</p>
 
 <h2 id="s16">16. Password, 2FA e accesso con impronta</h2>
 <p>Ogni utente può cambiare la propria password (min. 8 caratteri, attiva immediatamente). Il <b>2FA</b> (per Amministratore e Operatore) aggiunge un codice TOTP a 6 cifre generato da app come Google Authenticator: attivazione con QR o secret manuale, 8 codici di recupero monouso, opzione "Ricordami" per 15 giorni sullo stesso browser. Cambiando password i dispositivi fidati vengono invalidati. Ogni attivazione/disattivazione del 2FA è registrata nel Registro attività; i login e i codici inseriti non vengono tracciati.</p>
@@ -230,12 +240,14 @@ BODY = """
 
 <h2 id="s18">18. Fatturazione elettronica (FatturaPA)</h2>
 <p>Dalla voce <b>Fatture</b> si genera il file FatturaPA (XML per lo SdI) a partire da viaggi e noleggi. L'app produce il file (non lo invia allo SdI): lo si carica poi sul proprio canale o lo si passa al commercialista. Il tracciato prodotto segue la versione ufficiale ed è costruito internamente, senza servizi esterni.</p>
-<table class="k">
+<table class="k" style="break-inside:avoid">
 <tr><th>Regime</th><th>Come esce la fattura</th></tr>
 <tr><td>RF01 — Ordinario</td><td>Con IVA (l'aliquota del viaggio/noleggio, es. 10%).</td></tr>
 <tr><td>RF19 — Forfettario</td><td>Senza IVA: Natura N2.2 e, se l'importo supera 77,47 €, bollo da 2 €.</td></tr>
 </table>
-<p>Per la Pubblica Amministrazione il formato passa a <b>FPA12</b> con Codice Univoco Ufficio, scissione dei pagamenti, CIG e CUP; senza CIG e Codice Ufficio il viaggio non si chiude. La <b>scissione dei pagamenti</b> non riguarda però soltanto gli enti: l'art. 17-ter comma 1-bis del DPR 633/72 vi assoggetta anche soggetti privati — società controllate dallo Stato o da enti pubblici e società quotate FTSE MIB — che ricevono una normale fattura <b>FPR12</b>, con codice destinatario SDI a 7 caratteri e senza CIG obbligatorio, ma con <code>EsigibilitaIVA = S</code>. È quindi una proprietà del <b>cliente</b> e non del suo essere ente: si spunta nella scheda, richiede la partita IVA e verso la PA resta sempre attiva perché lì è un obbligo di legge. Il testo digitato viene ripulito dai caratteri non ammessi dal tracciato (es. la freccia → e il trattino lungo — diventano un trattino semplice).</p>
+<p>Per la Pubblica Amministrazione il formato passa a <b>FPA12</b> con Codice Univoco Ufficio, scissione dei pagamenti, CIG e CUP; senza CIG e Codice Ufficio il viaggio non si chiude. La <b>scissione dei pagamenti</b> non riguarda però soltanto gli enti: l'art. 65 comma 2 del D.Lgs. 10/2026 (già art. 17-ter comma 1-bis del DPR 633/72) vi assoggetta anche soggetti privati — società ed enti controllati dallo Stato o da enti pubblici, non più le società quotate FTSE MIB, uscite dal 1° luglio 2025 — che ricevono una normale fattura <b>FPR12</b>, con codice destinatario SDI a 7 caratteri e senza CIG obbligatorio, ma con <code>EsigibilitaIVA = S</code>. È quindi una proprietà del <b>cliente</b> e non del suo essere ente: si spunta nella scheda, richiede la partita IVA e verso la PA resta sempre attiva perché lì è un obbligo di legge. Il testo digitato viene ripulito dai caratteri non ammessi dal tracciato (es. la freccia → e il trattino lungo — diventano un trattino semplice).</p>
+
+<div class="new"><b>Nuovo Testo Unico IVA (D.Lgs. 10/2026), in vigore dal 1° gennaio 2027.</b> Aliquote e codici Natura restano gli stessi; cambiano gli articoli di legge citati. Il gestionale segue la <b>data del documento</b>: fatture e note di credito datate dal 2027 citano i nuovi articoli, nell'XML e nella stampa, mentre un documento datato 2026 conserva i riferimenti di allora anche se ristampato dopo. Preventivi e conferme d'ordine seguono il giorno della stampa.</div>
 
 <h3>18.1 Ciclo di vita: bozza, poi XML creato</h3>
 <p>Ogni documento — fattura o nota di credito — nasce come <b>bozza</b>, sullo stesso modello dei preventivi. Finché è una bozza <b>non ha né numero né file XML</b>: si rilegge, si modifica e all'occorrenza si elimina. Un unico pulsante <b>«Crea XML»</b> assegna il numero progressivo annuale, genera l'XML e <b>blocca</b> il documento; da quel momento la fattura è nello stato <b>«XML creato»</b>.</p>
@@ -283,9 +295,9 @@ BODY = """
 <p>Dal telefono l'applicazione si presenta in forma adatta al ruolo di chi accede: <b>Portale Autista</b> per gli autisti, <b>Home mobile</b> per amministratori e operatori. I tablet sono equiparati al desktop e mostrano il pannello completo.</p>
 
 <h3>19.1 Portale Autista</h3>
-<p>Interfaccia dedicata che mostra solo i viaggi assegnati all'autista. Si naviga fra le viste <b>Giorno</b>, <b>Settimana</b> e <b>Mese</b> con i tab in fondo alla pagina.</p>
+<p>Interfaccia dedicata che mostra solo i viaggi assegnati all'autista. Si naviga fra le viste <b>Giorno</b>, <b>Settimana</b> e <b>Mese</b> con i tab in fondo alla pagina; il quarto tab apre i <b>Rifornimenti</b> (cap. 20).</p>
 <ul>
-<li><b>Card "In corso" e "In partenza" (vista Giorno):</b> timeline con link di navigazione GPS e countdown che si aggiorna da solo; da qui si inseriscono i km, si apre l'ordine di servizio e si segna il viaggio come completato. <b>Compare solo nella vista Giorno</b>: nelle viste Settimana e Mese &egrave; nascosta per lasciare spazio al calendario.</li>
+<li><b>Card "In corso" e "In partenza" (vista Giorno):</b> timeline con le tappe, i pulsanti «Indicazioni Maps» dove chi ha pianificato il viaggio li ha accesi, e countdown che si aggiorna da solo; da qui si inseriscono i km, si apre l'ordine di servizio e si segna il viaggio come completato. <b>Compare solo nella vista Giorno</b>: nelle viste Settimana e Mese &egrave; nascosta per lasciare spazio al calendario.</li>
 <li><b>&laquo;I tuoi prossimi viaggi&raquo; nella vista Mese</b>: sotto il calendario a pallini, l'elenco scorrevole dei propri viaggi del mese dal pi&ugrave; vicino &mdash; data, ora, tratta e mezzo. Il calendario fa da navigatore e, toccando una voce della lista, si apre direttamente quel giorno. Nel mese in corso la lista mostra solo i viaggi da oggi in avanti.</li>
 <li><b>Ingrandimento della scheda</b>: toccando una scheda di viaggio &mdash; la card "In corso" o una qualsiasi scheda delle viste &mdash; questa si apre a schermo intero con gli stessi dati ingranditi, comoda da leggere su telefoni piccoli. &Egrave; una vista di sola lettura, che si chiude con la X.</li>
 <li><b>Km di partenza e ritorno:</b> inseriti dall'autista e salvati nel viaggio; bloccati dopo la chiusura.</li>
@@ -323,7 +335,7 @@ BODY = """
 <h3>19.4 Dal telefono si consulta, non si modifica <span class="badge">NUOVO</span></h3>
 <p>Viaggi, noleggi e appuntamenti <b>non si modificano dal telefono</b>, e questo vale per <b>tutti i ruoli, amministratore compreso</b>: niente creazione, modifica, eliminazione, chiusura o riapertura, e niente interruttori contabili. Lo schermo è stretto, si usa spesso con una mano sola e in movimento: spostare un viaggio o chiuderlo con un tocco involontario è un danno vero e difficile da notare.</p>
 <p>Il blocco è applicato <b>sul server</b> e non soltanto nell'interfaccia: nascondere un pulsante non impedisce la chiamata. Restano possibili le azioni che l'autista compie mentre il viaggio è in corso — <b>chilometri</b> e <b>«Viaggio completato»</b> — che non cambiano ciò che il viaggio è, ma ne registrano l'esecuzione.</p>
-<p>Toccando un viaggio — da una notifica, dalla home mobile o da una scheda del calendario — si apre la <b>scheda ingrandita a tutto schermo</b>, in sola lettura: percorso, orari, tappe, mezzo, autisti, note, con gli indirizzi che restano toccabili per la navigazione e il riquadro di avviso sui documenti scaduti nel periodo. Si chiude con la X o toccando lo sfondo. Lo stesso vale per noleggi e appuntamenti. Nella schermata <b>Azienda</b> del portale tutte le voci si toccano: viaggi e pagamenti aprono la scheda del servizio, le scadenze si aprono ingrandite con di chi sono, per quando e dove si rinnovano.</p>
+<p>Toccando un viaggio — da una notifica, dalla home mobile o da una scheda del calendario — si apre la <b>scheda ingrandita a tutto schermo</b>, in sola lettura: percorso, orari, tappe, mezzo, autisti, note, con il pulsante «Indicazioni Maps» se è stato acceso per quel viaggio e il riquadro di avviso sui documenti scaduti nel periodo. Si chiude con la X o toccando lo sfondo. Lo stesso vale per noleggi e appuntamenti. Nella schermata <b>Azienda</b> del portale tutte le voci si toccano: viaggi e pagamenti aprono la scheda del servizio, le scadenze si aprono ingrandite con di chi sono, per quando e dove si rinnovano.</p>
 <p>Dal telefono la risposta del server è inoltre <b>ridotta</b> per chiunque: prezzi, dati di pagamento, flag contabili e note private non vengono inviati, perché la scheda ingrandita non li mostra e non servono in mobilità.</p>
 
 <h2 id="s22">20. Rifornimenti e consumi</h2>
@@ -338,7 +350,10 @@ BODY = """
 <li><b>Ultimi tre pieni del mezzo</b> sotto il form, chiunque li abbia fatti, con data, km, litri e nome: serve a non ripetere un pieno appena fatto da un collega. I costi dei colleghi non arrivano al telefono.</li>
 </ul>
 
-<h3>20.2 Vista di controllo, conti e anomalie</h3>
+<h3>20.2 Rifornimento in sede <span class="badge">NUOVO</span></h3>
+<p>Per chi ha la cisterna in azienda il modulo ha la spunta <b>Rifornimento in sede</b>: spariscono costo e distributore, restano chilometri e litri. Il costo lo calcola il gestionale con il prezzo dichiarato nei Dati Azienda (cap. 15), scelto in base all'alimentazione del mezzo. La spunta compare solo dove quel prezzo esiste. Il prezzo aziendale non viene mostrato all'autista; l'amministratore vede costo, imponibile e prezzo al litro. Il costo resta quello del giorno del pieno, anche se il prezzo in sede cambia dopo.</p>
+
+<h3>20.3 Vista di controllo, conti e anomalie</h3>
 <p>Elenco filtrabile per mezzo, autista e periodo, con i totali del periodo in cima: litri, <b>spesa IVA inclusa</b> con l'imponibile scorporato al 22% (l'aliquota dei carburanti per autotrazione), prezzo medio al litro, chilometri percorsi e consumo medio.</p>
 <div class="note"><b>Consumi fuori riga.</b> Quando il consumo di un tratto si discosta di oltre il <b>25%</b> dalla media di quel mezzo, la riga viene evidenziata con la spiegazione nel suggerimento. Il confronto parte da <b>tre tratti</b> in su, perché su due misure «anomalo» non significa niente. Un consumo che sale all'improvviso è spesso un guasto che non si è ancora manifestato.</div>
 <p>L'elenco filtrato si scarica per il foglio di calcolo (CSV con punto e virgola e BOM, come l'export dei viaggi), con imponibile, IVA, consumo e marcatura delle anomalie in colonne separate.</p>
@@ -359,8 +374,9 @@ BODY = """
 </ul>
 
 <h3>21.2 I cartelli</h3>
-<p>In <b>Feedback &rarr; Cartelli QR</b> si spuntano i mezzi — o tutta la flotta — e si preme <b>Crea i cartelli</b>: esce un documento <b>A5, una pagina per mezzo</b>, dalla stessa strada dell'ordine di servizio, da stampare o salvare in PDF. Il pulsante per il mezzo singolo resta sulla riga e in Veicoli, per l'autobus nuovo.</p>
-<p>Il cartello porta nome e logo dell'azienda, cinque stelle, la domanda grande, il QR (66 mm, correzione d'errore H perché dentro un bus il cartello si sporca e si graffia) e tre riquadri che smontano i motivi per cui di solito una recensione non la si lascia: <i>20 secondi · anonimo · niente app</i>.</p>
+<p>In <b>Feedback &rarr; Cartelli QR</b> si spuntano i mezzi — o tutta la flotta — e si preme <b>Crea i cartelli</b>: esce un documento <b>A4, una pagina per mezzo</b>, dalla stessa strada dell'ordine di servizio, da stampare o salvare in PDF. Il pulsante per il mezzo singolo resta sulla riga e nel menu ⋯ dell'elenco Veicoli, per l'autobus nuovo.</p>
+<p><b>Sospendere un solo mezzo.</b> Sulla riga di ogni mezzo c'è un interruttore che ferma la raccolta solo per quello: il bus in officina, quello venduto, quello col cartello staccato. L'interruttore generale resta e comanda su tutto. Il cartello resta valido: riaccendendo, la raccolta riprende.</p>
+<p>Il cartello porta nome e logo dell'azienda, cinque stelle, la domanda grande, il QR (88 mm, correzione d'errore H perché dentro un bus il cartello si sporca e si graffia) e tre riquadri che smontano i motivi per cui di solito una recensione non la si lascia: <i>20 secondi · anonimo · niente app</i>.</p>
 <p>L'elenco è anche una <b>diagnosi</b>: per ogni mezzo dice se il cartello esiste, quanti feedback ha portato, la media e la data dell'ultimo. «Creato, nessuna scansione» dopo settimane significa quasi sempre che il cartello non è mai stato attaccato o si è staccato. Il codice di un mezzo si può <b>rigenerare</b> con conferma esplicita: i cartelli già stampati di quel mezzo smettono di funzionare, i feedback ricevuti restano.</p>
 
 <h3>21.3 La schermata dei voti</h3>

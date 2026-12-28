@@ -12,7 +12,7 @@ BusItinera è l'agenda digitale della tua flotta. Sostituisce quaderni, fogli Ex
 
 ## Il calendario: la tua flotta a colpo d'occhio
 
-Apri l'agenda e vedi subito cosa sta succedendo. Puoi guardare la giornata di oggi, la settimana intera o tutto il mese, con un clic. Ogni viaggio è colorato in base al mezzo, così riconosci al volo chi è dove. Vuoi aggiungere un viaggio in un certo giorno? Clicchi sulla casella e la data è già compilata.
+Apri l'agenda e vedi subito cosa sta succedendo. Puoi guardare la giornata di oggi, la settimana intera o tutto il mese, con un clic. E quando ti chiedono «hai un pullman per sabato?» c'è la vista **Mezzi**: una riga per ogni mezzo, una colonna per giorno, e in cima quanti sono liberi. Ogni viaggio è colorato in base al mezzo, i noleggi hanno il fondo azzurro, così riconosci al volo chi è dove. Vuoi aggiungere un viaggio in un certo giorno? Clicchi sulla casella e la data è già compilata.
 
 È come avere un grande planning appeso al muro, ma sempre aggiornato, consultabile da qualsiasi computer o telefono, e senza cancellature.
 
@@ -48,7 +48,7 @@ Ogni servizio ha un suo numero — V12/2026 per i viaggi, N3/2026 per i noleggi 
 
 Ogni autista ha accesso a una versione dedicata sul suo smartphone, dove vede **solo i suoi viaggi** — semplice e pulita.
 
-Il viaggio in corso è evidenziato in verde, con l'elenco delle tappe in ordine: partenza, soste, arrivo. Ogni indirizzo è un pulsante che apre direttamente la navigazione su Google Maps. Il viaggio successivo mostra un conto alla rovescia ("in partenza tra 45 minuti") che si aggiorna da solo.
+Il viaggio in corso è evidenziato in verde, con l'elenco delle tappe in ordine: partenza, soste, arrivo. Dove lo decidi tu, un pulsante apre le indicazioni di Google Maps: si accende viaggio per viaggio, perché Maps calcola il percorso di un'automobile, non di una corriera. Il viaggio successivo mostra un conto alla rovescia ("in partenza tra 45 minuti") che si aggiorna da solo.
 
 Importante per la privacy: l'autista **non vede** prezzi, dati di pagamento o informazioni riservate. Vede solo ciò che gli serve per guidare. Questo riduce le telefonate ("dove devo andare?", "a che ora?") perché ha già tutto in tasca. E la sera prima di un viaggio l'autista riceve un **promemoria automatico** sul telefono, con orario e tratta del giorno dopo.
 
@@ -58,13 +58,15 @@ Gli scontrini del carburante finiscono in un cassetto e qualcuno li ribatte sett
 
 Qui l'autista registra il pieno **dal telefono mentre è ancora alla pompa**: costo, litri, chilometri, trenta secondi. Il mezzo non lo deve cercare, compare già perché è quello del suo servizio. Se al distributore la rete non prende, quello che ha scritto resta come bozza e lo ritrova dopo.
 
+Hai la cisterna in sede? Allora l'autista scrive solo chilometri e litri, e il costo lo calcola il programma con il prezzo che hai dichiarato tu.
+
 Tu, dal gestionale, vedi la spesa del periodo con l'IVA scorporata, il prezzo medio al litro, i chilometri e il consumo. E quando un tratto consuma oltre il 25% più della media di quel mezzo, la riga si illumina: un consumo che sale all'improvviso è spesso un guasto che non si è ancora manifestato.
 
 ## I passeggeri ti dicono com'è andata
 
 Dentro ogni mezzo attacchi un **cartello con un QR code**. Chi ha viaggiato lo inquadra, tocca le stelle e, se vuole, scrive due righe: venti secondi, anonimo, nessuna app da installare.
 
-Il voto arriva nel gestionale **già collegato al mezzo e al viaggio** — il programma lo capisce dall'ora in cui il codice è stato inquadrato, quindi l'autista non deve fare niente. I cartelli si stampano per tutta la flotta in una volta, in A5, una pagina per mezzo.
+Il voto arriva nel gestionale **già collegato al mezzo e al viaggio** — il programma lo capisce dall'ora in cui il codice è stato inquadrato, quindi l'autista non deve fare niente. I cartelli si stampano per tutta la flotta in una volta, in A4, una pagina per mezzo.
 
 Se arriva un voto da una o due stelle, lo sai **subito**: notifica sulla campanella e sul telefono, con il mezzo e le prime righe del commento. Essendo anonimo non c'è nessuno da richiamare — si può solo intervenire, e per farlo bisogna saperlo in giornata.
 
@@ -80,11 +82,11 @@ Se usi un servizio di localizzazione dei mezzi, scrivi una volta il suo indirizz
 
 ## La fattura elettronica, direttamente dal viaggio
 
-Finito il servizio, non riparti da un foglio bianco: in **Da fatturare** trovi i viaggi e i noleggi chiusi e non ancora fatturati, e da lì emetti il documento.
+Finito il servizio, non riparti da un foglio bianco: in **Da fatturare** trovi i viaggi e i noleggi chiusi e non ancora fatturati, e da lì emetti il documento. Dal 1° gennaio 2027 cambiano gli articoli di legge da citare (nuovo Testo Unico IVA): li mette il programma, guardando la data del documento.
 
 L'anteprima si modifica fino all'ultimo, il regime IVA giusto è già calcolato — compresi i servizi all'estero e l'imposta di bollo dove serve — e l'importo si può dividere tra più soggetti quando il viaggio lo pagano in tanti. Ci sono le **note di credito** e una numerazione che resta in ordine.
 
-Per i clienti pubblici — Comuni, scuole, enti — il documento esce nel formato giusto, con scissione dei pagamenti, CIG e CUP. La scissione si spunta anche su un **cliente privato** che la prevede, come le società controllate da enti pubblici e quelle quotate in borsa: ricevono una fattura normale, ma l'IVA la versano loro. Il file XML lo scarichi tu (uno per volta, o in uno ZIP spuntando in elenco le fatture che ti servono) e lo trasmetti tu o il tuo commercialista: **nessun invio automatico, nessun servizio esterno di mezzo**. BusItinera prepara il file, non lo manda all'Agenzia delle Entrate, e lo stato della fattura lo dice: «XML creato».
+Per i clienti pubblici — Comuni, scuole, enti — il documento esce nel formato giusto, con scissione dei pagamenti, CIG e CUP. La scissione si spunta anche su un **cliente privato** che la prevede, come le società controllate dallo Stato o da enti pubblici: ricevono una fattura normale, ma l'IVA la versano loro. Il file XML lo scarichi tu (uno per volta, o in uno ZIP spuntando in elenco le fatture che ti servono) e lo trasmetti tu o il tuo commercialista: **nessun invio automatico, nessun servizio esterno di mezzo**. BusItinera prepara il file, non lo manda all'Agenzia delle Entrate, e lo stato della fattura lo dice: «XML creato».
 
 Dopo l'emissione la fattura non ti lascia a memoria: un contrassegno ti dice **quali XML sono già usciti** di qui e quando, e la colonna **Incassato** segna l'incasso del documento sistemando in un colpo tutti i viaggi che copre — comodo sulle riepilogative, dove un bonifico solo chiude dieci servizi. Per chi incassa alla partenza e fattura dopo c'è la modalità **«Pagamento effettuato»**, che in stampa mette «Totale da pagare 0» senza scadenza né IBAN.
 

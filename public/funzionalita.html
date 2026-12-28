@@ -338,17 +338,19 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <div class="split">
       <div data-demo="ufficio">
     <div class="quadro"><div class="scena">
-<img data-n="calendario" src="demo/calendario.webp" width="1568" height="715" alt="Il calendario mensile di BusItinera, con dati dimostrativi" class=on>
-<img data-n="viaggio" data-src="demo/viaggio.webp" width="1568" height="715" alt="">
-<img data-n="settimana" data-src="demo/settimana.webp" width="1568" height="715" alt="">
-<img data-n="preventivi" data-src="demo/preventivi.webp" width="1568" height="715" alt="">
-<img data-n="fatture" data-src="demo/fatture.webp" width="1568" height="715" alt="">
-<img data-n="veicoli" data-src="demo/veicoli.webp" width="1568" height="715" alt="">
+<img data-n="calendario" src="demo/calendario.webp?v=140" width="1568" height="715" alt="Il calendario mensile di BusItinera, con dati dimostrativi" class=on>
+<img data-n="viaggio" data-src="demo/viaggio.webp?v=140" width="1568" height="715" alt="">
+<img data-n="settimana" data-src="demo/settimana.webp?v=140" width="1568" height="715" alt="">
+<img data-n="mezzi" data-src="demo/mezzi.webp?v=140" width="1568" height="715" alt="">
+<img data-n="preventivi" data-src="demo/preventivi.webp?v=140" width="1568" height="715" alt="">
+<img data-n="fatture" data-src="demo/fatture.webp?v=140" width="1568" height="715" alt="">
+<img data-n="veicoli" data-src="demo/veicoli.webp?v=140" width="1568" height="715" alt="">
 </div></div>
     <div class="tappe" role="group" aria-label="Schermate della demo">
 <button type="button" data-vai="calendario" aria-pressed="false">Calendario</button>
 <button type="button" data-vai="viaggio" aria-pressed="false">Viaggio</button>
 <button type="button" data-vai="settimana" aria-pressed="false">Settimana</button>
+<button type="button" data-vai="mezzi" aria-pressed="false">Mezzi</button>
 <button type="button" data-vai="preventivi" aria-pressed="false">Preventivi</button>
 <button type="button" data-vai="fatture" aria-pressed="false">Fatture</button>
 <button type="button" data-vai="veicoli" aria-pressed="false">Veicoli</button>
@@ -361,16 +363,16 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         <h2 class="h2">La tua flotta a colpo d'occhio</h2>
         <p class="sub">Aprendo l'agenda vedi subito cosa sta succedendo. È come avere un grande planning appeso al muro, ma sempre aggiornato, consultabile da qualsiasi computer o telefono, e senza cancellature.</p>
         <div class="dlist">
-          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><div><h4>Giorno, settimana o mese</h4><p>Con un clic passi dalla giornata di oggi alla settimana o al mese intero. Ogni viaggio è colorato in base al mezzo, così riconosci al volo chi è impegnato e quando.</p></div></div>
+          <div class="ditem"><div class="dicon di-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><div><h4>Mese, settimana, giorno o mezzi</h4><p>Con un clic passi dalla giornata di oggi alla settimana o al mese intero. Nella settimana un servizio su più giorni è una fascia unica, con orari, percorso, mezzo e autista già in vista. La vista <strong>Mezzi</strong> mette una riga per ogni mezzo e scrive quanti sono liberi in ciascun giorno.</p></div></div>
           <div class="ditem"><div class="dicon di-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.4v7.2M8.4 12h7.2"/></svg></div><div><h4>Aggiungere un viaggio è immediato</h4><p>Clicchi sulla casella del giorno e il modulo si apre con la data già compilata. Meno passaggi, meno errori.</p></div></div>
-          <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h1.4A4.6 4.6 0 0 0 20.8 10c0-3.8-3.9-6.8-8.8-6.8z"/><circle cx="8" cy="10.2" r="1.1"/><circle cx="12" cy="7.8" r="1.1"/><circle cx="16" cy="10.2" r="1.1"/></svg></div><div><h4>Tutto riconoscibile a vista</h4><p>Colori per i mezzi e icone per il tipo di impegno (viaggio, noleggio, appuntamento). Capisci la situazione senza aprire nulla.</p></div></div>
+          <div class="ditem"><div class="dicon di-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h1.4A4.6 4.6 0 0 0 20.8 10c0-3.8-3.9-6.8-8.8-6.8z"/><circle cx="8" cy="10.2" r="1.1"/><circle cx="12" cy="7.8" r="1.1"/><circle cx="16" cy="10.2" r="1.1"/></svg></div><div><h4>Tutto riconoscibile a vista</h4><p>Ogni mezzo ha il suo colore, i noleggi hanno il fondo azzurro e se a un viaggio manca chi guida leggi «Autista da assegnare». Capisci la situazione senza aprire nulla.</p></div></div>
         </div>
       </div>
     </div>
     <div class="shot-trio rv d2" style="margin-top:32px">
-      <figure class="shot"><img class="zoom" src="images/giorno.png" data-cap="Calendario — vista giorno" alt="Vista giorno" loading="lazy"><figcaption>Vista giorno — le corse della giornata</figcaption></figure>
-      <figure class="shot"><img class="zoom" src="images/settimana.png" data-cap="Calendario — vista settimana" alt="Vista settimana" loading="lazy"><figcaption>Vista settimana — la panoramica dei 7 giorni</figcaption></figure>
-      <figure class="shot"><img class="zoom" src="images/calendario_mezzi.png" data-cap="Calendario mezzi: pianificazione e conflitti" alt="Calendario mezzi" loading="lazy"><figcaption>Calendario mezzi — disponibilità e conflitti</figcaption></figure>
+      <figure class="shot"><img class="zoom" src="images/giorno.png?v=140" data-cap="Calendario — vista giorno" alt="Vista giorno" loading="lazy"><figcaption>Vista giorno — le corse della giornata</figcaption></figure>
+      <figure class="shot"><img class="zoom" src="images/settimana.png?v=140" data-cap="Calendario — vista settimana" alt="Vista settimana" loading="lazy"><figcaption>Vista settimana — orari, percorso, mezzo e autista</figcaption></figure>
+      <figure class="shot"><img class="zoom" src="images/mezzi.png?v=140" data-cap="Calendario — vista mezzi: chi è fuori, chi è fermo, quanti sono liberi" alt="Vista mezzi" loading="lazy"><figcaption>Vista mezzi — chi è impegnato e chi è libero</figcaption></figure>
     </div>
   </div>
 </section>
@@ -440,14 +442,14 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       </div>
     </div>
     <div class="shot-trio">
-      <figure class="shot rv"><img class="zoom" src="images/nuovo_viaggio.png" data-cap="Creazione di un nuovo viaggio" alt="Modulo nuovo viaggio" loading="lazy"><figcaption>Creazione viaggio</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/dettagli_viaggio.png" data-cap="Dettaglio del viaggio, con numero, tappe e orari" alt="Dettaglio viaggio" loading="lazy"><figcaption>Dettaglio del viaggio, con numero, tappe e orari</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/viaggi_noleggi.png" data-cap="Elenco viaggi e noleggi, con numero, filtri e stato" alt="Elenco viaggi e noleggi" loading="lazy"><figcaption>Elenco viaggi e noleggi, con numero, filtri e stato</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/nuovo_viaggio.png?v=140" data-cap="Creazione di un nuovo viaggio" alt="Modulo nuovo viaggio" loading="lazy"><figcaption>Creazione viaggio</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/dettagli_viaggio.png?v=140" data-cap="Dettaglio del viaggio, con numero, tappe e orari" alt="Dettaglio viaggio" loading="lazy"><figcaption>Dettaglio del viaggio, con numero, tappe e orari</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/viaggi_noleggi.png?v=140" data-cap="Elenco viaggi e noleggi, con numero, filtri e stato" alt="Elenco viaggi e noleggi" loading="lazy"><figcaption>Elenco viaggi e noleggi, con numero, filtri e stato</figcaption></figure>
     </div>
     <div class="shot-trio" style="margin-top:22px">
-      <figure class="shot rv"><img class="zoom" src="images/nuovo_noleggio.png" data-cap="Creazione di un nuovo noleggio" alt="Nuovo noleggio" loading="lazy"><figcaption>Nuovo noleggio</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_appuntamento.png" data-cap="Nuovo appuntamento, con le persone da invitare" alt="Nuovo appuntamento" loading="lazy"><figcaption>Nuovo appuntamento, con le persone da invitare</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/dettaglio_noleggio.png" data-cap="Dettaglio noleggio, con numero e contratto" alt="Dettaglio noleggio" loading="lazy"><figcaption>Dettaglio noleggio, con numero e contratto</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/nuovo_noleggio.png?v=140" data-cap="Creazione di un nuovo noleggio" alt="Nuovo noleggio" loading="lazy"><figcaption>Nuovo noleggio</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_appuntamento.png?v=140" data-cap="Nuovo appuntamento, con le persone da invitare" alt="Nuovo appuntamento" loading="lazy"><figcaption>Nuovo appuntamento, con le persone da invitare</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/dettaglio_noleggio.png?v=140" data-cap="Dettaglio noleggio, con numero e contratto" alt="Dettaglio noleggio" loading="lazy"><figcaption>Dettaglio noleggio, con numero e contratto</figcaption></figure>
     </div>
   </div>
 </section>
@@ -549,9 +551,9 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
 
     <div class="shot-trio" style="margin-top:44px">
-      <figure class="shot rv"><img class="zoom" src="images/preventivi.png" data-cap="Preventivi divisi in Viaggi e Noleggi, con stati e revisioni" alt="Elenco preventivi" loading="lazy"><figcaption>Preventivi divisi in Viaggi e Noleggi, con stati e revisioni</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_preventivo.png" data-cap="Creazione di un preventivo viaggio" alt="Nuovo preventivo" loading="lazy"><figcaption>Nuovo preventivo viaggio</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/preventivo_noleggio.png" data-cap="Creazione di un preventivo noleggio" alt="Preventivo noleggio" loading="lazy"><figcaption>Nuovo preventivo noleggio</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/preventivi.png?v=140" data-cap="Preventivi divisi in Viaggi e Noleggi, con stati e revisioni" alt="Elenco preventivi" loading="lazy"><figcaption>Preventivi divisi in Viaggi e Noleggi, con stati e revisioni</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_preventivo.png?v=140" data-cap="Creazione di un preventivo viaggio" alt="Nuovo preventivo" loading="lazy"><figcaption>Nuovo preventivo viaggio</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/preventivo_noleggio.png?v=140" data-cap="Creazione di un preventivo noleggio" alt="Preventivo noleggio" loading="lazy"><figcaption>Nuovo preventivo noleggio</figcaption></figure>
     </div>
 
   </div>
@@ -582,7 +584,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="rv d1 phone-duo">
         <figure>
           <div class="phone-real">
-            <img src="images/autista_mobile.png" alt="Il portale autista sul telefono, vista Giorno: viaggio in corso, ordine di servizio e chilometri" loading="lazy">
+            <img src="images/autista_mobile.png?v=140" alt="Il portale autista sul telefono, vista Giorno: viaggio in corso, ordine di servizio e chilometri" loading="lazy">
           </div>
           <figcaption>
             <div class="pd-t">La vista dell&rsquo;autista</div>
@@ -591,7 +593,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         </figure>
         <figure>
           <div class="phone-real">
-            <img src="images/admin_mobile.png" alt="La home mobile di titolari e operatori: viaggi di oggi e domani, scadenze imminenti e pagamenti in scadenza" loading="lazy">
+            <img src="images/admin_mobile.png?v=140" alt="La home mobile di titolari e operatori: viaggi di oggi e domani, scadenze imminenti e pagamenti in scadenza" loading="lazy">
           </div>
           <figcaption>
             <div class="pd-t">La vista dell&rsquo;azienda</div>
@@ -614,17 +616,17 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <div class="grid3">
       <div class="card rv"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18M7.5 16.5v1.1M16.5 16.5v1.1"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></div><h3>Mezzi</h3><p>Targa, soprannome, tipo e un colore personalizzato che ritrovi a calendario.</p><ul class="clist"><li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Segni “fuori servizio” quando è in officina e sparisce dalle scelte</li><li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Non lo cancelli per sbaglio se ha viaggi collegati</li></ul></div>
       <div class="card rv d1"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.2" cy="8.2" r="3.5"/><path d="M2.8 20.2c0-3.5 2.9-5.8 6.4-5.8s6.4 2.3 6.4 5.8"/><path d="M16.4 5.2a3.5 3.5 0 0 1 0 6.3M18 15c2 .8 3.3 2.5 3.3 5.2"/></svg></div><h3>Clienti</h3><p>Nome, ragione sociale, telefono ed email, tutti a portata di clic.</p><ul class="clist"><li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Niente doppioni: il numero di telefono è controllato</li><li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ricerca istantanea per trovarli subito</li><li><svg class="tick-o" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Indirizzo che si completa da solo e campo Stato, utile anche per i clienti esteri</li></ul></div>
-      <div class="card rv d2"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7.8" r="3.6"/><path d="M3.3 20.2c0-3.6 3-5.9 6.7-5.9 1 0 2 .2 2.9.5"/><path d="M15.2 17.8l2 2 3.6-4"/></svg></div><h3>Autisti</h3><p>Ognuno con il suo accesso e il portale dedicato sul telefono.</p><ul class="clist"><li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Se sospendi un autista, lo storico dei suoi viaggi resta</li><li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Un autista non disponibile è segnato a calendario</li></ul></div>
+      <div class="card rv d2"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7.8" r="3.6"/><path d="M3.3 20.2c0-3.6 3-5.9 6.7-5.9 1 0 2 .2 2.9.5"/><path d="M15.2 17.8l2 2 3.6-4"/></svg></div><h3>Autisti</h3><p>Ognuno con il suo accesso e il portale dedicato sul telefono.</p><ul class="clist"><li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Se sospendi un autista, lo storico dei suoi viaggi resta</li><li><svg class="tick-g" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Un autista non disponibile è segnato a calendario</li><li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Costo dipendente all'ora, facoltativo e visibile solo agli amministratori</li></ul></div>
     </div>
     <div class="shot-trio">
-      <figure class="shot rv"><img class="zoom" src="images/veicoli.png" data-cap="Anagrafica veicoli" alt="Anagrafica veicoli" loading="lazy"><figcaption>Veicoli</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/clienti.png" data-cap="Anagrafica clienti" alt="Anagrafica clienti" loading="lazy"><figcaption>Clienti</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/utenti.png" data-cap="Utenti e ruoli" alt="Utenti e ruoli" loading="lazy"><figcaption>Utenti e ruoli</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/veicoli.png?v=140" data-cap="Anagrafica veicoli" alt="Anagrafica veicoli" loading="lazy"><figcaption>Veicoli</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/clienti.png?v=140" data-cap="Anagrafica clienti" alt="Anagrafica clienti" loading="lazy"><figcaption>Clienti</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/utenti.png?v=140" data-cap="Utenti e ruoli" alt="Utenti e ruoli" loading="lazy"><figcaption>Utenti e ruoli</figcaption></figure>
     </div>
     <div class="shot-trio" style="margin-top:22px">
-      <figure class="shot rv"><img class="zoom" src="images/nuovo_veicolo.png" data-cap="Inserimento di un nuovo veicolo" alt="Nuovo veicolo" loading="lazy"><figcaption>Nuovo veicolo</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_cliente.png" data-cap="Scheda nuovo cliente con dati di fatturazione" alt="Nuovo cliente" loading="lazy"><figcaption>Nuovo cliente</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/unisci_doppioni.png" data-cap="Unione dei clienti doppioni" alt="Unisci doppioni" loading="lazy"><figcaption>Unisci doppioni</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/nuovo_veicolo.png?v=140" data-cap="Inserimento di un nuovo veicolo" alt="Nuovo veicolo" loading="lazy"><figcaption>Nuovo veicolo</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_cliente.png?v=140" data-cap="Scheda nuovo cliente con dati di fatturazione" alt="Nuovo cliente" loading="lazy"><figcaption>Nuovo cliente</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/unisci_doppioni.png?v=140" data-cap="Unione dei clienti doppioni" alt="Unisci doppioni" loading="lazy"><figcaption>Unisci doppioni</figcaption></figure>
     </div>
   </div>
 </section>
@@ -646,8 +648,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <div class="card rv d2"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div><h3>BusItinera dal telefono</h3><p>Anche titolari e operatori hanno una schermata pensata per lo schermo piccolo: viaggi di oggi e domani e scadenze in ordine di urgenza, senza il gestionale &ldquo;schiacciato&rdquo;.</p></div>
     </div>
     <div class="shot-duo" style="margin-top:44px">
-      <figure class="shot rv"><img class="zoom" src="images/scadenze.png" data-cap="Scadenze: bollo, assicurazione, revisione, patenti e CQC" alt="Scadenze mezzi e autisti" loading="lazy"><figcaption>Scadenze mezzi e autisti</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/avvisi.png" data-cap="Avvisi sui pagamenti in scadenza e scaduti" alt="Avvisi pagamenti" loading="lazy"><figcaption>Avvisi pagamenti</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/scadenze.png?v=140" data-cap="Scadenze: bollo, assicurazione, revisione, patenti e CQC" alt="Scadenze mezzi e autisti" loading="lazy"><figcaption>Scadenze mezzi e autisti</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/avvisi.png?v=140" data-cap="Avvisi sui pagamenti in scadenza e scaduti" alt="Avvisi pagamenti" loading="lazy"><figcaption>Avvisi pagamenti</figcaption></figure>
     </div>
     <p class="center rv d1" style="margin-top:30px;color:var(--muted);font-size:.95rem;max-width:620px;margin-left:auto;margin-right:auto">La stessa panoramica si apre dal telefono di titolari e operatori: la trovi affiancata a quella dell&rsquo;autista nella sezione <a href="#autisti" style="color:var(--primary);font-weight:600;text-decoration:none">Dal telefono</a>.</p>
   </div>
@@ -766,7 +768,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
             <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>L’app segnala i dati mancanti prima di chiudere il viaggio</li>
           </ul>
           <ul class="clist" style="margin-top:0">
-            <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>La scissione si spunta anche su un <strong>cliente privato</strong>: società controllate dallo Stato o da enti pubblici e società quotate in borsa ricevono una fattura normale, ma l’IVA la versano loro</li>
+            <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>La scissione si spunta anche su un <strong>cliente privato</strong>: le società controllate dallo Stato o da enti pubblici ricevono una fattura normale, ma l’IVA la versano loro</li>
             <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Richiede la partita IVA, e senza quella la casella non si attiva: una fattura in scissione a chi non è soggetto IVA è un errore che si scopre mesi dopo, in contabilità</li>
             <li><svg class="tick-b" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Per tutti gli altri clienti privati non cambia nulla: stesso flusso di sempre</li>
           </ul>
@@ -775,16 +777,16 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
 
     <div class="shot-trio">
-      <figure class="shot rv"><img class="zoom" src="images/fatture.png" data-cap="Elenco delle fatture elettroniche" alt="Elenco fatture elettroniche" loading="lazy"><figcaption>Elenco fatture</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/fattura_editor.png" data-cap="Anteprima della fattura modificabile prima dell'emissione" alt="Anteprima fattura modificabile" loading="lazy"><figcaption>Anteprima modificabile</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/nota_credito.png" data-cap="Nota di credito: storno totale o parziale" alt="Nota di credito" loading="lazy"><figcaption>Nota di credito</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/fatture.png?v=140" data-cap="Elenco delle fatture elettroniche" alt="Elenco fatture elettroniche" loading="lazy"><figcaption>Elenco fatture</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/fattura_editor.png?v=140" data-cap="Anteprima della fattura modificabile prima dell'emissione" alt="Anteprima fattura modificabile" loading="lazy"><figcaption>Anteprima modificabile</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/nota_credito.png?v=140" data-cap="Nota di credito: storno totale o parziale" alt="Nota di credito" loading="lazy"><figcaption>Nota di credito</figcaption></figure>
     </div>
     <div class="shot-trio" style="margin-top:22px">
-      <figure class="shot rv"><img class="zoom" src="images/anteprima_fattura.png" data-cap="Anteprima del documento XML FatturaPA ufficiale" alt="Anteprima FatturaPA" loading="lazy"><figcaption>Anteprima FatturaPA</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/fraziona_fattura.png" data-cap="Frazionamento della fattura su più soggetti" alt="Fraziona fattura" loading="lazy"><figcaption>Fraziona fattura</figcaption></figure>
-      <figure class="shot rv d2"><img class="zoom" src="images/da_fatturare.png" data-cap="Viaggi e noleggi chiusi, pronti da fatturare" alt="Da fatturare" loading="lazy"><figcaption>Da fatturare</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/anteprima_fattura.png?v=140" data-cap="Anteprima del documento XML FatturaPA ufficiale" alt="Anteprima FatturaPA" loading="lazy"><figcaption>Anteprima FatturaPA</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/fraziona_fattura.png?v=140" data-cap="Frazionamento della fattura su più soggetti" alt="Fraziona fattura" loading="lazy"><figcaption>Fraziona fattura</figcaption></figure>
+      <figure class="shot rv d2"><img class="zoom" src="images/da_fatturare.png?v=140" data-cap="Viaggi e noleggi chiusi, pronti da fatturare" alt="Da fatturare" loading="lazy"><figcaption>Da fatturare</figcaption></figure>
     </div>
-    <figure class="shot shot-single rv d1" style="max-width:460px"><img class="zoom" src="images/fattura_pdf.png" data-cap="PDF della fattura elettronica per la PA, con split payment" alt="Fattura PDF con split payment" loading="lazy"><figcaption>Il PDF della fattura elettronica alla PA, con scissione dei pagamenti (split payment)</figcaption></figure>
+    <figure class="shot shot-single rv d1" style="max-width:460px"><img class="zoom" src="images/fattura_pdf.png?v=140" data-cap="PDF della fattura elettronica per la PA, con split payment" alt="Fattura PDF con split payment" loading="lazy"><figcaption>Il PDF della fattura elettronica alla PA, con scissione dei pagamenti (split payment)</figcaption></figure>
 
     <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:720px;margin-left:auto;margin-right:auto">Il file XML prodotto è pronto per lo SdI: lo scarichi — uno per volta o <strong style="color:var(--ink)">tutti insieme in un unico ZIP</strong>, spuntando in elenco esattamente le fatture che ti servono — e lo trasmetti tu o il tuo commercialista. Della fattura puoi anche <strong style="color:var(--ink)">salvare o stampare una versione in PDF</strong>, leggibile per il cliente. <strong style="color:var(--ink)">Nessun servizio esterno e nessun invio automatico</strong>: le tue fatture non passano da un intermediario, e l'XML resta tuo finché non lo trasmetti.</p>
   </div>
@@ -825,7 +827,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
         </ul>
       </div>
     </div>
-    <figure class="shot shot-single rv d2" style="max-width:860px"><img class="zoom" src="images/rifornimenti.png" data-cap="Veicoli &rarr; Rifornimenti: spesa, prezzo medio, chilometri e consumi del periodo" alt="Storico dei rifornimenti con i conti del periodo" loading="lazy"><figcaption>Veicoli &rarr; Rifornimenti: i conti del periodo in cima, ogni pieno con imponibile, prezzo al litro e servizio collegato</figcaption></figure>
+    <figure class="shot shot-single rv d2" style="max-width:860px"><img class="zoom" src="images/rifornimenti.png?v=140" data-cap="Veicoli &rarr; Rifornimenti: spesa, prezzo medio, chilometri e consumi del periodo" alt="Storico dei rifornimenti con i conti del periodo" loading="lazy"><figcaption>Veicoli &rarr; Rifornimenti: i conti del periodo in cima, ogni pieno con imponibile, prezzo al litro e servizio collegato</figcaption></figure>
 
     <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:760px;margin-left:auto;margin-right:auto"><strong style="color:var(--ink)">Il prezzo del carburante in sede non arriva al telefono dell'autista.</strong> L'autista indica solo i litri e il conto lo fa il gestionale. L'amministratore invece vede tutto: costo, imponibile e prezzo al litro.</p>
 
@@ -904,8 +906,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     </div>
 
     <div class="shot-duo" style="margin-top:44px">
-      <figure class="shot rv"><img class="zoom" src="images/feedback.png" data-cap="Feedback dei passeggeri: media, distribuzione dei voti ed elenco" alt="Schermata dei feedback ricevuti" loading="lazy"><figcaption>I voti ricevuti, divisi per anno, con media e distribuzione</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/cartelli_qr.png" data-cap="Cartelli QR: stato del cartello di ogni mezzo e stampa in blocco" alt="Scheda Cartelli QR" loading="lazy"><figcaption>Cartelli QR: quali portano voti, quali no, e la stampa di tutta la flotta</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/feedback.png?v=140" data-cap="Feedback dei passeggeri: media, distribuzione dei voti ed elenco" alt="Schermata dei feedback ricevuti" loading="lazy"><figcaption>I voti ricevuti, divisi per anno, con media e distribuzione</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/cartelli_qr.png?v=140" data-cap="Cartelli QR: stato del cartello di ogni mezzo e stampa in blocco" alt="Scheda Cartelli QR" loading="lazy"><figcaption>Cartelli QR: quali portano voti, quali no, e la stampa di tutta la flotta</figcaption></figure>
     </div>
 
     <p class="center rv d2" style="margin-top:36px;color:var(--muted);font-size:.95rem;max-width:760px;margin-left:auto;margin-right:auto"><strong style="color:var(--ink)">Nessun dato personale, per scelta.</strong> Niente nome, niente telefono, niente email, e l'indirizzo di rete non viene conservato sul voto. Un voto da una o due stelle fa scattare subito una notifica, perché essendo anonimo non c'è nessuno da richiamare: si può solo intervenire sul mezzo o sul servizio, e bisogna saperlo in giornata. Chi vuole, spunta il consenso a far pubblicare il proprio commento.</p>
@@ -941,14 +943,14 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       </div>
     </div>
     <div class="shot-duo" style="margin-top:44px">
-      <figure class="shot rv"><img class="zoom" src="images/permessi.png" data-cap="Permessi su misura: interruttori per singolo utente" alt="Permessi utente con interruttori" loading="lazy"><figcaption>Permessi su misura per ogni utente</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/registro.png" data-cap="Registro attività con filtri per tipo" alt="Registro attività" loading="lazy"><figcaption>Registro attività — chi ha fatto cosa</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/permessi.png?v=140" data-cap="Permessi su misura: interruttori per singolo utente" alt="Permessi utente con interruttori" loading="lazy"><figcaption>Permessi su misura per ogni utente</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/registro.png?v=140" data-cap="Registro attività con filtri per tipo" alt="Registro attività" loading="lazy"><figcaption>Registro attività — chi ha fatto cosa</figcaption></figure>
     </div>
     <div class="shot-duo" style="margin-top:22px">
-      <figure class="shot rv"><img class="zoom" src="images/login.png" data-cap="Accesso con password oppure impronta / Face ID" alt="Accesso con impronta" loading="lazy"><figcaption>Accesso con impronta</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/profilo_sicurezza.png" data-cap="Profilo: password, impronta e 2FA" alt="Profilo e sicurezza" loading="lazy"><figcaption>Profilo e sicurezza</figcaption></figure>
-      <figure class="shot rv"><img class="zoom" src="images/modifica_utente.png" data-cap="Modifica utente e permessi personalizzati" alt="Modifica utente" loading="lazy"><figcaption>Modifica utente</figcaption></figure>
-      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_utente.png" data-cap="Nuovo utente con ruolo e scadenza patente" alt="Nuovo utente" loading="lazy"><figcaption>Nuovo utente</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/login.png?v=140" data-cap="Accesso con password oppure impronta / Face ID" alt="Accesso con impronta" loading="lazy"><figcaption>Accesso con impronta</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/profilo_sicurezza.png?v=140" data-cap="Profilo: password, impronta e 2FA" alt="Profilo e sicurezza" loading="lazy"><figcaption>Profilo e sicurezza</figcaption></figure>
+      <figure class="shot rv"><img class="zoom" src="images/modifica_utente.png?v=140" data-cap="Modifica utente e permessi personalizzati" alt="Modifica utente" loading="lazy"><figcaption>Modifica utente</figcaption></figure>
+      <figure class="shot rv d1"><img class="zoom" src="images/nuovo_utente.png?v=140" data-cap="Nuovo utente con ruolo e scadenza patente" alt="Nuovo utente" loading="lazy"><figcaption>Nuovo utente</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1094,7 +1096,7 @@ function inviaForm(){
   window.location.href=`mailto:busitinera@gmail.com?subject=Richiesta demo BusItinera — ${encodeURIComponent(nome)}&body=${corpo}`;
 }
 </script>
-<script src="demo.js?v=2" defer></script>
+<script src="demo.js?v=3" defer></script>
 <script src="sito.js?v=1" defer></script>
 <script src="bus-notify.js" defer></script>
 </body>
