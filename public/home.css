@@ -53,7 +53,6 @@
 
 /* menu largo quanto l'apertura */
 .nav-in{max-width:none;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
-.basta{font-size:.85rem;color:var(--muted);margin:-8px 0 16px}
 @media(min-width:641px){.tel~.didasc{visibility:hidden;min-height:0;height:0}}
 
 /* tre telefoni: quello centrale e' la demo animata, gli altri due sono fermi */

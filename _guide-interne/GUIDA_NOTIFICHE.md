@@ -9,11 +9,15 @@ con **tutorial "Aggiungi a Home" su iOS** (dove le push richiedono l'app install
 - **Server**: un **Cloudflare Worker** (`worker/`) che salva le iscrizioni in **KV** e invia
   le push (VAPID + cifratura aes128gcm). Nessuna dipendenza esterna.
 
-Le chiavi **VAPID** sono già generate:
-- Pubblica (nel client e in `wrangler.toml`): `BC7tA5De-0L2nmqO0jKF4OnofzYP4_bw0S153PICUVCLquORRQbbQNh-ib9_W8LDI---l_labMBpw3vC1KdvjiM`
-- Privata (SEGRETA, va messa come secret del Worker): `MY4lbK-oy-SdwUh72h6p_vlRb-kxOFs6TBjVcorpj-g`
+Le chiavi **VAPID** sono due. La pubblica sta nel client e in `wrangler.toml`. La privata è un
+secret del Worker e **non va scritta in nessun file**, nemmeno in questa guida: quello che entra in
+git ci resta. Le genera e le mette al loro posto uno script, senza mostrare la privata:
 
-> Se preferisci rigenerarle, sostituisci sia la pubblica (in `bus-notify.js` e `wrangler.toml`) sia la privata (secret).
+```bash
+bash worker/nuova-chiave.sh      # poi commit e push del sito
+```
+
+Chi aveva già attivato le notifiche si riallaccia da solo alla prima visita del sito.
 
 ## 1. Prerequisiti
 ```bash
@@ -30,8 +34,7 @@ wrangler kv namespace create SUBS
 
 ## 3. Imposta i secret
 ```bash
-wrangler secret put VAPID_PRIVATE
-# incolla:  MY4lbK-oy-SdwUh72h6p_vlRb-kxOFs6TBjVcorpj-g
+bash nuova-chiave.sh              # genera le chiavi, imposta VAPID_PRIVATE e pubblica
 
 wrangler secret put SEND_SECRET
 # scegli una password lunga a piacere: ti servirà per INVIARE le notifiche
@@ -40,12 +43,12 @@ In `worker/wrangler.toml` controlla anche `ALLOWED_ORIGIN` (il dominio del sito,
 
 ## 4. Pubblica il Worker
 ```bash
-wrangler deploy
+bash worker/deploy-worker.sh      # pubblica worker.js e non tocca i secret
 ```
 Annota l'URL del Worker, es. `https://busitinera-push.<tuo-account>.workers.dev`.
 
 ## 5. Collega il sito al Worker
-Apri `bus-notify.js` e metti l'URL del Worker in cima:
+Apri `public/bus-notify.js` (e `public/pacchetti.js`, per le richieste) e metti l'URL del Worker in cima:
 ```js
 var WORKER_BASE = 'https://busitinera-push.<tuo-account>.workers.dev';
 ```

@@ -1,5 +1,5 @@
 /*
- * demo.js: le demo animate della home.
+ * demo.js: le demo animate della home e delle pagine dei pacchetti.
  * Le schermate sono quelle vere di BusItinera, con dati inventati (demo/*.webp).
  * Un puntatore finto fa il giro da solo; passando col mouse si prende il comando
  * e si clicca davvero sul menu, col telefono si usano i pulsanti sotto.
@@ -15,6 +15,45 @@
   var VISTE = [['calendario', 1315, 85, 49, 30], ['settimana', 1366, 85, 70, 30], ['mezzi', 1494, 85, 51, 30]];
   var TASTI = [['giorno', 0, 1905, 236, 143], ['settimana-autista', 236, 1905, 236, 143], ['mese', 472, 1905, 236, 143], ['rifornimenti', 708, 1905, 237, 143]];
   var DEMO = {
+    // le pagine dei pacchetti
+    comuni: { w: 1760, h: 803, stretta: 760, passi: [
+      { n: 'preventivi', clic: [134, 286], posa: [620, 480], t: 'Il preventivo: quando il cliente accetta, un clic lo converte in viaggio o noleggio.', z: [['calendario', 27, 173, 214, 42], ['fatture', 27, 311, 214, 42], ['veicoli', 27, 403, 214, 42], ['clienti', 27, 357, 214, 42]] },
+      { n: 'calendario', clic: [134, 194], posa: [980, 420], t: 'Il calendario: ogni barra è un servizio, con il colore del suo mezzo.', z: [['preventivi', 27, 265, 214, 42], ['fatture', 27, 311, 214, 42], ['veicoli', 27, 403, 214, 42], ['clienti', 27, 357, 214, 42]] },
+      { n: 'fatture', clic: [134, 332], posa: [900, 420], t: 'La fattura elettronica nasce dal servizio finito, senza riscrivere niente.', z: [['preventivi', 27, 265, 214, 42], ['calendario', 27, 173, 214, 42], ['veicoli', 27, 403, 214, 42], ['clienti', 27, 357, 214, 42]] },
+      { n: 'veicoli', clic: [134, 424], posa: [820, 400], t: 'I mezzi con le loro scadenze: bollo, assicurazione e revisione avvisano in anticipo.', z: [['preventivi', 27, 265, 214, 42], ['calendario', 27, 173, 214, 42], ['fatture', 27, 311, 214, 42], ['clienti', 27, 357, 214, 42]] },
+      { n: 'clienti', clic: [134, 378], posa: [820, 400], t: 'I clienti, ognuno una volta sola: il programma ti avvisa dei doppioni.', z: [['preventivi', 27, 265, 214, 42], ['calendario', 27, 173, 214, 42], ['fatture', 27, 311, 214, 42], ['veicoli', 27, 403, 214, 42]] }
+    ] },
+    viaggi: { w: 1760, h: 803, stretta: 760, passi: [
+      { n: 'calendario', clic: [134, 194], posa: [980, 420], t: 'Il mese intero a colpo d’occhio. Ogni barra è un viaggio.', z: [['viaggio', 1533, 735, 198, 24], ['mezzi', 1669, 110, 63, 27], ['settimana', 1512, 110, 86, 27], ['elenco', 27, 219, 214, 42]] },
+      { n: 'viaggio', clic: [1632, 747], posa: [800, 360], t: 'Un clic apre il viaggio: tappe, orari, cliente, mezzo e autisti.', z: [] },
+      { n: 'mezzi', via: [[1170, 76], 'calendario'], clic: [1701, 123], posa: [1000, 380], t: 'Una riga per mezzo: vedi subito chi è fuori e quanti sono liberi ogni giorno.', z: [['calendario', 27, 173, 214, 42], ['settimana', 1512, 158, 86, 27], ['elenco', 27, 219, 214, 42]] },
+      { n: 'settimana', clic: [1555, 172], posa: [1000, 420], t: 'La settimana, con orari, tratta, mezzo e chi guida.', z: [['calendario', 27, 173, 214, 42], ['mezzi', 1669, 158, 63, 27], ['elenco', 27, 219, 214, 42]] },
+      { n: 'elenco', clic: [134, 240], posa: [900, 420], t: 'Tutti i viaggi in un elenco: cerchi per cliente, luogo, mezzo o autista.', z: [['calendario', 27, 173, 214, 42]] }
+    ] },
+    noleggi: { w: 1760, h: 803, stretta: 760, passi: [
+      { n: 'calendario', clic: [134, 194], posa: [900, 420], t: 'Il calendario dei noleggi: da quando a quando, quale mezzo e quale cliente.', z: [['mezzi', 1669, 110, 63, 27], ['elenco', 27, 219, 214, 42], ['preventivi', 27, 265, 214, 42]] },
+      { n: 'mezzi', clic: [1701, 123], posa: [1000, 480], t: 'Chi è fuori e chi è libero, giorno per giorno. Un mezzo già dato non si può dare due volte.', z: [['calendario', 27, 173, 214, 42], ['elenco', 27, 219, 214, 42], ['preventivi', 27, 265, 214, 42]] },
+      { n: 'elenco', clic: [134, 240], posa: [1100, 560], t: 'I noleggi aperti, ognuno con il suo numero di contratto.', z: [['calendario', 27, 173, 214, 42], ['dettaglio', 292, 222, 473, 155], ['preventivi', 27, 265, 214, 42]] },
+      { n: 'dettaglio', clic: [529, 300], posa: [780, 430], t: 'Il noleggio: ritiro, riconsegna, cliente e mezzo. Da qui stampi conferma e contratto.', z: [] },
+      { n: 'preventivi', via: [[1160, 76], 'elenco'], clic: [134, 286], posa: [620, 520], t: 'Il preventivo di noleggio, con la cauzione, diventa contratto con un clic.', z: [['calendario', 27, 173, 214, 42], ['elenco', 27, 219, 214, 42]] }
+    ] },
+    bilancio: { w: 1760, h: 803, stretta: 760, passi: [
+      { n: 'mese', clic: [134, 146], posa: [1000, 420], t: 'Quanto ti è restato questo mese, e dove sono andati gli altri soldi.', z: [['noleggi', 790, 237, 77, 36]] },
+      { n: 'noleggi', clic: [828, 255], posa: [1000, 420], t: 'Lo stesso conto per i soli noleggi, oppure per tutto insieme.', z: [['mese', 27, 127, 214, 39]] },
+      { n: 'mezzo', posa: [900, 540], t: 'Mese per mese, poi mezzo per mezzo: quale rende e quale no.', z: [['mese', 27, 127, 214, 39], ['servizi', 313, 527, 106, 36]] },
+      { n: 'servizi', clic: [366, 545], posa: [1300, 600], t: 'Un viaggio in perdita si vede subito, uno per uno.', z: [['mese', 27, 127, 214, 39]] }
+    ] },
+    feedback: { w: 1760, h: 803, stretta: 760, passi: [
+      { n: 'voti', clic: [373, 126], posa: [900, 560], t: 'I voti arrivano già collegati al mezzo e al viaggio. Media e commenti in un posto solo.', z: [['cartelli', 460, 108, 117, 35]] },
+      { n: 'cartelli', clic: [519, 126], posa: [900, 400], t: 'Un cartello con il codice per ogni mezzo: li stampi tutti insieme.', z: [['voti', 292, 108, 162, 35]] }
+    ] },
+    voto: { w: 780, h: 1690, stretta: 780, tocco: 1, passi: [
+      { n: 'apre', posa: [390, 900], t: 'Il passeggero inquadra il codice nel mezzo e si apre questa pagina. Nessuna app.', z: [['stelle', 120, 390, 540, 100]] },
+      { n: 'stelle', clic: [598, 439], posa: [640, 760], t: 'Tocca le stelle e potrebbe già inviare. Il resto è facoltativo.', z: [['dettagli', 30, 560, 720, 330]] },
+      { n: 'dettagli', posa: [560, 900], t: 'Se vuole, dice cosa è andato bene e cosa no: pulizia, comfort, guida, cortesia.', z: [['grazie', 70, 1270, 640, 120]] },
+      { n: 'grazie', clic: [390, 1330], posa: [390, 900], t: 'Fatto, in forma anonima. Il voto è già nel tuo gestionale.', z: [] }
+    ] },
+    // la home
     ufficio: { w: 1568, h: 715, stretta: 660, passi: [
       { n: 'calendario', clic: [109, 121], posa: [1000, 560], t: 'Il mese intero a colpo d\'occhio: ogni barra è un viaggio, con il colore del suo mezzo.', z: MENU.concat(VISTE, [['viaggio', 239, 496, 374, 20]]) },
       { n: 'viaggio', clic: [420, 506], posa: [760, 300], t: 'Un clic sulla barra apre il viaggio: tappe, orari, cliente, mezzo e autisti.', z: [['calendario', 1002, 46, 40, 40], ['calendario', 792, 633, 65, 36]] },
@@ -108,7 +147,7 @@
         for (;;) {
           var i = (ora + 1) % D.passi.length, p = D.passi[i];
           if (p.via) { await premi(p.via[0], p.via[1], g); await aspetta(350, g); }
-          await premi(p.clic, p.n, g); segna(i);
+          if (p.clic) await premi(p.clic, p.n, g); else { await mostra(p.n); if (g !== giro) throw 0; } segna(i);
           await aspetta(500, g); await muovi(p.posa, g); await aspetta(3000, g);
         }
       } catch (e) { if (e) console.warn(e); punta.classList.remove('giu'); }
@@ -125,7 +164,9 @@
     document.addEventListener('visibilitychange', sveglia);
     addEventListener('resize', inquadra);
 
-    tasto(); segna(0); inquadra(); mostra(D.passi[0].n);
+    tasto(); segna(0); mostra(D.passi[0].n);
+    // la prima inquadratura non si muove: si parte già a posto
+    scena.style.transition = punta.style.transition = 'none'; inquadra(); void scena.offsetWidth; scena.style.transition = punta.style.transition = '';
     if (!('IntersectionObserver' in window)) { acceso = false; tasto(); return; }
     var iniziato = false;
     new IntersectionObserver(function (v) {

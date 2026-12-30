@@ -9,12 +9,13 @@ binding = "SUBS"
 id = "3c6a525cd80747aa869ba6ab96d7ccfc"
 
 [vars]
-# Chiave pubblica VAPID (è pubblica: può stare qui e nel client).
-VAPID_PUBLIC = "BC7tA5De-0L2nmqO0jKF4OnofzYP4_bw0S153PICUVCLquORRQbbQNh-ib9_W8LDI---l_labMBpw3vC1KdvjiM"
+# Chiave pubblica VAPID (è pubblica: può stare qui e nel client). La cambia nuova-chiave.sh.
+VAPID_PUBLIC = "BB28nwpaO6gsbQX6Jar5YoNUF-3PckWZjZW0BF3n6BANK4fdH6fuNroB35LXVuLF22cXIqwlmSwyb-2ztAehy5I"
 VAPID_SUBJECT = "mailto:busitinera@gmail.com"
 # Origine autorizzata a iscriversi (CORS). Metti il dominio del sito.
 ALLOWED_ORIGIN = "https://busitinera.it"
 
-# ── SECRET (NON qui: si impostano con wrangler secret put) ───────────────────
-#   wrangler secret put VAPID_PRIVATE   → incolla: MY4lbK-oy-SdwUh72h6p_vlRb-kxOFs6TBjVcorpj-g
-#   wrangler secret put SEND_SECRET     → una password lunga a tua scelta (serve per inviare le notifiche)
+# ── SECRET (NON qui: vivono solo su Cloudflare) ─────────────────────────────
+#   VAPID_PRIVATE   la mette nuova-chiave.sh, senza mostrarla
+#   SEND_SECRET     la password con cui la console legge le richieste
+# Nessuno dei due va scritto in un file: quello che entra in git ci resta.

@@ -291,9 +291,10 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 .card.nw:nth-child(2) .nw-ver{color:var(--primary);background:var(--primary-soft)}
 .card.nw:nth-child(3) .nw-ver{color:var(--green);background:var(--green-soft)}
 </style>
-<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="tema.css?v=3">
 <link rel="stylesheet" href="demo.css?v=1">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="pacchetti.css?v=1">
+<link rel="stylesheet" href="home.css?v=5">
 <meta name="theme-color" content="#070d18">
 </head>
 <body>
@@ -304,12 +305,16 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <a href="index.html" class="nav-logo"><span class="nav-badge"><img src="logo-animato.svg?v=1" width="306" height="299" alt="BusItinera"></span><div class="nav-logo-t">Bus<span>Itinera</span></div></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="funzionalita.html">Funzionalità</a>
+      <div class="tendina">
+        <button type="button" aria-expanded="false" aria-controls="sottomenu">Funzionalità <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="sottomenu" id="sottomenu"><a href="funzionalita.html">Panoramica</a><a href="funzionalita/viaggi.html">Viaggi</a><a href="funzionalita/noleggi.html">Noleggi</a><a href="funzionalita/bilancio.html">Bilancio</a><a href="funzionalita/feedback.html">Feedback</a><a href="funzionalita/linee.html">Linee <em>In arrivo</em></a><a href="funzionalita/biglietti.html">Biglietti <em>In arrivo</em></a></div>
+      </div>
+      <a href="prezzi.html">Prezzi</a>
       <a href="galleria.html">Galleria</a>
       <a href="novita.html">Novità</a>
       <a href="download.html">Download</a>
       <a href="https://ceolab.it/chi-sono" target="_blank" rel="noopener">Chi sono <span aria-hidden="true" style="font-size:.78em;vertical-align:1px">&#8599;</span></a>
-      <a href="index.html#contatti" class="nav-cta">Richiedi demo</a>
+      <a href="richiesta.html" class="nav-cta">Richiedi demo</a>
     </div>
     <button class="mob-tog" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -329,7 +334,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <h1>L'<span class="hl">agenda digitale</span> della tua flotta, <span class="hl2">sempre aggiornata</span></h1>
     <p class="dice">BusItinera sostituisce quaderni, fogli Excel e messaggi sparsi con un unico posto in cui fare il preventivo, pianificare il viaggio, sapere quale mezzo e quale autista è libero ed emettere la fattura elettronica. <strong>Gli autisti vedono i loro viaggi direttamente sul telefono.</strong></p>
     <div class="hero-btns">
-      <a href="#contatti" class="btn-p">Richiedi una demo gratuita
+      <a href="richiesta.html" class="btn-p">Richiedi una demo gratuita
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
       <a href="#demo" class="btn-s">Guardalo in funzione</a>
@@ -406,7 +411,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <h3>Ogni autista vede i suoi viaggi, e solo quelli</h3>
     <p class="txt">Partenza, soste e arrivo in ordine, sul telefono che ha già in tasca. A fine servizio inserisce i chilometri e l'ufficio li ritrova nel viaggio.</p>
     <dl><div><dt>Dove si usa</dt><dd>sul telefono, dal browser</dd></div><div><dt>Accesso</dt><dd>con impronta o volto</dd></div><div><dt>Prezzi e pagamenti</dt><dd>non visibili all'autista</dd></div></dl>
-    <a class="btn-p" href="funzionalita.html#autisti">Scopri il portale autista →</a>
+    <a class="btn-p" href="funzionalita/viaggi.html">Scopri il portale autista →</a>
   </article>
 </section>
 
@@ -437,32 +442,29 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 <section class="sec">
   <div class="wrap">
     <div class="center" style="margin-bottom:56px">
-      <div class="eyebrow">Tutto in un posto</div>
-      <h2 class="h2 rv">Cosa fa BusItinera</h2>
-      <p class="sub rv d1">Le funzioni principali, in breve. Tocca una scheda per vederla nel dettaglio.</p>
+      <div class="eyebrow">Che cosa fa</div>
+      <h2 class="h2 rv">Prendi solo quello che ti serve</h2>
+      <p class="sub rv d1">C'è una base uguale per tutti. Poi scegli il pacchetto per il tuo lavoro e, se vuoi, aggiungi altro.</p>
     </div>
-    <div class="grid4">
-      <a href="funzionalita.html#calendario" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><h3>Agenda</h3><p>Vista giorno, settimana e mese, con i mezzi a colpo d'occhio.</p></a>
-      <a href="funzionalita.html#gestione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18M7.5 16.5v1.1M16.5 16.5v1.1"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></div><h3>Viaggi</h3><p>Crei un viaggio in tre passi, senza doppie prenotazioni.</p></a>
-      <a href="funzionalita.html#preventivi" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Preventivi</h3><p>Offerta, conferma d'ordine e conversione in viaggio con un clic.</p></a>
-      <a href="funzionalita.html#autisti" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div><h3>Portale autista</h3><p>Ogni autista vede i suoi viaggi sul telefono e ci inserisce i chilometri.</p></a>
-      <a href="funzionalita.html#anagrafiche" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a2 2 0 0 0 2 2h13"/><path d="M6 4.5h3.6l1.6 2H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/></svg></div><h3>Anagrafiche</h3><p>Mezzi, clienti e autisti sempre in ordine e senza doppioni.</p></a>
-      <a href="funzionalita.html#fatturazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-2.7-1.6L14 21l-2-1.4L10 21l-2.3-1.6L5 21V4a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></svg></div><h3>Fatturazione</h3><p>La fattura elettronica nasce dal viaggio: prima la bozza, poi l'XML da passare al commercialista.</p></a>
-      <a href="funzionalita.html#fatturazione" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 9.6 12 4.2l8.6 5.4"/><path d="M5.8 9.8v8M10 9.8v8M14 9.8v8M18.2 9.8v8"/><path d="M3 20.6h18"/></svg></div><h3>Pubblica Amministrazione</h3><p>Il formato giusto per Comuni, scuole ed enti pubblici, con CIG e CUP.</p></a>
-      <a href="funzionalita.html#amministrazione" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.2" r="7.8"/><path d="M12 9.2v4l2.6 1.8"/><path d="M4.8 3.4 2.6 5.5M19.2 3.4 21.4 5.5"/></svg></div><h3>Scadenze e promemoria</h3><p>Bollo, revisione, patenti e pagamenti: l'app ti avvisa 30, 7 e 1 giorno prima.</p></a>
-      <a href="funzionalita.html#autisti" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.7a6 6 0 1 0-12 0c0 5.8-2.4 7.3-2.4 7.3h16.8S18 14.5 18 8.7"/><path d="M13.7 19.5a2 2 0 0 1-3.4 0"/></svg></div><h3>Notifiche sul telefono</h3><p>Nuovo viaggio, cambio di orario, viaggi di domani: l'avviso arriva da solo.</p></a>
-      <a href="funzionalita.html#amministrazione" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 20.6h17.2"/><path d="M6.6 20.6v-6.2M11 20.6V9.4M15.4 20.6v-8.4M19.8 20.6V6"/></svg></div><h3>Amministrazione</h3><p>Avvisi sui pagamenti, esportazione in Excel e ricerca unica.</p></a>
-      <a href="funzionalita.html#sicurezza" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4a7.5 7.5 0 0 0-7.5 7.5v2.2"/><path d="M19.5 13.8v-1.9A7.5 7.5 0 0 0 15.2 5.1"/><path d="M8.6 12a3.4 3.4 0 0 1 6.8 0v3.4a9.5 9.5 0 0 1-.7 3.6"/><path d="M12 12v4.4a12.5 12.5 0 0 1-.9 4.6"/><path d="M6.6 17.6a9.3 9.3 0 0 0 .9-3.6V12"/></svg></div><h3>Accessi e sicurezza</h3><p>Ruoli su misura, accesso con impronta o volto, verifica in due passaggi.</p></a>
-      <a href="funzionalita.html#deploy" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.4 19.4H7a4.5 4.5 0 0 1-.6-8.95 6 6 0 0 1 11.55 1.7 3.63 3.63 0 0 1-.55 7.25z"/></svg></div><h3>Dove funziona</h3><p>Nel cloud: apri il browser e c'è già tutto.</p></a>
-      <a href="funzionalita.html#feedback" class="card rv" style="text-decoration:none;display:block"><div class="card-ic ic-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-2.6-.3L3 21l1.4-4.2A8.1 8.1 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.5a8.4 8.4 0 0 1 9 8.5z"/><path d="m12 7.6 1.1 2.3 2.5.3-1.9 1.7.5 2.5-2.2-1.3-2.2 1.3.5-2.5L8.4 10.2l2.5-.3z"/></svg></div><h3>Feedback dei passeggeri</h3><p>Un QR dentro il mezzo: chi ha viaggiato vota in venti secondi.</p></a>
-      <a href="funzionalita.html#rifornimenti" class="card rv d1" style="text-decoration:none;display:block"><div class="card-ic ic-v"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15.5"/><path d="M3 20.5h11"/><path d="M6 7.5h5"/><path d="M13 9h3.2a1.8 1.8 0 0 1 1.8 1.8v5.4a1.6 1.6 0 0 0 3.2 0V9.4L19.5 7"/></svg></div><h3>Rifornimenti</h3><p>Il pieno lo registra l'autista dal distributore, i conti si fanno da soli.</p></a>
-      <a href="funzionalita.html#gestione" class="card rv d2" style="text-decoration:none;display:block"><div class="card-ic ic-b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4.2"/><path d="M12.2 12H21M17.6 12v3.1M20.2 12v2.2"/></svg></div><h3>Noleggi</h3><p>Con o senza conducente, contratto numerato e mezzo bloccato nel periodo.</p></a>
-      <a href="funzionalita.html#estero-km" class="card rv d3" style="text-decoration:none;display:block"><div class="card-ic ic-g"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.5 12h17"/><path d="M12 3.4a13.5 13.5 0 0 1 0 17.2 13.5 13.5 0 0 1 0-17.2z"/></svg></div><h3>Estero e chilometri</h3><p>Natura IVA giusta fuori dall'Italia, chilometri registrati a ogni servizio.</p></a>
-    </div>
+<!-- PACCHETTI: scritto da pagine-src/genera.py -->
+<h2 class="h2">Da quale lavoro parti?</h2>
+<div class="righe">
+<a class="riga due" href="funzionalita/viaggi.html"><img src="demo/viaggi-mezzi.webp" width="1760" height="803" alt="" loading="lazy"><span class="r-t"><h3>Viaggi con autista</h3><span>Pullman, minibus e NCC: pianifichi il viaggio, scegli mezzo e autista, e l’autista lo trova sul telefono.</span></span></a>
+<a class="riga due" href="funzionalita/noleggi.html"><img src="demo/noleggi-elenco.webp" width="1760" height="803" alt="" loading="lazy"><span class="r-t"><h3>Noleggi senza autista</h3><span>Furgoni, minibus e auto che il cliente ritira e guida da solo: dal preventivo al contratto, alla riconsegna.</span></span></a>
+</div>
+<h2 class="h2 dopo">Che cosa puoi aggiungere</h2>
+<div class="righe">
+<a class="riga due" href="funzionalita/bilancio.html"><img src="demo/bilancio-mese.webp" width="1760" height="803" alt="" loading="lazy"><span class="r-t"><h3>Bilancio</h3><span>Quanto ti resta davvero, dopo gasolio, autisti, mezzi e spese. Per ogni mese, mezzo e servizio.</span></span></a>
+<a class="riga due" href="funzionalita/feedback.html"><img src="demo/feedback-voti.webp" width="1760" height="803" alt="" loading="lazy"><span class="r-t"><h3>Voti dei passeggeri</h3><span>Un cartello con un codice dentro il mezzo. Chi ha viaggiato lo inquadra e ti lascia un voto in venti secondi.</span></span></a>
+</div>
+<h2 class="h2 dopo">Che cosa sta arrivando</h2>
+<div class="righe">
+<a class="riga senza" href="funzionalita/linee.html"><span class="r-t"><h3>Linee e scuolabus <em>In arrivo</em></h3><span>Per le corse che si ripetono con orari fissi: turni degli autisti, cambi di mezzo e fogli orari delle fermate.</span></span></a>
+<a class="riga senza" href="funzionalita/biglietti.html"><span class="r-t"><h3>Biglietti online <em>In arrivo</em></h3><span>Il passeggero compra dal telefono e riceve un codice, che l’autista controlla quando sale.</span></span></a>
+</div>
+<!-- /PACCHETTI -->
     <div class="center" style="margin-top:44px">
-      <a href="funzionalita.html" class="btn-p" style="display:inline-flex">Esplora tutte le funzioni
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+      <a href="prezzi.html" class="btn-p" style="display:inline-flex">Trova il tuo pacchetto</a>
     </div>
   </div>
 </section>
@@ -495,7 +497,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
       <li>Registra il pieno direttamente dal distributore</li>
       <li>Si apre con l'impronta o con il volto</li>
     </ul>
-    <a class="btn-s" href="funzionalita.html#autisti">Guarda cosa fa dal telefono</a>
+    <a class="btn-s" href="funzionalita/viaggi.html">Guarda cosa fa dal telefono</a>
   </div>
 </section>
 
@@ -565,30 +567,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
           <div class="ben"><div class="ben-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 12.1a7.9 7.9 0 0 1-8.5 7.9 8.8 8.8 0 0 1-2.9-.6L4.2 21l1.5-4.6a7.8 7.8 0 0 1-1-3.9 7.9 7.9 0 0 1 8.5-7.9 8.1 8.1 0 0 1 7.4 7.5z"/><path d="M9 12.2h.01M12 12.2h.01M15 12.2h.01"/></svg></div><div><h4>Supporto diretto</h4><p>Parli con me. Nessun call center, nessun ticket.</p></div></div>
         </div>
       </div>
-      <div class="form rv d1">
-        <div class="fr-grid">
-          <div class="fr"><label for="f_azienda">Nome azienda *</label><input type="text" id="f_azienda" placeholder="Trasporti Rossi Srl" required></div>
-          <div class="fr"><label for="f_referente">Persona di riferimento *</label><input type="text" id="f_referente" placeholder="Mario Rossi" required></div>
-        </div>
-        <div class="fr-grid">
-          <div class="fr"><label for="f_email">Email</label><input type="email" id="f_email" placeholder="info@tuaazienda.it"></div>
-          <div class="fr"><label for="f_tel">Telefono</label><input type="tel" id="f_tel" placeholder="+39 333 123 4567"></div>
-        </div>
-        <p class="basta">Per ricontattarti basta uno dei due, email o telefono.</p>
-        <div class="fr"><label for="f_sito">Sito dell'azienda (opzionale)</label><input type="text" id="f_sito" placeholder="www.tuaazienda.it"></div>
-        <div class="fr"><label for="f_msg">Messaggio (opzionale)</label><textarea id="f_msg" placeholder="Parlami della tua flotta: quanti mezzi, che servizio offri, quali problemi vuoi risolvere..."></textarea></div>
-        <!-- honeypot anti-bot: nascosto agli umani, compilato solo dai bot -->
-        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="f_website">Lascia vuoto</label><input type="text" id="f_website" tabindex="-1" autocomplete="off"></div>
-        <div id="tsWidget" style="margin:4px 0"></div>
-        <!-- Consenso: la richiesta non e' anonima per forza, perche' la demo
-             apre un'istanza funzionante del gestionale e va capito a chi. -->
-        <label class="consenso" for="f_privacy">
-          <input type="checkbox" id="f_privacy">
-          <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati che ho inserito, che servono a valutare questa richiesta di demo e non ad altro. *</span>
-        </label>
-        <div id="demoMsg" role="status" style="display:none"></div>
-        <button class="btn-submit" type="button" onclick="inviaDemo(event)">Invia richiesta demo<svg class="ic ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-      </div>
+      <!-- Il modulo lo scrive pacchetti.js, uguale a quello di richiesta.html -->
+      <div class="form rv d1" id="modulo"></div>
     </div>
   </div>
 </section>
@@ -624,138 +604,11 @@ function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-close'))closeLb();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
 document.querySelectorAll('img.zoom').forEach(im=>im.addEventListener('click',()=>openLb(im.src,im.dataset.cap||im.alt)));
-
-/* ── Richiesta demo → Worker Cloudflare (coda in console) ── */
-var DEMO_WORKER_BASE = 'https://busitinera-push.ceolandrea006.workers.dev';
-/* Per attivare il captcha Turnstile: crea le chiavi su Cloudflare e incolla qui
-   la SITE KEY (e imposta il secret sul Worker: wrangler secret put TURNSTILE_SECRET).
-   Finché resta il placeholder, il captcha è disattivato ma il resto funziona. */
-var TURNSTILE_SITEKEY = 'REPLACE_WITH_TURNSTILE_SITEKEY';
-
-function _tsActive(){ return TURNSTILE_SITEKEY && TURNSTILE_SITEKEY.indexOf('REPLACE') < 0; }
-
-/* Turnstile si carica solo quando serve davvero: quando le chiavi sono
-   configurate e qualcuno comincia a compilare il modulo. Prima lo script di
-   Cloudflare veniva chiesto a ogni apertura della pagina, anche da chi non
-   aveva alcuna intenzione di scrivere: una chiamata a un terzo che nessuno
-   aveva motivo di fare, per di piu' con il captcha spento. */
-var _tsCaricato = false;
-function _tsCarica(){
-  if(_tsCaricato || !_tsActive()) return;
-  _tsCaricato = true;
-  var sc = document.createElement('script');
-  sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_tsPronto';
-  sc.async = true; sc.defer = true;
-  document.head.appendChild(sc);
-}
-window._tsPronto = function(){
-  var el = document.getElementById('tsWidget');
-  if(el && window.turnstile){
-    try{ window.__tsId = window.turnstile.render(el, { sitekey: TURNSTILE_SITEKEY }); }catch(e){}
-  }
-};
-/* L'evidenza rossa sulla spunta sparisce appena la si mette, non al tentativo
-   d'invio successivo: altrimenti resta a segnalare un errore gia' corretto. */
-window.addEventListener('load', function(){
-  var cb = document.getElementById('f_privacy');
-  if(cb) cb.addEventListener('change', function(){
-    var lab = cb.closest('.consenso');
-    if(lab && cb.checked) lab.classList.remove('manca');
-  });
-});
-
-window.addEventListener('load', function(){
-  if(!_tsActive()) return;
-  ['f_azienda','f_referente','f_email','f_tel','f_sito','f_msg'].forEach(function(id){
-    var e = document.getElementById(id);
-    if(e) e.addEventListener('focus', _tsCarica, { once: true });
-  });
-});
-
-function _v(id){ var e=document.getElementById(id); return e ? e.value.trim() : ''; }
-
-/* Stesse regole applicate dal Worker (il controllo vero resta lato server). */
-var _LETT = "A-Za-zÀ-ÖØ-öø-ɏ";
-var _RE_NOME = new RegExp("^[" + _LETT + "'\\-]+( [" + _LETT + "'\\-]+)+$");
-function _refOk(s){
-  var v = String(s||'').replace(/\s+/g,' ').trim();
-  if(v.length < 4 || v.length > 120 || !_RE_NOME.test(v)) return false;
-  var p = v.split(' ');
-  return p.length >= 2 && p.every(function(x){ return x.replace(/['\-]/g,'').length >= 2; });
-}
-function _emailOk(s){
-  var v = String(s||'').trim();
-  if(!v || v.length > 160 || /\s/.test(v)) return false;
-  var p = v.split('@'); if(p.length !== 2) return false;
-  if(!/^[A-Za-z0-9._%+\-]+$/.test(p[0])) return false;
-  if(!/^[A-Za-z0-9.\-]+$/.test(p[1])) return false;
-  if(p[1].indexOf('.') < 0) return false;
-  if(/^[.\-]|[.\-]$|\.\./.test(p[1])) return false;
-  return /\.[A-Za-z]{2,}$/.test(p[1]);
-}
-function _telOk(s){
-  var v = String(s||'').trim();
-  if(!v || v.length > 60 || !/^\+?[0-9 ./()\-]+$/.test(v)) return false;
-  var c = v.replace(/\D/g,''); return c.length >= 6 && c.length <= 15;
-}
-function _sitoOk(s){
-  var v = String(s||'').trim(); if(!v) return true;
-  if(v.length > 160) return false;
-  v = v.replace(/^https?:\/\//i,'').replace(/\/+$/,'');
-  if(!/^[A-Za-z0-9.\-]+$/.test(v)) return false;
-  if(v.indexOf('.') < 0) return false;
-  if(/^[.\-]|[.\-]$|\.\./.test(v)) return false;
-  return /\.[A-Za-z]{2,}$/.test(v);
-}
-
-async function inviaDemo(ev){
-  var msg=document.getElementById('demoMsg');
-  function show(t, ok){ msg.textContent=t; msg.style.display='block'; msg.style.padding='11px 14px';
-    msg.style.borderRadius='10px'; msg.style.fontSize='.9rem'; msg.style.marginBottom='10px';
-    msg.style.background = ok ? 'rgba(16,185,129,.12)' : 'rgba(239,68,68,.12)';
-    msg.style.color = ok ? '#3ad6a0' : '#ff9c9c'; }
-  var azienda=_v('f_azienda'), referente=_v('f_referente'), email=_v('f_email'),
-      tel=_v('f_tel'), sito=_v('f_sito'), note=_v('f_msg'), hp=_v('f_website');
-  if(!azienda||!referente||(!email&&!tel)){ show('Compila azienda, referente e almeno un contatto (email o telefono).', false); return; }
-  if(!_refOk(referente)){ show('Indica nome e cognome della persona di riferimento, senza numeri né simboli.', false); document.getElementById('f_referente').focus(); return; }
-  if(email && !_emailOk(email)){ show("L'email non è valida: serve una sola chiocciola e un dominio con almeno un punto (es. info@azienda.it).", false); document.getElementById('f_email').focus(); return; }
-  if(tel && !_telOk(tel)){ show('Il telefono deve contenere solo numeri (da 6 a 15 cifre), eventualmente con il prefisso internazionale.', false); document.getElementById('f_tel').focus(); return; }
-  if(sito && !_sitoOk(sito)){ show('Il sito non è valido: usa un indirizzo con almeno un punto e senza caratteri speciali (es. www.azienda.it).', false); document.getElementById('f_sito').focus(); return; }
-  var ts=''; try{ if(window.turnstile && window.__tsId!=null) ts=window.turnstile.getResponse(window.__tsId)||''; }catch(e){}
-  if(_tsActive() && !ts){
-    _tsCarica();   // non ancora caricato: lo si chiede ora
-    show('Completa la verifica anti-bot qui sopra.', false);
-    return;
-  }
-  /* Senza consenso non si invia: e' la base su cui i dati vengono trattati.
-     Il Worker ripete il controllo, perche' una spunta lato pagina si aggira. */
-  var cons=document.getElementById('f_privacy');
-  if(!cons || !cons.checked){
-    show("Per inviare la richiesta serve il consenso al trattamento dei dati.", false);
-    if(cons){ var lab=cons.closest('.consenso'); if(lab) lab.classList.add('manca'); cons.focus(); }
-    return;
-  }
-  var lab=cons.closest('.consenso'); if(lab) lab.classList.remove('manca');
-  var btn=ev && ev.target ? ev.target.closest('button') : null, old = btn ? btn.innerHTML : '';
-  if(btn){ btn.disabled=true; btn.innerHTML='Invio&hellip;'; }
-  try{
-    var r=await fetch(DEMO_WORKER_BASE+'/api/demo', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ azienda:azienda, referente:referente, email:email, telefono:tel, sito:sito, note:note, hp:hp, ts:ts, consenso:true }) });
-    var d=await r.json().catch(function(){ return {}; });
-    if(r.ok && d.ok){
-      show('Richiesta inviata. Ti ricontatto al più presto per organizzare la demo.', true);
-      ['f_azienda','f_referente','f_email','f_tel','f_sito','f_msg'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
-      var cb=document.getElementById('f_privacy'); if(cb) cb.checked=false;
-      try{ if(window.turnstile && window.__tsId!=null) window.turnstile.reset(window.__tsId); }catch(e){}
-    } else {
-      show((d && d.message) || 'Invio non riuscito. Riprova, oppure scrivimi a busitinera@gmail.com.', false);
-    }
-  }catch(e){ show('Errore di rete. Riprova, oppure scrivimi a busitinera@gmail.com.', false); }
-  finally{ if(btn){ btn.disabled=false; btn.innerHTML=old; } }
-}
 </script>
-<script src="sito.js?v=1" defer></script>
-<script src="demo.js?v=3" defer></script>
-<script src="bus-notify.js" defer></script>
+<script src="sito.js?v=2" defer></script>
+<script src="demo.js?v=4" defer></script>
+<script src="listino.js?v=1" defer></script>
+<script src="pacchetti.js?v=1" defer></script>
+<script src="bus-notify.js?v=2" defer></script>
 </body>
 </html>

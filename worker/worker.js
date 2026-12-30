@@ -1,5 +1,5 @@
 /*
- * BusItinera — Worker notifiche "novità" (Cloudflare Workers + KV)
+ * BusItinera — Worker notifiche "novità" e richieste dal sito (Cloudflare Workers + KV)
  *
  * Rotte:
  *   GET  /api/vapidPublicKey                          → { key }
@@ -7,6 +7,9 @@
  *   POST /api/unsubscribe  { endpoint }                        → rimuove da KV
  *   POST /api/send   (Authorization: Bearer <SEND_SECRET>)
  *        { title, body, url? }                                 → invia a tutti gli iscritti
+ *   POST /api/demo         modulo del sito: contatti, pacchetto e risposte → coda in KV
+ *   GET  /api/demo         (Bearer)                            → { requests } per la console
+ *   POST /api/demo/resolve (Bearer) { id }                     → toglie una richiesta
  *
  * Binding richiesti (vedi wrangler.toml):
  *   KV namespace:  SUBS
@@ -101,10 +104,50 @@ function sitoValido(s) {
   return /\.[A-Za-z]{2,}$/.test(v);
 }
 
+// ── Richieste demo: pacchetto e risposte ─────────────────────────────────────
+// Gli id sono quelli della console (www/api/lib/pacchetti.php) e delle domande
+// del sito (public/pacchetti.js): cambiano insieme. Quello che non si riconosce
+// si scarta senza rifiutare la richiesta: un contatto non va mai perso, e il
+// modulo di prima, che questi campi non li manda, continua a funzionare.
+const AGGIUNTE = {
+  viaggi:  { noleggi: 1, feedback: 1, bilancio: 1, volumi: 1 },
+  noleggi: { utenti: 2, bilancio: 1, volumi: 1 }      // utenti: si compra a passi
+};
+const INTERESSI = ['linee', 'biglietti'];
+const RISPOSTE = {
+  guida: ['noi', 'cliente', 'entrambi'], ufficio: ['3', '10', 'oltre'], volume: ['1000', '5000', 'oltre'],
+  tipi: ['gite', 'ncc', 'linee'], extra: ['bilancio', 'feedback', 'biglietti']
+};
+const PIU_RISPOSTE = ['tipi', 'extra'];
+const ha = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const lista = (v) => (Array.isArray(v) ? v.slice(0, 12).map(String) : []);
+const soloDa = (v, ammessi) => ammessi.filter(x => lista(v).includes(x));
+
+function sceltaPulita(b) {
+  const pacchetto = typeof b.pacchetto === 'string' && ha(AGGIUNTE, b.pacchetto) ? b.pacchetto : null;
+  const aggiunte = [];
+  if (pacchetto) for (const id of lista(b.aggiunte)) {
+    const max = ha(AGGIUNTE[pacchetto], id) ? AGGIUNTE[pacchetto][id] : 0;
+    if (aggiunte.filter(x => x === id).length < max) aggiunte.push(id);
+  }
+  const date = b.risposte && typeof b.risposte === 'object' ? b.risposte : {}, risposte = {};
+  for (const k of Object.keys(RISPOSTE)) {
+    if (PIU_RISPOSTE.includes(k)) { const v = soloDa(date[k], RISPOSTE[k]); if (v.length) risposte[k] = v; }
+    else if (RISPOSTE[k].includes(date[k])) risposte[k] = date[k];
+  }
+  const interessi = soloDa(b.interessi, INTERESSI);
+  // «Avvisami quando è pronto»: non aspetta una demo, aspetta una funzione.
+  const tipo = b.tipo === 'avviso' && interessi.length && !pacchetto ? 'avviso' : 'demo';
+  return { tipo, pacchetto, aggiunte, interessi, risposte };
+}
+
 // Durata massima di una richiesta demo in coda: 30 giorni. Di norma viene
 // evasa e cancellata in pochi giorni; questo e' il tetto oltre il quale sparisce
-// da sola, coerente con quanto dichiarato nell'informativa privacy.
+// da sola. Chi chiede solo di essere avvisato resta di piu', perche' la funzione
+// che aspetta non c'e' ancora: al massimo 12 mesi. I due limiti sono quelli
+// dichiarati nell'informativa privacy: se cambiano qui, cambiano anche li'.
 const DEMO_TTL_SEC = 30 * 24 * 3600;
+const AVVISO_TTL_SEC = 365 * 24 * 3600;
 
 // Rate limit per IP: max 5 richieste demo all'ora (contatore in KV con TTL).
 async function demoRateOk(env, ip) {
@@ -283,7 +326,7 @@ export default {
       // ── Richieste demo ──────────────────────────────────────────────────
       // POST /api/demo  (pubblico): form del sito → coda in KV (prefisso demo:).
       if (path === '/api/demo' && req.method === 'POST') {
-        const b = await req.json().catch(() => ({}));
+        const b = (await req.json().catch(() => null)) || {};
         // Honeypot: se il campo trappola è pieno è un bot → fingi successo e scarta.
         if (b && b.hp) return json({ ok: true }, 200, env, req);
         const azienda = clip(b && b.azienda, 120), referente = clip(b && b.referente, 120);
@@ -323,11 +366,12 @@ export default {
         // Quelle evase vengono rimosse subito dalla console; questa scadenza
         // copre le altre, cosi' il limite dichiarato nell'informativa vale
         // davvero anche se nessuno interviene.
+        const scelta = sceltaPulita(b);
         await env.SUBS.put('demo:' + id, JSON.stringify({
-          id, azienda, referente, email, telefono, sito, note,
+          id, azienda, referente, email, telefono, sito, note, ...scelta,
           consenso: true, ts_consenso: new Date().toISOString(),
           ts_created: new Date().toISOString(), ip
-        }), { expirationTtl: DEMO_TTL_SEC });
+        }), { expirationTtl: scelta.tipo === 'avviso' ? AVVISO_TTL_SEC : DEMO_TTL_SEC });
         return json({ ok: true }, 200, env, req);
       }
 

@@ -59,12 +59,40 @@ nav.scrolled{box-shadow:none}
 .consenso.manca{color:#ff8f8f}
 .consenso.manca input{outline-color:#ff8f8f}
 
-/* con sette voci il menu non sta in riga sotto i 960px */
-@media(max-width:960px){
+/* il menu e' uguale in ogni pagina (lo scrive pagine-src/genera.py) */
+nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4)}
+.pk nav#nav{position:sticky}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:13px 28px}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-badge{width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex:none}
+.nav-badge img{display:block;height:auto}
+.nav-logo-t{font-size:1.12rem;color:var(--ink);letter-spacing:-.02em}
+.nav-logo-t span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a,.tendina button{font:500 .9rem var(--font);color:var(--ink2);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.tendina button:hover,.nav-links a[aria-current]{color:var(--primary)}
+.nav-links .nav-cta{padding:10px 22px;font-weight:600}
+.mob-tog{display:none;background:none;border:0;cursor:pointer}
+.mob-tog span{display:block;width:22px;height:2px;margin:5px 0;border-radius:2px;background:var(--ink2)}
+.tendina{position:relative}
+.tendina button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;background:none;border:0;cursor:pointer}
+.sottomenu{position:absolute;left:-16px;top:100%;display:none;width:250px;padding:8px;background:var(--card);border:1px solid var(--line2);border-radius:var(--rs);box-shadow:var(--shadow-lg)}
+.tendina.aperta .sottomenu{display:block}
+.sottomenu a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:7px;color:var(--ink)}
+.sottomenu a:hover{background:var(--soft2);color:var(--ink)}
+.sottomenu em,.indice em,.riga em{font-style:normal;font-weight:500;font-size:.8rem;color:var(--accent)}
+@media(hover:hover) and (min-width:1061px){.tendina:hover .sottomenu{display:block}}
+
+/* con otto voci il menu non sta in riga sotto i 1060px */
+@media(max-width:1060px){
   .nav-links{display:none}
   .mob-tog{display:block;padding:11px!important;margin-right:-11px}
   .nav-links.open{gap:0!important;padding:8px 28px 24px!important;align-items:stretch;max-height:calc(100dvh - 72px);overflow-y:auto}
   .nav-links.open a{padding:14px 0;font-size:1rem;border-bottom:1px solid var(--line)}
+  .nav-links.open{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+  .tendina button{width:100%;min-height:54px;font-size:1rem;border-bottom:1px solid var(--line)}
+  .tendina button svg{margin-left:auto}
+  .sottomenu{position:static;width:auto;padding:4px 0 4px 14px;background:none;border:0;box-shadow:none}
   .nav-links.open .nav-cta{margin-top:18px;padding:14px 20px;text-align:center;border:0;font-size:1rem!important}
 }
 @media(max-width:700px){
@@ -92,11 +120,11 @@ nav.scrolled{box-shadow:none}
 .rotta circle{fill:var(--bg);stroke:var(--line2);stroke-width:2}
 @keyframes corsa{from{stroke-dashoffset:70}to{stroke-dashoffset:-2400}}
 .indice{position:sticky;top:71px;z-index:60;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:rgba(7,13,24,.94);border-bottom:1px solid var(--line);padding:0 clamp(12px,4vw,56px)}
-.indice a{flex:none;padding:14px 12px;font-size:.88rem;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.indice a{flex:none;padding:15px 13px;font-size:.97rem;white-space:nowrap;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
 .indice a:first-child{margin-left:auto}.indice a:last-child{margin-right:auto}
 .indice a:hover{color:var(--ink)}
 .indice a[aria-current]{color:var(--ink);border-color:var(--primary)}
-.con-indice{scroll-padding-top:136px}
+.nav-links.open .bi-bell{align-self:flex-start;height:40px;flex:none;margin-top:14px}
 .bi-bell{background:none!important;border-color:var(--line2)!important;color:var(--ink)!important}
 .bi-pop{background:var(--card)!important;border-color:var(--line2)!important;color:var(--ink2)!important;box-shadow:0 24px 60px rgba(0,0,0,.6)!important}
 .bi-pop h4{color:var(--ink)!important}
@@ -106,7 +134,6 @@ nav.scrolled{box-shadow:none}
 h1,h1.h2{color:var(--ink);line-height:1.12;letter-spacing:-.03em}
 h1.h2{margin-bottom:16px}
 .testa>.rotta{height:360px;opacity:.75}
-.con-indice .testa{padding-bottom:44px!important}
 
 /* logo Ceolab in fondo alle pagine */
 .di-ceolab{display:inline-flex;flex-direction:column;align-items:center;margin-top:22px;font-size:.8rem}

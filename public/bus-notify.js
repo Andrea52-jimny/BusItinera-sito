@@ -18,7 +18,7 @@
   WORKER_BASE = WORKER_BASE.replace(/\/+$/, '');
 
   // Chiave pubblica VAPID (è pubblica: può stare nel client).
-  var VAPID_PUBLIC = 'BC7tA5De-0L2nmqO0jKF4OnofzYP4_bw0S153PICUVCLquORRQbbQNh-ib9_W8LDI---l_labMBpw3vC1KdvjiM';
+  var VAPID_PUBLIC = 'BB28nwpaO6gsbQX6Jar5YoNUF-3PckWZjZW0BF3n6BANK4fdH6fuNroB35LXVuLF22cXIqwlmSwyb-2ztAehy5I';
 
   // ── util ────────────────────────────────────────────────────────────────
   function isIOS() {
@@ -41,7 +41,21 @@
 
   var swReg = null;
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').then(function (r) { swReg = r; }).catch(function () {});
+    // Sempre dalla radice: le pagine dei pacchetti stanno in una sottocartella.
+    navigator.serviceWorker.register('/sw.js').then(function (r) { swReg = r; return riallaccia(r); }).catch(function () {});
+  }
+
+  // Se la chiave del Worker è cambiata, l'iscrizione di prima non riceve più
+  // niente: se ne fa una nuova, senza chiedere un permesso che c'è già.
+  function stessaChiave(sub) {
+    var k = sub.options && sub.options.applicationServerKey;
+    return !k || new Uint8Array(k).join() === b64ToU8(VAPID_PUBLIC).join();
+  }
+  function riallaccia(r) {
+    if (!supported() || Notification.permission !== 'granted') return;
+    return r.pushManager.getSubscription().then(function (sub) {
+      if (sub && !stessaChiave(sub)) return unsubscribe().then(subscribe).then(refreshBell);
+    });
   }
 
   // ── stile (iniettato una volta) ──────────────────────────────────────────

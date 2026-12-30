@@ -277,7 +277,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 @media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
   .band-item::before{display:none!important}.band{padding:38px 24px}}
 </style>
-<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="tema.css?v=3">
 <meta name="theme-color" content="#070d18">
 </head>
 <body>
@@ -288,12 +288,16 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <a href="index.html" class="nav-logo"><span class="nav-badge"><img src="logo-animato.svg?v=1" width="306" height="299" alt="BusItinera"></span><div class="nav-logo-t">Bus<span>Itinera</span></div></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="funzionalita.html">Funzionalità</a>
+      <div class="tendina">
+        <button type="button" aria-expanded="false" aria-controls="sottomenu">Funzionalità <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="sottomenu" id="sottomenu"><a href="funzionalita.html">Panoramica</a><a href="funzionalita/viaggi.html">Viaggi</a><a href="funzionalita/noleggi.html">Noleggi</a><a href="funzionalita/bilancio.html">Bilancio</a><a href="funzionalita/feedback.html">Feedback</a><a href="funzionalita/linee.html">Linee <em>In arrivo</em></a><a href="funzionalita/biglietti.html">Biglietti <em>In arrivo</em></a></div>
+      </div>
+      <a href="prezzi.html">Prezzi</a>
       <a href="galleria.html">Galleria</a>
       <a href="novita.html">Novità</a>
       <a href="download.html">Download</a>
       <a href="https://ceolab.it/chi-sono" target="_blank" rel="noopener">Chi sono <span aria-hidden="true" style="font-size:.78em;vertical-align:1px">&#8599;</span></a>
-      <a href="index.html#contatti" class="nav-cta">Richiedi demo</a>
+      <a href="richiesta.html" class="nav-cta">Richiedi demo</a>
     </div>
     <button class="mob-tog" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -997,7 +1001,7 @@ function inviaForm(){
   window.location.href=`mailto:busitinera@gmail.com?subject=Richiesta demo BusItinera — ${encodeURIComponent(nome)}&body=${corpo}`;
 }
 </script>
-<script src="sito.js?v=1" defer></script>
-<script src="bus-notify.js" defer></script>
+<script src="sito.js?v=2" defer></script>
+<script src="bus-notify.js?v=2" defer></script>
 </body>
 </html>

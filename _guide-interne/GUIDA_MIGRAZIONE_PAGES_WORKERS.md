@@ -59,7 +59,7 @@ ALLOWED_ORIGIN = "https://busitinera.it"
 
 ### 3. Secret (come per il Worker separato)
 ```bash
-wrangler secret put VAPID_PRIVATE   # MY4lbK-oy-SdwUh72h6p_vlRb-kxOFs6TBjVcorpj-g
+bash worker/nuova-chiave.sh   # genera le chiavi: la privata non va scritta in nessun file
 wrangler secret put SEND_SECRET     # la tua password d'invio
 ```
 

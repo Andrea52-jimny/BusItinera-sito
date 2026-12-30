@@ -85,7 +85,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 @media(max-width:700px){.band-grid{grid-template-columns:1fr;gap:26px}
   .band-item::before{display:none!important}.band{padding:38px 24px}}
 </style>
-<link rel="stylesheet" href="tema.css?v=2">
+<link rel="stylesheet" href="tema.css?v=3">
 <meta name="theme-color" content="#070d18">
 </head>
 <body>
@@ -95,12 +95,16 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <a href="index.html" class="nav-logo"><span class="nav-badge"><img src="logo-animato.svg?v=1" width="306" height="299" alt="BusItinera"></span><div class="nav-logo-t">Bus<span>Itinera</span></div></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
-      <a href="funzionalita.html">Funzionalità</a>
+      <div class="tendina">
+        <button type="button" aria-expanded="false" aria-controls="sottomenu">Funzionalità <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="sottomenu" id="sottomenu"><a href="funzionalita.html">Panoramica</a><a href="funzionalita/viaggi.html">Viaggi</a><a href="funzionalita/noleggi.html">Noleggi</a><a href="funzionalita/bilancio.html">Bilancio</a><a href="funzionalita/feedback.html">Feedback</a><a href="funzionalita/linee.html">Linee <em>In arrivo</em></a><a href="funzionalita/biglietti.html">Biglietti <em>In arrivo</em></a></div>
+      </div>
+      <a href="prezzi.html">Prezzi</a>
       <a href="galleria.html">Galleria</a>
       <a href="novita.html">Novità</a>
       <a href="download.html">Download</a>
       <a href="https://ceolab.it/chi-sono" target="_blank" rel="noopener">Chi sono <span aria-hidden="true" style="font-size:.78em;vertical-align:1px">&#8599;</span></a>
-      <a href="index.html#contatti" class="nav-cta">Richiedi demo</a>
+      <a href="richiesta.html" class="nav-cta">Richiedi demo</a>
     </div>
     <button class="mob-tog" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -112,7 +116,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <h1 class="h1">Informativa privacy</h1>
     <p class="owner">Trattamento dei dati personali del sito busitinera.it</p>
     <div class="legal-banner">Questa informativa riguarda <strong>il sito busitinera.it</strong>: che cosa succede ai tuoi dati se richiedi una demo o attivi le notifiche sulle novità. Il trattamento dei dati <em>dentro</em> il gestionale, quando sei già cliente, è un rapporto diverso e lo regola l'<a href="download.html">accordo di nomina a responsabile del trattamento</a>. Resa ai sensi dell'art. 13 del Regolamento (UE) 2016/679.</div>
-    <p style="font-size:.85rem;color:var(--muted);margin-top:10px">Ultimo aggiornamento: 18 ottobre 2026</p>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:10px">Ultimo aggiornamento: 30 dicembre 2026</p>
   </div>
 </section>
 
@@ -125,12 +129,12 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
 
     <h2>2. Che cosa viene raccolto, e perché</h2>
 
-    <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:18px 0 6px">2.1 Richiesta di una demo</h3>
-    <p>Compilando il modulo di richiesta vengono raccolti: <strong>nome dell'azienda</strong>, <strong>persona di riferimento</strong>, <strong>email</strong>, <strong>telefono</strong> (facoltativo), <strong>sito dell'azienda</strong> (facoltativo) e le eventuali <strong>note</strong> che scrivi. Insieme alla richiesta vengono registrati l'<strong>indirizzo IP</strong> da cui arriva e la <strong>data e ora</strong> dell'invio.</p>
-    <p>Questi dati servono a una cosa sola: <strong>valutare la richiesta</strong>. BusItinera è un gestionale per aziende di trasporto persone, e la demo dà accesso a un'istanza funzionante del software: prima di aprirla il titolare verifica di avere davanti un'azienda del settore e non, ad esempio, un concorrente interessato a esaminare il prodotto. È il motivo per cui vengono chiesti il nome dell'azienda e un recapito verificabile, ed è la ragione per cui la richiesta non può essere anonima.</p>
+    <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:18px 0 6px">2.1 Richiesta di una demo o di un avviso</h3>
+    <p>Compilando il modulo di richiesta vengono raccolti: <strong>nome dell'azienda</strong>, <strong>persona di riferimento</strong>, <strong>email</strong>, <strong>telefono</strong> (facoltativo), <strong>sito dell'azienda</strong> (facoltativo) e le eventuali <strong>note</strong> che scrivi. Se prima hai risposto alle domande sul pacchetto, con la richiesta arrivano anche le <strong>risposte</strong> (chi guida i mezzi, che viaggi fai, in quanti usereste il programma, quanti servizi fai in un anno, che cos'altro ti interessa) e il <strong>pacchetto</strong> che ne risulta. Finché non invii il modulo le risposte restano nel tuo browser. Insieme alla richiesta vengono registrati l'<strong>indirizzo IP</strong> da cui arriva e la <strong>data e ora</strong> dell'invio.</p>
+    <p>Questi dati servono a <strong>valutare la richiesta</strong> e a preparare la demo con il pacchetto adatto. Se invece hai chiesto di essere avvisato quando arriva una funzione, servono solo a <strong>mandarti quell'avviso</strong>. BusItinera è un gestionale per aziende di trasporto persone, e la demo dà accesso a un'istanza funzionante del software: prima di aprirla il titolare verifica di avere davanti un'azienda del settore e non, ad esempio, un concorrente interessato a esaminare il prodotto. È il motivo per cui vengono chiesti il nome dell'azienda e un recapito verificabile, ed è la ragione per cui la richiesta non può essere anonima.</p>
     <p>L'indirizzo IP e il <a href="cookie.html">sistema anti-abuso</a> servono a un fine distinto e più ristretto: impedire che il modulo venga inondato di invii automatici. L'IP non viene usato per profilare nessuno né per ricostruire la navigazione.</p>
     <p><strong>Base giuridica:</strong> l'esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b del Regolamento) per i dati del modulo, ai quali si aggiunge il <strong>consenso</strong> che presti con la spunta obbligatoria prima dell'invio (art. 6, par. 1, lett. a); il <strong>legittimo interesse</strong> del titolare a proteggere il modulo dagli abusi (art. 6, par. 1, lett. f) per l'indirizzo IP e i controlli anti-bot.</p>
-    <p><strong>Conferimento:</strong> nome dell'azienda, persona di riferimento e almeno un recapito sono necessari. Senza, la richiesta non può essere valutata e quindi non può essere inviata. Telefono, sito e note sono facoltativi.</p>
+    <p><strong>Conferimento:</strong> nome dell'azienda, persona di riferimento e almeno un recapito sono necessari. Senza, la richiesta non può essere valutata e quindi non può essere inviata. Telefono, sito, note e risposte alle domande sono facoltativi.</p>
 
     <h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin:18px 0 6px">2.2 Notifiche sulle novità</h3>
     <p>Se attivi la campanella delle novità, il browser genera un <strong>indirizzo di recapito</strong> (endpoint) e due chiavi di cifratura, che vengono conservati per poterti inviare l'avviso quando esce una versione nuova. Non sono collegati al tuo nome né alla tua email: identificano il browser, non la persona.</p>
@@ -143,7 +147,8 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <h2>3. Per quanto tempo vengono conservati</h2>
     <ul>
       <li><strong>Richieste di demo:</strong> vengono esaminate in pochi giorni, perché l'esito è una risposta sì o no, e sono comunque <strong>cancellate automaticamente dopo 30 giorni</strong> dall'invio. Quando la richiesta viene evasa, la riga viene rimossa subito.</li>
-      <li><strong>Dati del cliente che attiva un'istanza:</strong> se dalla richiesta nasce un rapporto, i dati dell'azienda e del referente passano nell'archivio delle istanze attive e vi restano per la durata del rapporto e per il tempo previsto dagli obblighi di legge.</li>
+      <li><strong>Richieste di avviso</strong> («Avvisami quando è pronto»): finché non ti mando l'avviso, e comunque <strong>non oltre 12 mesi</strong> dall'invio. Puoi chiedere di cancellarti prima, con un'email.</li>
+      <li><strong>Dati del cliente che attiva un'istanza:</strong> se dalla richiesta nasce un rapporto, i dati dell'azienda e del referente, con il pacchetto scelto e le funzioni che aspetti, passano nell'archivio delle istanze attive e vi restano per la durata del rapporto e per il tempo previsto dagli obblighi di legge.</li>
       <li><strong>Iscrizioni alle notifiche:</strong> finché non revochi il consenso. Le iscrizioni che il servizio di recapito segnala come non più valide vengono rimosse da sole.</li>
     </ul>
 
@@ -179,7 +184,7 @@ svg.ic{width:var(--isz,22px);height:var(--isz,22px);flex:none;display:block}
     <p>Questa informativa può cambiare se cambiano i trattamenti descritti — per esempio se l'infrastruttura si sposta su un fornitore diverso. La versione aggiornata è sempre questa pagina, con la data in cima.</p>
 
     <div class="close">
-      <p><b>In due righe.</b> Se chiedi una demo, i tuoi dati servono a capire se sei un'azienda di trasporto persone, restano pochi giorni e spariscono da soli dopo trenta.</p>
+      <p><b>In due righe.</b> Se chiedi una demo, i tuoi dati servono a capire se sei un'azienda di trasporto persone, restano pochi giorni e spariscono da soli dopo trenta. Se chiedi un avviso, restano finché non te lo mando, al massimo un anno.</p>
       <p>Il sito non ti traccia, non ti profila e non manda niente a nessuno.</p>
     </div>
 
@@ -199,7 +204,7 @@ const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)});
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
 </script>
-<script src="sito.js?v=1" defer></script>
-<script src="bus-notify.js" defer></script>
+<script src="sito.js?v=2" defer></script>
+<script src="bus-notify.js?v=2" defer></script>
 </body>
 </html>
