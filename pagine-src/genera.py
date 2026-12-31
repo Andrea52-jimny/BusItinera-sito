@@ -24,8 +24,8 @@ PUB = QUI.parent / 'public'
 PDF = 'docs/BusItinera_Documentazione_Funzionalita.pdf'
 # Alzare quando cambia uno dei file, così il browser non usa la copia vecchia.
 V = {'tema.css': 3, 'demo.css': 1, 'pacchetti.css': 1, 'demo.js': 4, 'sito.js': 2, 'bus-notify.js': 2, 'listino.js': 1, 'pacchetti.js': 1}
-# Prima versione del gestionale con «Il tuo pacchetto» e le richieste.
-GESTIONALE = '1.46'
+# Prima versione del gestionale in cui la prova gratuita si attiva da soli, e quanto dura (il campo `prova` del prezzario).
+GESTIONALE, PROVA = '1.47', 14
 
 PAGINE = [
     dict(id='viaggi', nome='Viaggi', titolo='Viaggi con autista', foto='viaggi-mezzi',
@@ -164,11 +164,11 @@ class Pagina:
             tq, tt, tx = self.anima(t['anima'], True)
             tel = f'<section class="tasca2" data-demo="{t["anima"][0]}">{tq}<div class="t-testo"><h2>{t["titolo"]}</h2><p>{t["testo"]}</p>{tt}{tx}</div></section>\n'
         if p.get('chiedi'):
-            usi = f'Dalla versione {GESTIONALE} {p["chiedi"]}. Dopo la mia conferma lo provi per 30 giorni, poi decidi se tenerlo.'
+            usi = f'Dalla versione {GESTIONALE} {p["chiedi"]}: la prova gratuita la attivi tu, parte subito e dura {PROVA} giorni. Si fa una volta sola. Per continuare me lo chiedi da lì e io ti do conferma.'
         else:
-            usi = f'Dalla versione {GESTIONALE} clicca sul tondino con la tua iniziale e apri «Il tuo pacchetto»: da lì chiedi quello che ti manca.'
+            usi = f'Dalla versione {GESTIONALE} clicca sul tondino con la tua iniziale e apri «Il tuo pacchetto»: da lì attivi la prova gratuita di quello che ti manca. Parte subito, dura {PROVA} giorni e si fa una volta sola per ogni funzione.'
             if p['id'] == 'noleggi':
-                usi += ' Gli utenti in più li puoi provare per 7 giorni.'
+                usi += ' Vale anche per gli utenti in più.'
         limite = f'<div><h2>Che cosa manca ancora</h2><p>{p["limite"]}</p></div>\n' if p.get('limite') else ''
         return f'''<section class="sec capo"><div class="wrap due-capo"><div><h1 class="h2">{p["titolo"]}</h1><p class="sub">{p["frase"]}</p></div>
 <div class="costo"><p><b{"" if self.pr else ' class="attesa"'}>{cifra}</b> {dopo}</p><p class="n">{nota(p, self.pr)}</p><a class="btn-p" href="{self.su}prezzi.html">{self.tuo}</a></div></div></section>
