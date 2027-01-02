@@ -21,11 +21,15 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 PUB = QUI.parent / 'public'
-PDF = 'docs/BusItinera_Documentazione_Funzionalita.pdf'
+PDF = 'docs/BusItinera_Documentazione_Funzionalita.pdf?v=1472'
 # Alzare quando cambia uno dei file, così il browser non usa la copia vecchia.
-V = {'tema.css': 3, 'demo.css': 1, 'pacchetti.css': 1, 'demo.js': 4, 'sito.js': 2, 'bus-notify.js': 2, 'listino.js': 1, 'pacchetti.js': 1}
+V = {'tema.css': 3, 'demo.css': 1, 'pacchetti.css': 1, 'demo.js': 5, 'sito.js': 2, 'bus-notify.js': 2, 'listino.js': 1, 'pacchetti.js': 1}
 # Prima versione del gestionale in cui la prova gratuita si attiva da soli, e quanto dura (il campo `prova` del prezzario).
 GESTIONALE, PROVA = '1.47', 14
+# Dove i clienti aprono «Il tuo pacchetto» (nelle demo sta invece nel menu a sinistra, con il prezzo).
+APRI = 'Dalla versione 1.47.2 clicca il tuo nome in basso a sinistra e apri «Il tuo pacchetto»'
+# Schermate rifatte sulla 1.47.1 tenendo lo stesso nome: il numero fa prendere la copia nuova.
+RIFATTE, FOTO = {'giorno', 'incorso', 'settimana-autista', 'dettaglio', 'mese', 'rifornimenti'}, 147
 
 PAGINE = [
     dict(id='viaggi', nome='Viaggi', titolo='Viaggi con autista', foto='viaggi-mezzi',
@@ -115,7 +119,7 @@ class Pagina:
     def anima(self, quale, tel=False):
         nome, file, tappe = quale
         w, h = ((780, 1690) if nome == 'voto' else (945, 2048)) if tel else (1760, 803)
-        img = ''.join(f'<img data-n="{n}" {"data-src" if k else "src"}="{self.su}demo/{file}{n}.webp" width="{w}" height="{h}" '
+        img = ''.join(f'<img data-n="{n}" {"data-src" if k else "src"}="{self.su}demo/{file}{n}.webp{f"?v={FOTO}" if file + n in RIFATTE else ""}" width="{w}" height="{h}" '
                       + ('alt="">' if k else f'alt="Schermata di BusItinera: {t}" class="on">') for k, (n, t) in enumerate(tappe))
         tasti = ''.join(f'<button type="button" data-vai="{n}" aria-pressed="false">{t}</button>' for n, t in tappe)
         scena = f'<div class="scena">{img}</div>'
@@ -166,7 +170,7 @@ class Pagina:
         if p.get('chiedi'):
             usi = f'Dalla versione {GESTIONALE} {p["chiedi"]}: la prova gratuita la attivi tu, parte subito e dura {PROVA} giorni. Si fa una volta sola. Per continuare me lo chiedi da lì e io ti do conferma.'
         else:
-            usi = f'Dalla versione {GESTIONALE} clicca sul tondino con la tua iniziale e apri «Il tuo pacchetto»: da lì attivi la prova gratuita di quello che ti manca. Parte subito, dura {PROVA} giorni e si fa una volta sola per ogni funzione.'
+            usi = f'{APRI}: da lì attivi la prova gratuita di quello che ti manca. Parte subito, dura {PROVA} giorni e si fa una volta sola per ogni funzione.'
             if p['id'] == 'noleggi':
                 usi += ' Vale anche per gli utenti in più.'
         limite = f'<div><h2>Che cosa manca ancora</h2><p>{p["limite"]}</p></div>\n' if p.get('limite') else ''
@@ -244,8 +248,8 @@ class Pagina:
 </main>
 <footer>
   <div class="wrap">
-    <p>© 2026 BusItinera Autotrasporti — Progetto di <strong>Andrea Ceol</strong> · <a href="mailto:busitinera@gmail.com">busitinera@gmail.com</a> · <a href="tel:+393274997730">+39 327 499 7730</a></p>
-    <p style="margin-top:8px;font-size:.8rem;color:var(--muted)">© 2024–2026 Ceol Andrea — Tutti i diritti riservati · <a href="{self.su}copyright.html">Copyright e licenza d'uso</a> · <a href="{self.su}privacy.html">Informativa privacy</a> · <a href="{self.su}cookie.html">Cookie policy</a></p>
+    <p>© 2027 BusItinera Autotrasporti — Progetto di <strong>Andrea Ceol</strong> · <a href="mailto:busitinera@gmail.com">busitinera@gmail.com</a> · <a href="tel:+393274997730">+39 327 499 7730</a></p>
+    <p style="margin-top:8px;font-size:.8rem;color:var(--muted)">© 2024–2027 Ceol Andrea — Tutti i diritti riservati · <a href="{self.su}copyright.html">Copyright e licenza d'uso</a> · <a href="{self.su}privacy.html">Informativa privacy</a> · <a href="{self.su}cookie.html">Cookie policy</a></p>
     <a class="di-ceolab" href="https://ceolab.it" target="_blank" rel="noopener"><span>Realizzato da</span><img src="{self.su}ceolab-animato.svg?v=1" alt="ceolab.it" width="946" height="392" loading="lazy"></a>
   </div>
 </footer>

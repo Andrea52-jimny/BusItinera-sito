@@ -99,7 +99,7 @@
     veicoli: '<rect x="3" y="3.5" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
     autista: '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>'
   };
-  var VISTE = [['calendario', 'Calendario'], ['viaggi', 'Viaggi'], ['preventivi', 'Preventivi'], ['fatture', 'Fatture'], ['veicoli', 'Veicoli'], ['autista', DENTRO ? 'Autista' : 'Telefono autista']];
+  var VISTE = [['calendario', 'Calendario'], ['viaggi', 'Viaggi/Noleggi'], ['preventivi', 'Preventivi'], ['fatture', 'Fatture'], ['veicoli', 'Veicoli'], ['autista', DENTRO ? 'Autista' : 'Telefono autista']];
   var stretto = function () { return matchMedia('(max-width:640px)').matches; };
   var NUOVO = '<button type="button" class="b p" data-az="nuovo">Nuovo viaggio</button>';
 
@@ -168,7 +168,7 @@
   };
   P.viaggi = function () {
     var l = S.viaggi.filter(function (t) { return S.filtro === 'tutti' || (S.filtro === 'chiusi') === t.chiuso; }).sort(function (a, b) { return b.p - a.p; });
-    return '<div class="testa"><h1>Viaggi</h1><span class="seg" style="margin:0">' + [['tutti', 'Tutti'], ['aperti', 'Aperti'], ['chiusi', 'Chiusi']].map(function (f) { return '<button type="button" data-az="filtro" data-f="' + f[0] + '" aria-pressed="' + (S.filtro === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</span>' + NUOVO + '</div><div class="elenco">' + (l.map(riga).join('') || '<p class="muto">Nessun viaggio con questo filtro.</p>') + '</div>';
+    return '<div class="testa"><h1>Viaggi/Noleggi</h1><span class="seg" style="margin:0">' + [['tutti', 'Tutti'], ['aperti', 'Aperti'], ['chiusi', 'Chiusi']].map(function (f) { return '<button type="button" data-az="filtro" data-f="' + f[0] + '" aria-pressed="' + (S.filtro === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</span>' + NUOVO + '</div><div class="elenco">' + (l.map(riga).join('') || '<p class="muto">Nessun viaggio con questo filtro.</p>') + '</div>';
   };
   P.preventivi = function () {
     var c = { Inviato: 'bl', Convertito: 'ok' };

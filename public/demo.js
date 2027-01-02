@@ -11,7 +11,7 @@
 
   // Coordinate in pixel della schermata originale. clic: dove si preme per
   // arrivarci; posa: dove va poi il puntatore; via: schermata di passaggio.
-  var MENU = [['calendario', 22, 104, 175, 34], ['preventivi', 22, 179, 175, 34], ['fatture', 22, 216, 175, 34], ['veicoli', 22, 291, 175, 34]];
+  var MENU = [['calendario', 22, 141, 175, 34], ['preventivi', 22, 216, 175, 34], ['fatture', 22, 254, 175, 34], ['veicoli', 22, 329, 175, 34]];
   var VISTE = [['calendario', 1315, 85, 49, 30], ['settimana', 1366, 85, 70, 30], ['mezzi', 1494, 85, 51, 30]];
   var TASTI = [['giorno', 0, 1905, 236, 143], ['settimana-autista', 236, 1905, 236, 143], ['mese', 472, 1905, 236, 143], ['rifornimenti', 708, 1905, 237, 143]];
   var DEMO = {
@@ -55,18 +55,18 @@
     ] },
     // la home
     ufficio: { w: 1568, h: 715, stretta: 660, passi: [
-      { n: 'calendario', clic: [109, 121], posa: [1000, 560], t: 'Il mese intero a colpo d\'occhio: ogni barra è un viaggio, con il colore del suo mezzo.', z: MENU.concat(VISTE, [['viaggio', 239, 496, 374, 20]]) },
-      { n: 'viaggio', clic: [420, 506], posa: [760, 300], t: 'Un clic sulla barra apre il viaggio: tappe, orari, cliente, mezzo e autisti.', z: [['calendario', 1002, 46, 40, 40], ['calendario', 792, 633, 65, 36]] },
+      { n: 'calendario', clic: [109, 158], posa: [1000, 560], t: 'Il mese intero a colpo d\'occhio: ogni barra è un viaggio, con il colore del suo mezzo.', z: MENU.concat(VISTE, [['viaggio', 429, 510, 367, 20]]) },
+      { n: 'viaggio', clic: [560, 520], posa: [760, 300], t: 'Un clic sulla barra apre il viaggio: tappe, orari, cliente, mezzo e autisti.', z: [['calendario', 1002, 46, 40, 40], ['calendario', 792, 633, 65, 36]] },
       { n: 'settimana', via: [[1022, 66], 'calendario'], clic: [1401, 100], posa: [1010, 330], t: 'La settimana, giorno per giorno, con orari, tratta, mezzo e chi guida.', z: MENU.concat(VISTE) },
-      { n: 'mezzi', clic: [1519, 100], posa: [900, 420], t: 'La settimana mezzo per mezzo: chi è fuori, chi è fermo e quanti sono liberi ogni giorno. I noleggi sono in azzurro.', z: MENU.concat(VISTE) },
-      { n: 'preventivi', clic: [109, 196], posa: [560, 480], t: 'I preventivi con il loro stato. Quando il cliente accetta, un clic li converte in viaggio.', z: MENU },
-      { n: 'fatture', clic: [109, 233], posa: [1000, 480], t: 'Le fatture elettroniche: quali XML sono pronti, quali scaricati, quali incassate.', z: MENU },
-      { n: 'veicoli', clic: [109, 308], posa: [800, 400], t: 'La flotta: targa, tipo, autista abituale e stato di ogni mezzo.', z: MENU }
+      { n: 'mezzi', clic: [1519, 100], posa: [900, 420], t: 'La settimana mezzo per mezzo: chi è fuori, chi è fermo e quanti sono liberi ogni giorno, divisi per categoria.', z: MENU.concat(VISTE) },
+      { n: 'preventivi', clic: [109, 233], posa: [560, 480], t: 'I preventivi con il loro stato. Quando il cliente accetta, un clic li converte in viaggio.', z: MENU },
+      { n: 'fatture', clic: [109, 271], posa: [1000, 480], t: 'Le fatture elettroniche: quali XML sono pronti, quali già inviate allo SdI, quali incassate.', z: MENU },
+      { n: 'veicoli', clic: [109, 346], posa: [800, 400], t: 'La flotta: targa, categoria, autista abituale, costo al km e stato di ogni mezzo.', z: MENU }
     ] },
     autista: { w: 945, h: 2048, stretta: 945, tocco: 1, passi: [
-      { n: 'giorno', clic: [118, 1970], posa: [640, 760], t: 'La giornata si apre sul viaggio in corso, con le tappe in ordine.', z: TASTI.concat([['incorso', 37, 197, 871, 1500]]) },
+      { n: 'giorno', clic: [118, 1970], posa: [640, 760], t: 'La giornata si apre sul viaggio in corso, con le tappe in ordine.', z: TASTI.concat([['incorso', 38, 206, 868, 1310]]) },
       { n: 'incorso', clic: [600, 420], posa: [700, 1150], t: 'Un tocco e il viaggio si ingrandisce: si legge al volo, anche in sosta.', z: [['giorno', 790, 20, 140, 130]] },
-      { n: 'settimana-autista', via: [[858, 85], 'giorno'], clic: [354, 1970], posa: [640, 700], t: 'La settimana di lavoro: solo i viaggi di chi ha fatto l\'accesso.', z: TASTI.concat([['incorso', 37, 440, 871, 730], ['dettaglio', 37, 1310, 871, 455]]) },
+      { n: 'settimana-autista', via: [[858, 85], 'giorno'], clic: [354, 1970], posa: [640, 700], t: 'La settimana di lavoro: solo i viaggi di chi ha fatto l\'accesso.', z: TASTI.concat([['incorso', 38, 392, 868, 702], ['dettaglio', 38, 1237, 868, 534]]) },
       { n: 'dettaglio', clic: [477, 1500], posa: [700, 1250], t: 'Il dettaglio mostra mezzo, cliente e ora di rientro. I prezzi non compaiono.', z: [['settimana-autista', 790, 20, 140, 130]] },
       { n: 'mese', via: [[858, 85], 'settimana-autista'], clic: [590, 1970], posa: [600, 1250], t: 'Il mese, con i giorni di servizio segnati e i prossimi viaggi sotto.', z: TASTI },
       { n: 'rifornimenti', clic: [826, 1970], posa: [600, 560], t: 'Il pieno si registra dal distributore, sul mezzo con cui si sta viaggiando.', z: TASTI }

@@ -12,7 +12,7 @@ BusItinera è l'agenda digitale della tua flotta. Sostituisce quaderni, fogli Ex
 
 ## Il calendario: la tua flotta a colpo d'occhio
 
-Apri l'agenda e vedi subito cosa sta succedendo. Puoi guardare la giornata di oggi, la settimana intera o tutto il mese, con un clic. E quando ti chiedono «hai un pullman per sabato?» c'è la vista **Mezzi**: una riga per ogni mezzo, una colonna per giorno, e in cima quanti sono liberi. Ogni viaggio è colorato in base al mezzo, i noleggi hanno il fondo azzurro, così riconosci al volo chi è dove. Vuoi aggiungere un viaggio in un certo giorno? Clicchi sulla casella e la data è già compilata.
+Apri l'agenda e vedi subito cosa sta succedendo. Puoi guardare la giornata di oggi, la settimana intera o tutto il mese, con un clic. E quando ti chiedono «hai un pullman per sabato?» c'è la vista **Mezzi**: una riga per ogni mezzo, una colonna per giorno, e per ogni categoria (pullman, scuolabus, NCC, mezzi da noleggio) quanti sono liberi. Viaggi e noleggi hanno il colore del loro mezzo, i noleggi anche il bordo tratteggiato, così riconosci al volo chi è dove. Vuoi aggiungere un viaggio in un certo giorno? Clicchi sulla casella e la data è già compilata.
 
 È come avere un grande planning appeso al muro, ma sempre aggiornato, consultabile da qualsiasi computer o telefono, e senza cancellature.
 
@@ -24,11 +24,11 @@ Ogni revisione resta tracciata: il documento che hai mandato al cliente non camb
 
 ## Creare un viaggio: tutto in un'unica schermata
 
-Quando prepari un servizio, inserisci ogni informazione in un solo modulo: il cliente, la data e l'ora di partenza e rientro, il luogo di ritiro, le tappe intermedie (quante ne vuoi), il mezzo e gli autisti, e il prezzo.
+Quando prepari un servizio, inserisci ogni informazione in un solo modulo: il cliente, la data e l'ora di partenza e rientro, il luogo di partenza, le tappe intermedie (quante ne vuoi), il mezzo e gli autisti, e il prezzo.
 
 Gli indirizzi si completano da soli mentre scrivi, come su Google Maps, così eviti errori di digitazione. Se il cliente è nuovo, lo crei al volo senza uscire dal modulo — e il sistema ti avvisa se quel numero di telefono esiste già, per non avere doppioni.
 
-Puoi anche aggiungere tutti i costi extra del servizio (pasto, parcheggio, ZTL, hotel, varie): vengono sommati automaticamente al totale, così sai subito quanto costa davvero il viaggio.
+Puoi anche aggiungere tutti i costi extra del servizio (pasto, parcheggio, ZTL, hotel e le voci che decidi tu) e uno sconto: vengono sommati automaticamente al totale, così sai subito quanto costa davvero il viaggio.
 
 **I prezzi si scrivono come li dici al cliente, IVA inclusa.** Digiti la cifra concordata e il programma ti mostra sotto imponibile e IVA, aliquota per aliquota. Non devi più dividere a mano prima di inserire.
 
@@ -40,7 +40,7 @@ Non devi controllare tu a mente o sfogliare l'agenda: il programma lo fa al post
 
 ## Non solo viaggi: anche noleggi e appuntamenti
 
-Oltre ai viaggi, gestisci nello stesso posto i noleggi dei mezzi (con data di ritiro e riconsegna, luogo, numero di contratto e prezzo) e gli appuntamenti (revisioni, manutenzioni, impegni vari). Tutto con le stesse protezioni: un mezzo dato a noleggio non può risultare libero per un viaggio nello stesso periodo.
+Oltre ai viaggi, gestisci nello stesso posto i noleggi senza conducente (con ritiro e riconsegna, chi guida, km previsti, cauzione, contratto e prezzo) e gli appuntamenti (revisioni, manutenzioni, impegni vari). Tutto con le stesse protezioni: un mezzo dato a noleggio non può risultare libero per un viaggio nello stesso periodo.
 
 Ogni servizio ha un suo numero — V12/2026 per i viaggi, N3/2026 per i noleggi — che è il riferimento da dire al telefono al posto di un codice interno.
 
@@ -48,9 +48,17 @@ Ogni servizio ha un suo numero — V12/2026 per i viaggi, N3/2026 per i noleggi 
 
 Ogni autista ha accesso a una versione dedicata sul suo smartphone, dove vede **solo i suoi viaggi** — semplice e pulita.
 
-Il viaggio in corso è evidenziato in verde, con l'elenco delle tappe in ordine: partenza, soste, arrivo. Dove lo decidi tu, un pulsante apre le indicazioni di Google Maps: si accende viaggio per viaggio, perché Maps calcola il percorso di un'automobile, non di una corriera. Il viaggio successivo mostra un conto alla rovescia ("in partenza tra 45 minuti") che si aggiorna da solo.
+Il viaggio in corso è evidenziato in verde, con l'elenco delle tappe in ordine: partenza, soste, arrivo. Dove lo decidi tu, un pulsante apre le indicazioni di Google Maps: si accende viaggio per viaggio, perché Maps calcola il percorso di un'automobile, non di un pullman. Il viaggio successivo mostra un conto alla rovescia ("in partenza tra 45 minuti") che si aggiorna da solo.
 
 Importante per la privacy: l'autista **non vede** prezzi, dati di pagamento o informazioni riservate. Vede solo ciò che gli serve per guidare. Questo riduce le telefonate ("dove devo andare?", "a che ora?") perché ha già tutto in tasca. E la sera prima di un viaggio l'autista riceve un **promemoria automatico** sul telefono, con orario e tratta del giorno dopo.
+
+## Quanto ti resta davvero
+
+Incassare tanto non vuol dire guadagnare tanto. Con il **Bilancio** vedi che cosa resta di ogni viaggio e noleggio dopo gasolio, autisti, mezzo e spese. I costi arrivano già compilati, e li correggi se sai un numero più preciso.
+
+Il conto lo leggi per mese, per cliente e per mezzo: un servizio in perdita si vede subito. E mentre fai un preventivo il programma ti dice **sotto quale prezzo ci rimetti** e quanto chiedere. Il cliente non lo vede, e nemmeno gli autisti.
+
+La **Dashboard** apre la giornata con quello che conta: chi è in strada, quanto c'è da fatturare, quali pagamenti sono scaduti.
 
 ## Il pieno si registra al distributore, non in ufficio
 
@@ -66,7 +74,7 @@ Tu, dal gestionale, vedi la spesa del periodo con l'IVA scorporata, il prezzo me
 
 Dentro ogni mezzo attacchi un **cartello con un QR code**. Chi ha viaggiato lo inquadra, tocca le stelle e, se vuole, scrive due righe: venti secondi, anonimo, nessuna app da installare.
 
-Il voto arriva nel gestionale **già collegato al mezzo e al viaggio** — il programma lo capisce dall'ora in cui il codice è stato inquadrato, quindi l'autista non deve fare niente. I cartelli si stampano per tutta la flotta in una volta, in A4, una pagina per mezzo.
+Si vota entro due ore dalla fine del viaggio. Il voto arriva nel gestionale **già collegato al mezzo e al viaggio** — il programma lo capisce dall'ora in cui il codice è stato inquadrato, quindi l'autista non deve fare niente. I cartelli si stampano per tutta la flotta in una volta, in A4, una pagina per mezzo.
 
 Se arriva un voto da una o due stelle, lo sai **subito**: notifica sulla campanella e sul telefono, con il mezzo e le prime righe del commento. Essendo anonimo non c'è nessuno da richiamare — si può solo intervenire, e per farlo bisogna saperlo in giornata.
 
@@ -82,11 +90,11 @@ Se usi un servizio di localizzazione dei mezzi, scrivi una volta il suo indirizz
 
 ## La fattura elettronica, direttamente dal viaggio
 
-Finito il servizio, non riparti da un foglio bianco: in **Da fatturare** trovi i viaggi e i noleggi chiusi e non ancora fatturati, e da lì emetti il documento. Dal 1° gennaio 2027 cambiano gli articoli di legge da citare (nuovo Testo Unico IVA): li mette il programma, guardando la data del documento.
+Finito il servizio, non riparti da un foglio bianco: in **Da fatturare** trovi in un elenco solo i viaggi e i noleggi ancora da fatturare, e da lì emetti il documento. Dal 1° gennaio 2027 cambiano gli articoli di legge da citare (nuovo Testo Unico IVA): li mette il programma, guardando la data del documento.
 
-L'anteprima si modifica fino all'ultimo, il regime IVA giusto è già calcolato — compresi i servizi all'estero e l'imposta di bollo dove serve — e l'importo si può dividere tra più soggetti quando il viaggio lo pagano in tanti. Ci sono le **note di credito** e una numerazione che resta in ordine.
+La fattura si corregge fino a quando la invii: poi premi «SDI» e non la tocca più nessuno. Se il prezzo cambia dopo, la differenza diventa una fattura integrativa o una nota di credito. L'anteprima si modifica fino all'ultimo, il regime IVA giusto è già calcolato — compresi i servizi all'estero e l'imposta di bollo dove serve — e l'importo si può dividere tra più soggetti quando il viaggio lo pagano in tanti. Ci sono le **note di credito** e una numerazione che resta in ordine.
 
-Per i clienti pubblici — Comuni, scuole, enti — il documento esce nel formato giusto, con scissione dei pagamenti, CIG e CUP. La scissione si spunta anche su un **cliente privato** che la prevede, come le società controllate dallo Stato o da enti pubblici: ricevono una fattura normale, ma l'IVA la versano loro. Il file XML lo scarichi tu (uno per volta, o in uno ZIP spuntando in elenco le fatture che ti servono) e lo trasmetti tu o il tuo commercialista: **nessun invio automatico, nessun servizio esterno di mezzo**. BusItinera prepara il file, non lo manda all'Agenzia delle Entrate, e lo stato della fattura lo dice: «XML creato».
+Per i clienti pubblici — Comuni, scuole, enti — il documento esce nel formato giusto, con scissione dei pagamenti, CIG e CUP. La scissione si spunta anche su un **cliente privato** che la prevede, come le società controllate dallo Stato o da enti pubblici: ricevono una fattura normale, ma l'IVA la versano loro. Il file XML lo scarichi tu (uno per volta, o in uno ZIP spuntando in elenco le fatture che ti servono) e lo trasmetti tu o il tuo commercialista: **nessun invio automatico, nessun servizio esterno di mezzo**. BusItinera prepara il file, non lo manda all'Agenzia delle Entrate.
 
 Dopo l'emissione la fattura non ti lascia a memoria: un contrassegno ti dice **quali XML sono già usciti** di qui e quando, e la colonna **Incassato** segna l'incasso del documento sistemando in un colpo tutti i viaggi che copre — comodo sulle riepilogative, dove un bonifico solo chiude dieci servizi. Per chi incassa alla partenza e fattura dopo c'è la modalità **«Pagamento effettuato»**, che in stampa mette «Totale da pagare 0» senza scadenza né IBAN.
 
@@ -103,6 +111,12 @@ E quando sei in giro: se apri il programma dal **telefono**, come titolare o ope
 Quando ti serve un riepilogo (per il commercialista, per un report), esporti tutto in un file Excel scegliendo quali informazioni includere. Il file è già pronto per aprirsi correttamente in Excel italiano.
 
 E per ritrovare qualsiasi cosa c'è una **ricerca unica**: scrivi un nome cliente, un indirizzo, una targa, e trovi subito tutti i viaggi collegati. Puoi filtrare per mese, per periodo, per autista o per mezzo.
+
+## Prendi solo quello che ti serve
+
+C'è una base uguale per tutti e poi scegli: **Viaggi** con autista, **Noleggi** senza conducente, e se vuoi il **Bilancio** e i **voti dei passeggeri**. Chi fa solo noleggi non vede menu che parlano di autisti.
+
+Se una funzione non ce l'hai, la **provi gratis per 14 giorni**: la attivi tu dal gestionale e parte subito. Si fa una volta sola per ogni funzione.
 
 ## Accessi su misura per chi lavora con te
 
